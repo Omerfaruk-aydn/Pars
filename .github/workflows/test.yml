@@ -7,13 +7,15 @@ on:
     branches: [ main ]
 
 concurrency:
-  # Aynı dal için yeni push eski koşuyu iptal eder (boşa runner harcamaz).
+  # İptal edilen koşular "failure" gibi görünüp bildirim ürettiği için kapalı.
   group: test-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    # macOS dakikaları 10x ücretli ve çok yavaş; yalnızca PR'larda çalışsın.
+    if: matrix.os != 'macos-latest' || github.event_name == 'pull_request'
     timeout-minutes: 30
     strategy:
       fail-fast: false
