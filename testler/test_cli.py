@@ -91,10 +91,14 @@ def test_paket_indeks_argumanlari(monkeypatch):
     monkeypatch.setenv('PARS_INDEKS_EK_URL', 'https://pypi.org/simple')
     assert paket.indeks_ayarlari() == [
         '--index-url', 'http://localhost:8080/simple/',
+        '--trusted-host', 'localhost',
         '--extra-index-url', 'https://pypi.org/simple',
     ]
-    assert paket.indeks_ayarlari(indeks='http://x/simple/')[:2] == [
-        '--index-url', 'http://x/simple/']
+    monkeypatch.delenv('PARS_INDEKS_EK_URL')
+    assert paket.indeks_ayarlari(indeks='http://x/simple/') == [
+        '--index-url', 'http://x/simple/', '--trusted-host', 'x']
+    assert paket.indeks_ayarlari(indeks='https://x/simple/') == [
+        '--index-url', 'https://x/simple/']
 
 
 def test_paket_depo_adresi():
@@ -122,7 +126,8 @@ def test_paket_yukle_indeks_ile(monkeypatch):
         paket, '_pip_calistir', lambda a: cagrilar.append(a) or 0)
     assert paket.paket_yukle('ornek', indeks='http://i/simple/')
     assert cagrilar[0] == [
-        'install', '--index-url', 'http://i/simple/', 'ornek']
+        'install', '--index-url', 'http://i/simple/',
+        '--trusted-host', 'i', 'ornek']
 
 
 def test_pars_uzantisi_calistir(tmp_path, capsys):

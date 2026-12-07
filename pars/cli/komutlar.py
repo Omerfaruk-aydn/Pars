@@ -137,6 +137,8 @@ Ayrı komutlar:
   parskur kaldır <paket>      Paket kaldır
   parskur listele             Yüklü paketleri listele
   parskur dışa                Bağımlılıkları dışa aktar
+  parskur indeks              Paket indeksi ayarlarını göster
+  parskur yayınla <dosya>     Paketi PARS deposuna yükle
   parskopru <modül>           Köprü komutu (ayrı giriş)
 
 Not: Eski/İngilizce takma adlar (parspip, parspy, --version, --help, --repl)

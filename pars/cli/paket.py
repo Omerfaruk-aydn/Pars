@@ -22,6 +22,7 @@ import subprocess
 import sys
 from typing import Iterable, List, Optional
 from urllib.error import URLError
+from urllib.parse import urlparse
 from urllib.request import urlopen
 
 from pars import __version__
@@ -49,6 +50,10 @@ def indeks_ayarlari(indeks: Optional[str] = None,
     secenekler: List[str] = []
     if indeks:
         secenekler += ['--index-url', indeks]
+        # Yerel HTTP depoları pip tarafından "güvensiz" sayılır; açıkça izin ver.
+        parca = urlparse(indeks)
+        if parca.scheme == 'http' and parca.hostname:
+            secenekler += ['--trusted-host', parca.hostname]
     if ek_indeks:
         secenekler += ['--extra-index-url', ek_indeks]
     return secenekler
@@ -277,8 +282,18 @@ def _arguman_ayristirici() -> argparse.ArgumentParser:
     return ay
 
 
+def _cikti_kodlamasi_ayarla() -> None:
+    """Windows konsolunda Türkçe/sembol çıktısı için UTF-8'e geç."""
+    for akis in (sys.stdout, sys.stderr):
+        try:
+            akis.reconfigure(encoding='utf-8', errors='replace')
+        except (AttributeError, ValueError):
+            pass
+
+
 def main(argv: Optional[Iterable[str]] = None) -> int:
     """parskur giriş noktası."""
+    _cikti_kodlamasi_ayarla()
     ay = _arguman_ayristirici()
     secenekler = ay.parse_args(list(argv) if argv is not None else None)
 
