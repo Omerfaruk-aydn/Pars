@@ -1,59 +1,9 @@
 ---
-title: Dil Referansı
+title: Yerleşik Fonksiyonlar
+description: PARS'ta hazır gelen fonksiyonlar ve Python karşılıkları.
 ---
 
-# Referans
-
-## Anahtar Kelimeler
-
-| PARS | Python |
-|---|---|
-| `eğer` / `eger` | `if` |
-| `değilse` / `degilse` | `else` |
-| `yoksa` | `elif` |
-| `iken` | `while` |
-| `için` / `icin` | `for` |
-| `içinde` / `icinde` | `in` |
-| `fonksiyon` | `def` |
-| `döndür` / `dondur` | `return` |
-| `sınıf` / `sinif` | `class` |
-| `içe_aktar` / `ice_aktar` | `import` |
-| `den_aktar` | `from` |
-| `olarak` | `as` |
-| `dene` | `try` |
-| `hariç` / `haric` | `except` |
-| `sonunda` | `finally` |
-| `yükselt` / `yukselt` | `raise` |
-| `ile` | `with` |
-| `geç` / `gec` | `pass` |
-| `kes` | `break` |
-| `devam` | `continue` |
-| `sil` | `del` |
-| `iddia` | `assert` |
-| `global` | `global` |
-| `yerel_değil` | `nonlocal` |
-| `eşzamansız` / `esezamansiz` | `async` |
-| `bekle` | `await` |
-| `ver` | `yield` |
-| `lambda` | `lambda` |
-
-## Mantıksal Operatörler
-
-| PARS | Python |
-|---|---|
-| `ve` | `and` |
-| `veya` | `or` |
-| `değil` / `degil` | `not` |
-
-## Değerler
-
-| PARS | Python |
-|---|---|
-| `doğru` / `dogru` | `True` |
-| `yanlış` / `yanlis` | `False` |
-| `yok` | `None` |
-
-## Yerleşik Fonksiyonlar
+Türkçe karakter içermeyen alternatifler de geçerlidir (`sirala`, `tam_sayi` …).
 
 | PARS | Python |
 |---|---|
@@ -105,19 +55,3 @@ title: Dil Referansı
 | `çalıştır_kod()` / `calistir_kod()` | `exec()` |
 | `derle()` | `compile()` |
 | `modül_al()` | `importlib.import_module()` |
-
-## Üçlü Koşul
-
-```pars
-durum = "çift" eğer sayı % 2 == 0 değilse "tek"
-```
-
-## Standart Kütüphane (28 modül)
-
-`matematik`, `istatistik`, `metin`, `liste`, `koleksiyonlar`,
-`yinelenebilirler`, `fonksiyonel`, `dosya`, `yol`, `zaman`, `takvim`,
-`sistem`, `isletim`, `surec`, `iplik`, `gunluk`, `rastgele`, `sifreleme`,
-`sikistirma`, `sayi`, `kopya`, `veri`, `veri_siniflari`, `ag`, `veritabani`,
-`arguman`, `deneme`, `kopru`.
-
-Ayrıntılı liste için depodaki `dokuman/STANDART_KUTUPHANE.md` dosyasına bakın.

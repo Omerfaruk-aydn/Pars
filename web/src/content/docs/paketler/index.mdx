@@ -2,10 +2,10 @@
 title: Paketler
 ---
 
-import AramaKutusu from '../../components/AramaKutusu.astro';
-import HataKutusu from '../../components/HataKutusu.astro';
-import KurulumKutusu from '../../components/KurulumKutusu.astro';
-import PaketKarti from '../../components/PaketKarti.astro';
+import AramaKutusu from '../../../components/AramaKutusu.astro';
+import HataKutusu from '../../../components/HataKutusu.astro';
+import KurulumKutusu from '../../../components/KurulumKutusu.astro';
+import PaketKarti from '../../../components/PaketKarti.astro';
 
 PARS paketleri standart Python paketleme araçlarıyla (`whl` / `tar.gz`)
 dağıtılır; yükleme ve yayımlama için `parskur` kullanılır.
@@ -18,12 +18,12 @@ dağıtılır; yükleme ve yayımlama için `parskur` kullanılır.
 	<PaketKarti
 		ad="pars-ornek-merhaba"
 		surum="0.1.0"
-		aciklama="PARS Paket İndeksi için örnek merhaba paketi."
+		aciklama="PARS Paket İndeksi için örnek merhaba paketi." baglanti="pars-ornek-merhaba/"
 	/>
 	<PaketKarti
 		ad="pars-turkce-dil"
 		surum="1.0.2"
-		aciklama="PARS dilinin kendisi; PyPI üzerinden yayınlanır."
+		aciklama="PARS dilinin kendisi; PyPI üzerinden yayınlanır." baglanti="pars-turkce-dil/"
 	/>
 </div>
 

@@ -1,0 +1,26 @@
+---
+title: Başlangıç
+description: PARS'a ilk adım — genel bakış, kurulum ve ilk program.
+---
+
+PARS, Python altyapısını kullanan, tamamen Türkçe sözdizimli bir programlama
+dilidir. Bu bölüm, dili kurmadan ilk programını çalıştırmaya kadar götürür.
+
+## Bu bölümde
+
+- [Genel Bakış](genel-bakis/) — PARS nedir, ne sunar?
+- [Kurulum](kurulum/) — `pip` veya `parskur` ile kurulum
+- [İlk Program](ilk-program/) — merhaba dünya ve çalıştırma
+- [Etkileşimli Mod (REPL)](repl/) — satır satır deneme
+- [Komut Satırı](komut-satiri/) — `pars` komutları
+- [Paketler](paketler/) — `parskur` ve PARS Paket İndeksi
+
+## Hızlı başlangıç
+
+```bash
+pip install pars-turkce-dil
+```
+
+```pars
+yaz("Merhaba, Dünya!")
+```

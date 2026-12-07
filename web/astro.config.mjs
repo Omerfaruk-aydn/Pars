@@ -46,9 +46,20 @@ export default defineConfig({
 				},
 			],
 			sidebar: [
-				{ label: 'Başlangıç', slug: 'baslangic' },
-				{ label: 'Dil Referansı', slug: 'referans' },
-				{ label: 'Paketler', slug: 'paketler' },
+				{
+					label: 'Başlangıç',
+					items: [{ autogenerate: { directory: 'baslangic' } }],
+				},
+				{
+					label: 'Dil Referansı',
+					items: [{ autogenerate: { directory: 'referans' } }],
+				},
+				{
+					label: 'Paketler',
+					items: [{ autogenerate: { directory: 'paketler' } }],
+				},
+				{ label: 'Topluluk', slug: 'topluluk' },
+				{ label: 'Hakkında', slug: 'hakkinda' },
 			],
 		}),
 	],
