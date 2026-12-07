@@ -4,7 +4,8 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://pars.is-a.dev',
+	site: 'https://mrcbrbn5361.github.io',
+	base: '/Pars',
 	integrations: [
 		starlight({
 			title: 'PARS',
