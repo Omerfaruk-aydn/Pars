@@ -6,14 +6,20 @@ on:
   pull_request:
     branches: [ main ]
 
+concurrency:
+  # Aynı dal için yeni push eski koşuyu iptal eder (boşa runner harcamaz).
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python-version: ['3.10', '3.11', '3.12', '3.13']
+        python-version: ['3.10', '3.11', '3.12', '3.13', '3.14']
         include:
           # macOS dakikaları 10x ücretlendirilir; tek sürüm yeterli.
           - os: macos-latest
