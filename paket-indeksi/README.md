@@ -51,6 +51,24 @@ python -c "from pars_ornek_merhaba import selamla; print(selamla('PARS'))"
 
 `parskur` pip tabanlı olduğu için aynı indeks `pip` yapılandırmasıyla kullanılabilir.
 
+## Yayınlama akışı (sunucusuz)
+
+1. Paketi derle: `python -m build`
+2. Dosyaları bir GitHub Release'e yükle (asset olarak)
+3. `web/src/data/paketler.json` manifestine ad, sürüm, dosya adresi ve
+   `sha256` özetini ekle
+4. `cd web; pnpm build` → `dist/simple/` (PEP 503) üretilir ve siteyle yayınlanır
+
+Kullanıcı tarafı:
+
+```bash
+pip install --index-url https://mrcbrbn5361.github.io/Pars/simple/ pars-ornek-merhaba
+```
+
+Başvurular GitHub issue formu ile alınır:
+`.github/ISSUE_TEMPLATE/paket-yayinla.yml`; alanlar
+`.github/workflows/paket-dogrula.yml` ile otomatik doğrulanır.
+
 ## Notlar
 
 - Bu bir **MVP**'dir; gerçek dağıtımda kimlik doğrulama, HTTPS, yedekleme ve

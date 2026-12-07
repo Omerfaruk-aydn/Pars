@@ -1,0 +1,60 @@
+name: Paket Başvurusu Doğrula
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  dogrula:
+    if: contains(github.event.issue.labels.*.name, 'paket-basvurusu')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Başvuruyu doğrula ve yorum yaz
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const govde = context.payload.issue.body || '';
+            const alan = (etiket) => {
+              const d = new RegExp('### ' + etiket + '\\s*\\n+([\\s\\S]*?)(?=\\n### |$)');
+              const e = govde.match(d);
+              return e ? e[1].trim() : '';
+            };
+
+            const ad = alan('Paket adı');
+            const surum = alan('Sürüm');
+            const aciklama = alan('Kısa açıklama');
+            const lisans = alan('Lisans');
+            const kaynak = alan('Kaynak kod adresi');
+            const dosya = alan('Paket dosyası adresi \\(.whl veya .tar.gz\\)');
+            const sha = alan('SHA-256 özeti');
+            const onay = alan('Onay');
+
+            const hatalar = [];
+            if (!/^[a-z0-9]([a-z0-9._-]*[a-z0-9])?$/.test(ad)) hatalar.push('Paket adı geçersiz (küçük harf, harf/rakam/./-/_).');
+            if (!/^\d+(\.\d+)+([.-]?[a-zA-Z0-9]+)*$/.test(surum)) hatalar.push('Sürüm geçersiz (örn. 0.1.0).');
+            if (aciklama.length < 10 || aciklama.length > 300) hatalar.push('Açıklama 10-300 karakter olmalı.');
+            if (!lisans) hatalar.push('Lisans belirtilmeli.');
+            if (!/^https:\/\//.test(kaynak)) hatalar.push('Kaynak adresi https olmalı.');
+            if (!/^https:\/\/github\.com\/.+/.test(dosya)) hatalar.push('Paket dosyası şimdilik https://github.com üzerinde olmalı.');
+            if (!/\.(whl|tar\.gz)$/.test(dosya)) hatalar.push('Paket dosyası .whl veya .tar.gz olmalı.');
+            if (!/^[a-f0-9]{64}$/.test(sha)) hatalar.push('SHA-256 64 karakterlik küçük harf hex olmalı.');
+            if (!/\[[xX]\]/.test(onay)) hatalar.push('Onay kutusu işaretlenmeli.');
+
+            const baslik = hatalar.length
+              ? '❌ Paket başvurusu doğrulanamadı'
+              : '✅ Paket başvurusu doğrulandı';
+            const govdeYorum = hatalar.length
+              ? baslik + '\n\nDüzeltilmesi gerekenler:\n' + hatalar.map((h) => '- ' + h).join('\n')
+              : baslik + `\n\n- Paket: \`${ad}\` ${surum}\n- Dosya: ${dosya}\n- SHA-256: \`${sha}\`\n\nBakımcı incelemesinden sonra indekse eklenecek.`;
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: govdeYorum,
+            });

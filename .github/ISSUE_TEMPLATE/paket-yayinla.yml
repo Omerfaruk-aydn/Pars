@@ -1,0 +1,69 @@
+name: Paket Yayınla
+description: PARS Paket İndeksi'ne yeni bir paket ekle
+title: "[Paket] "
+labels: ["paket-basvurusu"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        PARS Paket İndeksi'ne paket eklemek için bu formu doldur.
+        Paket dosyaları **https** üzerinden erişilebilir olmalı (şimdilik GitHub Releases).
+        Başvuru otomatik doğrulanır; eksik/hatalı alan varsa yorum olarak bildirilir.
+  - type: input
+    id: paket-adi
+    attributes:
+      label: Paket adı
+      description: Küçük harf; harf, rakam, nokta, tire ve alt çizgi.
+      placeholder: ornek-paket
+    validations:
+      required: true
+  - type: input
+    id: surum
+    attributes:
+      label: Sürüm
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: aciklama
+    attributes:
+      label: Kısa açıklama
+      description: 10-300 karakter.
+    validations:
+      required: true
+  - type: input
+    id: lisans
+    attributes:
+      label: Lisans
+      description: SPDX kimliği (örn. MIT, Apache-2.0).
+      placeholder: MIT
+    validations:
+      required: true
+  - type: input
+    id: kaynak
+    attributes:
+      label: Kaynak kod adresi
+      placeholder: https://github.com/kullanici/proje
+    validations:
+      required: true
+  - type: input
+    id: dosya
+    attributes:
+      label: Paket dosyası adresi (.whl veya .tar.gz)
+      placeholder: https://github.com/kullanici/proje/releases/download/v0.1.0/paket-0.1.0-py3-none-any.whl
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 özeti
+      description: Dosyanın 64 karakterlik sha256 değeri.
+    validations:
+      required: true
+  - type: checkboxes
+    id: onay
+    attributes:
+      label: Onay
+      options:
+        - label: Paketin bakımından sorumlu olduğumu, kötü amaçlı kod içermediğini ve kullanım koşullarını kabul ettiğimi onaylıyorum.
+          required: true
