@@ -32,12 +32,14 @@ jobs:
       run: twine check dist/*
 
     - name: PyPI'ye yükle
+      if: startsWith(github.ref, 'refs/tags/')
       env:
         TWINE_USERNAME: __token__
         TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
-      run: twine upload dist/*
+      run: twine upload --skip-existing dist/*
 
     - name: GitHub Release oluştur
+      if: startsWith(github.ref, 'refs/tags/')
       uses: softprops/action-gh-release@v1
       with:
         body_path: dokuman/DEGISIKLIK_GUNLUGU.md

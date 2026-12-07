@@ -4,12 +4,17 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
 
     - name: Python kur
       uses: actions/setup-python@v5
@@ -21,6 +26,11 @@ jobs:
 
     - name: Siteyi derle
       run: mkdocs build
+      working-directory: website
 
     - name: GitHub Pages'e yayımla
-      run: mkdocs gh-deploy --force
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        mkdocs gh-deploy --force
+      working-directory: website
