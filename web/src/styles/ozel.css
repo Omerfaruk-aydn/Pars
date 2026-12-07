@@ -370,6 +370,22 @@ a {
   font-size: 1.4rem;
 }
 
+/* ── İçindekiler ve başlık bağlantıları ─────────────────────────────── */
+/* Başlık yanındaki # ikonunu gizle; bölüm bağlantıları yol tabanlı. */
+.sl-anchor-link {
+  display: none;
+}
+
+starlight-toc nav a,
+nav[aria-labelledby='starlight__on-this-page'] a {
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+nav[aria-labelledby='starlight__on-this-page'] a:hover {
+  color: var(--sl-color-text-accent);
+  background: color-mix(in srgb, var(--pars-accent) 12%, transparent);
+}
+
 /* ── Hareket tercihi ────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,

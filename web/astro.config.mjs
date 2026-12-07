@@ -29,6 +29,10 @@ export default defineConfig({
 				alt: 'PARS',
 			},
 			customCss: ['./src/styles/ozel.css'],
+			components: {
+				TableOfContents: './src/components/TableOfContents.astro',
+				MobileTableOfContents: './src/components/MobileTableOfContents.astro',
+			},
 			expressiveCode: {
 				shiki: { langs: [parsDilbilgisi] },
 			},
