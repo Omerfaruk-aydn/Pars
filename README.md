@@ -215,6 +215,7 @@ altyapısını kurmak.
 Bu altyapı için sponsorluk (VPS/sunucu, gerekirse alan adı) desteği arıyorum.
 Destek veren kurum/kuruluşlar burada teşekkürle listelenecektir.
 
+- Çalışan MVP (demo): [`paket-indeksi/`](paket-indeksi/) — PyPI-uyumlu yerel indeks (pypiserver), örnek paket derleme/yükleme/kurma akışı test edildi
 - İletişim: GitHub Issues veya repo sahibi üzerinden
 - Proje: https://github.com/mrcbrbn5361/Pars
 - PyPI: https://pypi.org/project/pars-turkce-dil/
