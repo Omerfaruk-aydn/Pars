@@ -70,11 +70,12 @@ Python 3.8 ve üzeri.
 PARS kendi araçlarını sunar:
 
 ```bash
-parskur yükle requests      # pip install yerine
-parskur listele             # pip list yerine
-parspy dosya.py             # python dosya.py yerine
-parspy -c "print(1)"        # python -c yerine
+parskur yükle requests      # Paket yükleme
+parskur listele             # Yüklü paketler
+pars dosya.py               # Python dosyasını çalıştırma
 ```
+
+> Geri uyumluluk: `parspip` ve `parspy` çalışmaya devam eder.
 
 ## Standart kütüphanede neler var?
 

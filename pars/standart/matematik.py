@@ -199,6 +199,7 @@ def kovaryans(x: Sequence[Sayi], y: Sequence[Sayi]) -> float:
 
 # ── GENİŞLETİLMİŞ YARDIMCILAR (v1.0.1) ──────────────────────────────────
 
+
 def kare(x: Sayi) -> Sayi:
     """Karesini al."""
     return x * x

@@ -45,28 +45,30 @@ pars merhaba.pars
 
 ## Komutlar
 
-PARS artık Python araçlarını kendi adlarıyla sunar:
+PARS araçları Türkçe komut adlarıyla kullanılır:
 
-| PARS komutu | Karşılığı | Açıklama |
-|---|---|---|
-| `pars dosya.pars` | `python dosya.py` | PARS dosyasını çalıştırır |
-| `pars -g` | `python` | Etkileşimli PARS konsolu |
-| `parskur yükle paket` | `pip install paket` | Paket yükler |
-| `parspip yükle paket` | `pip install paket` | `parskur` ile aynı |
-| `parskur kaldır paket` | `pip uninstall paket` | Paket kaldırır |
-| `parskur listele` | `pip list` | Yüklü paketleri listeler |
-| `parskur dışa` | `pip freeze` | Bağımlılıkları dışa aktarır |
-| `pars köprü modül` | — | Python kütüphanesini PARS'a uyarlar |
-| `parspy dosya.py` | `python dosya.py` | Python dosyasını çalıştırır |
-| `parspy -c "kod"` | `python -c "kod"` | Python kodu çalıştırır |
-| `parspy -m modül` | `python -m modül` | Python modülü çalıştırır |
+| PARS komutu | Açıklama |
+|---|---|
+| `pars dosya.pars` | PARS dosyasını çalıştırır |
+| `pars --giris` | Etkileşimli PARS konsolu |
+| `parskur yükle <paket>` | Paket yükler |
+| `parskur kaldır <paket>` | Paket kaldırır |
+| `parskur listele` | Yüklü paketleri listeler |
+| `parskur dışa` | Bağımlılıkları dışa aktarır |
+| `pars köprü <modül>` | Python kütüphanesini PARS'a uyarlar |
+| `parskopru <modül>` | Köprü komutu (ayrı giriş) |
+| `pars derle <dosya.pars>` | Python dosyasına derler |
+| `pars --surum` | Sürüm bilgisini gösterir |
+
+> Geri uyumluluk: `parspip` (`parskur` takma adı), `parspy` (Python çalıştırma),
+> `--version/--help/--repl` gibi İngilizce bayraklar çalışmaya devam eder.
 
 Ek PARS komutları:
 
 ```bash
 pars -cevir dosya.pars     # Python karşılığını göster
 pars -kontrol dosya.pars   # Sözdizimi kontrolü
-pars -p dosya.pars         # Çalıştır + üretilen Python'u göster
+pars goster dosya.pars     # Çalıştır + üretilen Python'u göster
 pars derle dosya.pars      # .py dosyasına derle
 pars yeni projem          # Yeni proje iskeleti
 pars çalıştır <komut>     # Sistem komutu (kabuk yok)

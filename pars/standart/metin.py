@@ -193,6 +193,7 @@ def regex_bol(metin: str, desen: str) -> list:
 
 # ── GENİŞLETİLMİŞ YARDIMCILAR (v1.0.1) ──────────────────────────────────
 
+
 def kelimeler(s: str) -> list:
     """Metni kelimelere ayır."""
     return s.split()

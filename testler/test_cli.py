@@ -10,8 +10,10 @@ from pars.cli import komutlar, python_modu
 
 
 def test_surum(capsys):
+    from pars import __version__
+
     komutlar.main(['--surum'])
-    assert 'PARS v1.0.1' in capsys.readouterr().out
+    assert f'PARS v{__version__}' in capsys.readouterr().out
 
 
 def test_yardim(capsys):

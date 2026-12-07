@@ -122,8 +122,8 @@ def hata_goster(exc: Exception, pars_kodu: str,
     if isinstance(exc, SyntaxError):
         satir_no = exc.lineno or 0
         print(
-            _renkli(f'{turkce_tur}', KIRMIZI) +
-            _renkli(f'  (satır {satir_no})', GRI),
+            _renkli(f'{turkce_tur}', KIRMIZI)
+            + _renkli(f'  (satır {satir_no})', GRI),
             file=sys.stderr
         )
         if 0 < satir_no <= len(satirlar):
@@ -142,8 +142,8 @@ def hata_goster(exc: Exception, pars_kodu: str,
             son = kullanici_kareleri[-1]
             satir_no = son.lineno
             print(
-                _renkli(f'{turkce_tur}', KIRMIZI) +
-                _renkli(f'  (satır {satir_no})', GRI),
+                _renkli(f'{turkce_tur}', KIRMIZI)
+                + _renkli(f'  (satır {satir_no})', GRI),
                 file=sys.stderr
             )
             if 0 < satir_no <= len(satirlar):

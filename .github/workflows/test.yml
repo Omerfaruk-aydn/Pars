@@ -28,7 +28,7 @@ jobs:
         pip install -e ".[dev]"
 
     - name: Linting - flake8
-      run: flake8 pars/ --max-line-length=100 --ignore=E501,W503
+      run: flake8 pars/ --max-line-length=100 --extend-ignore=E501,W503,E241
 
     - name: Tip kontrolü - mypy
       run: mypy pars/ --ignore-missing-imports

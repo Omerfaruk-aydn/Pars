@@ -22,7 +22,7 @@ PROGRAM = 'parspy'
 
 BANNER = (
     f'PARS Python Modu v{__version__}\n'
-    'Python sürümü: ' + sys.version.split()[0] + '\n'
+    f'Python sürümü: {sys.version.split()[0]}\n'
     'Çıkmak için exit() veya Ctrl+Z yazın.\n'
 )
 

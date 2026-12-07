@@ -114,31 +114,33 @@ def _derle(dosya_yolu: str, hedef: str = None) -> None:
 
 def _yardim_metni() -> str:
     return f"""
-PARS v{__version__} — Türkçe Programlama Dili
+PARS v{__version__} - Türkçe Programlama Dili
 "Pars gibi hızlı. Türkçe gibi güzel."
 
 Kullanım:
-  pars <dosya.pars>           .pars (ve eski .prs) dosyası çalıştır
-  pars <dosya.kolay>          Kolay PARS dosyası çalıştır
-  pars <dosya.py>             Python dosyası çalıştır
-  pars -g                     Etkileşimli mod (REPL)
+  pars <dosya.pars>           .pars (ve eski .prs) dosyasını çalıştır
+  pars <dosya.kolay>          Kolay PARS dosyasını çalıştır
+  pars <dosya.py>             Python dosyasını çalıştır
+  pars --giris                Etkileşimli mod (konsol)
   pars -cevir <dosya.pars>    Python karşılığını göster
-  pars -p <dosya.pars>        Çalıştır + Python kodunu göster
+  pars goster <dosya.pars>    Çalıştır + Python kodunu göster
   pars -kontrol <dosya.pars>  Sözdizimi kontrolü
   pars derle <dosya.pars>     Python dosyasına derle
   pars köprü <modül>          Python kütüphanesini PARS'a uyarla
   pars köprü dışa <modül>     PARS sarmalayıcı (.pars) dosyası üret
-  pars -s                     Versiyon bilgisi
+  pars --surum                Sürüm bilgisi
   pars yeni <proje_adı>       Yeni proje oluştur
   pars çalıştır <komut>       Sistem komutu çalıştır
 
 Ayrı komutlar:
-  parskur yükle <paket>       Paket yükle (pip yerine)
-  parspip yükle <paket>       parskur ile aynı (pip yerine)
+  parskur yükle <paket>       Paket yükle
   parskur kaldır <paket>      Paket kaldır
   parskur listele             Yüklü paketleri listele
-  parspy <dosya.py>           Python dosyası çalıştır (python yerine)
-  parspy -c "kod"             Python kodu çalıştır
+  parskur dışa                Bağımlılıkları dışa aktar
+  parskopru <modül>           Köprü komutu (ayrı giriş)
+
+Not: Eski/İngilizce takma adlar (parspip, parspy, --version, --help, --repl)
+geri uyumluluk için çalışmaya devam eder.
 
 Daha fazla: https://parsdil.com
 """
@@ -229,7 +231,7 @@ def main(argv=None) -> None:
         return
 
     # Python kodunu göster + çalıştır
-    if komut == '-p':
+    if komut in ('-p', '--goster', 'goster'):
         if not kalan:
             print('Kullanım: pars -p <dosya.pars>', file=sys.stderr)
             sys.exit(1)

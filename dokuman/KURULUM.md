@@ -25,7 +25,6 @@ pip install -e ".[dev]"
 ```bash
 pars --surum
 parskur --surum
-parspy --surum
 ```
 
 Çıktı:
@@ -51,10 +50,10 @@ Merhaba, Dünya!
 
 ```bash
 pars merhaba.pars          # PARS çalıştır
-pars -g                   # PARS REPL
-parskur yükle requests    # pip install yerine
-parspip yükle requests    # pip install yerine
-pars köprü json           # Python kütüphanesini PARS'a uyarla
-parspy dosya.py           # python dosya.py yerine
-parspy -c "print(1)"      # python -c yerine
+pars --giris               # Etkileşimli konsol
+parskur yükle requests     # Paket yükle
+pars köprü json            # Python kütüphanesini PARS'a uyarla
+pars dosya.py              # Python dosyasını çalıştır
 ```
+
+> Geri uyumluluk: `parspip` (`parskur` takma adı) ve `parspy` çalışmaya devam eder.

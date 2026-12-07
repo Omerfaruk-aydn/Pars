@@ -45,13 +45,13 @@ pars merhaba.pars
 
 ```bash
 pars dosya.pars          # Çalıştır
-pars -g                  # Etkileşimli mod (REPL)
+pars --giris             # Etkileşimli mod
 pars -cevir dosya.pars   # Python karşılığını göster
-pars -p dosya.pars       # Çalıştır + Python kodunu göster
+pars goster dosya.pars   # Çalıştır + Python kodunu göster
 pars -kontrol dosya.pars # Sözdizimi kontrolü
-pars -s                  # Versiyon bilgisi
-pars paket yükle <paket> # pip install
-pars yeni <proje_adı>   # Yeni proje oluştur
+pars --surum             # Sürüm bilgisi
+parskur yükle <paket>    # Paket yükle
+pars yeni <proje_adı>    # Yeni proje oluştur
 ```
 
 ## Python Kütüphaneleri

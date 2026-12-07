@@ -128,4 +128,4 @@ ASCII yazımlar da geçerlidir (örn. `tam_sayi`).
 | `paket_yükle("numpy")` | `parskur yükle numpy` |
 | `paket_listele()` | `parskur listele` |
 
-Komut satırında `pip` yerine `parskur`, `python` yerine `parspy` kullanın.
+Komut satırında paket işlemleri için parskur, Python dosyası çalıştırmak için pars kullanın. (parspip/parspy uyumluluk için çalışır.)

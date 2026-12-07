@@ -1,5 +1,21 @@
 # Değişiklik Günlüğü
 
+## v1.0.2 (Komut yüzeyi Türkçeleştirme + kalite düzeltmeleri)
+
+### Komut yüzeyi (Türkçe birincil)
+- Yardım metni ve README/dokümanlar Türkçe-birincil komutlara güncellendi
+- pars goster <dosya.pars> eklendi (-p geri uyumlu)
+- --giris/--surum/--yardim birincil bayraklar olarak öne çıkarıldı
+- parspip/parspy ve İngilizce bayraklar geri uyumluluk için korunuyor
+
+### Kalite ve CI
+- Flake8 hataları giderildi (W504/E741/E302); .flake8 yapılandırması eklendi
+- CI lint komutu .flake8 ile uyumlu hale getirildi (E241 hizalama stili için)
+
+### Paketleme / hijyen
+- Sürüm ve paket meta verileri tutarlı hale getirildi (1.0.2)
+- Depodaki izlenen geçici .txt dosyası kaldırıldı
+
 ## v1.0.1 (Hata düzeltmeleri + genişletilmiş standart kütüphane)
 
 ### Yeni komutlar

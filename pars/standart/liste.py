@@ -97,8 +97,8 @@ def ortak_elemanlar(*listeler) -> list:
     if not listeler:
         return []
     kume = set(listeler[0])
-    for l in listeler[1:]:
-        kume &= set(l)
+    for lst in listeler[1:]:
+        kume &= set(lst)
     return list(kume)
 
 
@@ -107,8 +107,8 @@ def fark(*listeler) -> list:
     if not listeler:
         return []
     sonuc = set(listeler[0])
-    for l in listeler[1:]:
-        sonuc -= set(l)
+    for lst in listeler[1:]:
+        sonuc -= set(lst)
     return list(sonuc)
 
 
@@ -116,8 +116,8 @@ def birlesim(*listeler) -> list:
     """Tüm listelerin birleşimi (benzersiz)."""
     sonuc = []
     goruldu = set()
-    for l in listeler:
-        for eleman in l:
+    for lst in listeler:
+        for eleman in lst:
             if eleman not in goruldu:
                 goruldu.add(eleman)
                 sonuc.append(eleman)
@@ -211,6 +211,7 @@ def kuyruktan_al(kuyruk: list) -> Any:
 
 # ── GENİŞLETİLMİŞ YARDIMCILAR (v1.0.1) ──────────────────────────────────
 
+
 def ilk(liste: list, n: int = 1):
     """İlk eleman(lar)."""
     return liste[0] if n == 1 else liste[:n]
@@ -295,7 +296,7 @@ def kesisim(*listeler) -> list:
         return []
     sonuc = []
     for eleman in listeler[0]:
-        if all(eleman in l for l in listeler[1:]) and eleman not in sonuc:
+        if all(eleman in lst for lst in listeler[1:]) and eleman not in sonuc:
             sonuc.append(eleman)
     return sonuc
 
