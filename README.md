@@ -29,11 +29,13 @@ kendi komutları (`parskur`, `parskopru` vb.) eklendi. PARS kaynak
 uzantısı artık **`.pars`** (eski `.prs` uyumlu). Python kütüphanelerini
 Türkçe sözdizimine uyarlayan bir **köprü** sistemi de eklendi.
 
-**1.0.2 güncellemeleri:**
-- Komut yardım/CLI ve dokümanlarda Türkçe-birincil komut yüzeyi
-- `pars goster <dosya.pars>` eklendi (`-p` uyumlu); `--giris/--surum/--yardim` öne çıkarıldı
-- Eski/İngilizce takma adlar (`parspip`, `parspy`, `--version` vb.) geri uyumlu korunuyor
-- Flake8/CI lint düzeltmeleri ve paket metadata tutarlılığı iyileştirildi
+**1.0.2 güncellemeleri (1.0.1’den sonra):**
+- **Türkçe komut yüzeyi (birincil):** CLI yardım metni ve dokümanlar Türkçe komutlara göre güncellendi (`--giris`, `--surum`, `--yardim` vb.).
+- **Yeni/iyileştirilen komutlar:** `pars goster <dosya.pars>` eklendi (`-p` ile uyumlu). `parskur` birincil paket yöneticisi olarak öne çıkarıldı.
+- **Geri uyumluluk:** Eski/İngilizce takma adlar çalışmaya devam eder (`parspip`, `parspy`, `--version`, `--help`, `--repl`, `-p` vb.).
+- **Kalite/CI:** Gerçek flake8 hataları giderildi; `.flake8` eklendi; CI lint ayarı uyumlu hale getirildi.
+- **Paketleme:** Sürüm ve metadata tutarlılığı düzeltildi (1.0.2), depo hijyeni iyileştirildi.
+- **Test:** 332 test geçiyor.
 
 ## Kurulum
 
