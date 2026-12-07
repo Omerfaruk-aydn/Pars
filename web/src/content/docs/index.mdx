@@ -1,0 +1,58 @@
+---
+title: PARS
+description: Türkçe Programlama Dili
+template: splash
+hero:
+  tagline: Pars gibi hızlı. Türkçe gibi güzel.
+  actions:
+    - text: Başla
+      link: /baslangic/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/mrcbrbn5361/Pars
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+PARS, Python altyapısını kullanan, tamamen Türkçe sözdizimli bir programlama dilidir.
+
+## Hızlı Başlangıç
+
+```bash
+pip install pars-turkce-dil
+```
+
+```pars
+yaz("Merhaba, Dünya!")
+```
+
+## Özellikler
+
+<CardGrid stagger>
+	<Card title="Türkçe sözdizimi" icon="pencil">
+		Anahtar kelimeler, hata mesajları ve dokümantasyon Türkçe.
+	</Card>
+	<Card title="Python ekosistemi" icon="rocket">
+		Tüm Python kütüphaneleri PARS içinden kullanılabilir.
+	</Card>
+	<Card title="Paket yöneticisi" icon="add-document">
+		`parskur` ile paket yükle; PARS Paket İndeksi ile kendi kütüphaneni yayımla.
+	</Card>
+	<Card title="Standart kütüphane" icon="open-book">
+		28 modüllü Türkçe standart kütüphane ve 31 örnek program.
+	</Card>
+</CardGrid>
+
+## Komutlar
+
+```bash
+pars dosya.pars             # PARS dosyası çalıştır
+pars -g                     # Etkileşimli mod (REPL)
+pars -cevir dosya.pars      # Python karşılığını göster
+pars -kontrol dosya.pars    # Sözdizimi kontrolü
+pars derle dosya.pars       # Python'a derle
+parskur yükle requests      # Paket yükle (pip yerine)
+parspy dosya.py             # Python çalıştır (python yerine)
+```

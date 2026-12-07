@@ -1,0 +1,30 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+// https://astro.build/config
+export default defineConfig({
+	site: 'https://pars.is-a.dev',
+	integrations: [
+		starlight({
+			title: 'PARS',
+			description: 'PARS — Türkçe Programlama Dili. Pars gibi hızlı, Türkçe gibi güzel.',
+			defaultLocale: 'root',
+			locales: {
+				root: { label: 'Türkçe', lang: 'tr' },
+			},
+			social: [
+				{
+					icon: 'github',
+					label: 'GitHub',
+					href: 'https://github.com/mrcbrbn5361/Pars',
+				},
+			],
+			sidebar: [
+				{ label: 'Başlangıç', slug: 'baslangic' },
+				{ label: 'Dil Referansı', slug: 'referans' },
+				{ label: 'Paketler', slug: 'paketler' },
+			],
+		}),
+	],
+});
