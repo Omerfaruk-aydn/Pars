@@ -4,6 +4,9 @@
 
 PARS, Python altyapısını kullanan, tamamen Türkçe sözdizimli bir programlama dilidir.
 
+> Proje kökeni: Bu çalışma [Omerfaruk-aydn/Pars](https://github.com/Omerfaruk-aydn/Pars)
+> deposundaki orijinal projeden devralınmış ve geliştirilmeye devam etmektedir.
+
 ## Kurulum
 
 ```bash
