@@ -3,7 +3,7 @@
 ## pip ile Kurulum
 
 ```bash
-pip install pars-dil
+pip install pars-turkce-dil
 ```
 
 ## Kaynak Koddan Kurulum
@@ -24,21 +24,36 @@ pip install -e ".[dev]"
 
 ```bash
 pars --surum
+parskur --surum
 ```
 
 Çıktı:
+
 ```
-PARS v1.0.0
+PARS v1.0.1
 ```
 
 ## İlk Program
 
 ```bash
-echo 'yaz("Merhaba, Dünya!")' > merhaba.prs
-pars merhaba.prs
+echo 'yaz("Merhaba, Dünya!")' > merhaba.pars
+pars merhaba.pars
 ```
 
 Çıktı:
+
 ```
 Merhaba, Dünya!
 ```
+
+## Komutlar
+
+```bash
+pars merhaba.pars          # PARS çalıştır
+pars --giris               # Etkileşimli konsol
+parskur yükle requests     # Paket yükle
+pars köprü json            # Python kütüphanesini PARS'a uyarla
+pars dosya.py              # Python dosyasını çalıştır
+```
+
+> Geri uyumluluk: `parspip` (`parskur` takma adı) ve `parspy` çalışmaya devam eder.
