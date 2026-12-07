@@ -40,6 +40,10 @@ jobs:
       run: pnpm build
       working-directory: web
 
+    - name: Bağlantı ve yineleme kontrolü
+      run: node scripts/baglanti-kontrol.mjs
+      working-directory: web
+
     - name: Sayfa artifaktını yükle
       uses: actions/upload-pages-artifact@v5
       with:

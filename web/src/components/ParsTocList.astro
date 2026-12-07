@@ -7,10 +7,12 @@ interface Props {
 	isMobile?: boolean;
 }
 const { toc, depth = 0, isMobile = false } = Astro.props;
+// Sayfa başlığı (_top) içindekilere girmez.
+const basliklar = toc.filter((baslik) => baslik.slug !== '_top');
 ---
 
 <ul class:list={{ isMobile }}>
-	{toc.map((baslik) => (
+	{basliklar.map((baslik) => (
 		<li>
 			<a href={baslik.slug + '/'}><span>{baslik.text}</span></a>
 			{baslik.children.length > 0 && (

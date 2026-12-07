@@ -7,6 +7,7 @@
     "start": "astro dev",
     "build": "astro build && node scripts/bolum-yollar.mjs && node scripts/simple-indeks.mjs",
     "preview": "astro preview",
+    "kontrol": "node scripts/baglanti-kontrol.mjs",
     "astro": "astro"
   },
   "dependencies": {

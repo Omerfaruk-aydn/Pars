@@ -13,7 +13,7 @@ dilidir. Bu bölüm, dili kurmadan ilk programını çalıştırmaya kadar göt�
 - [İlk Program](ilk-program/) — merhaba dünya ve çalıştırma
 - [Etkileşimli Mod (REPL)](repl/) — satır satır deneme
 - [Komut Satırı](komut-satiri/) — `pars` komutları
-- [Paketler](paketler/) — `parskur` ve PARS Paket İndeksi
+- [Paketler](../paketler/) — `parskur` ve PARS Paket İndeksi
 
 ## Hızlı başlangıç
 
