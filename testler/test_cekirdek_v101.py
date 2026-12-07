@@ -124,3 +124,14 @@ class TestOrnekProgram:
             "iddia Kedi().ses() == 'miyav'"
         )
         assert calistir(kod) is True
+
+
+def test_acik_varsayilan_utf8(tmp_path):
+    from pars.cekirdek.esleme import PARS_BUILTINS
+    acik = PARS_BUILTINS['açık']
+    dosya = tmp_path / 'turkce.txt'
+    with acik(dosya, 'w') as f:
+        assert f.encoding.lower().replace('-', '') == 'utf8'
+        f.write('çğıöşü')
+    with acik(dosya, 'r') as f:
+        assert f.read() == 'çğıöşü'

@@ -163,6 +163,14 @@ def _paket_listele() -> None:
     paket_listele()
 
 
+def _utf8_acik(dosya, kip: str = 'r', *argumanlar, **secenekler):
+    """Metin modunda varsayılan kodlaması UTF-8 olan open sarmalayıcısı."""
+    if ('b' not in kip and 'encoding' not in secenekler
+            and not argumanlar):
+        secenekler['encoding'] = 'utf-8'
+    return open(dosya, kip, *argumanlar, **secenekler)
+
+
 def _modul_al(ad: str, takma: str = None) -> Any:
     """Herhangi bir Python modülünü Türkçe kod içinden içe aktar."""
     import importlib
@@ -178,8 +186,8 @@ PARS_BUILTINS: Dict[str, Any] = {
     'yaz':                  _yaz,
     'girdial':              _girdial,
     'oku':                  _girdial,
-    'açık':                 open,
-    'acik':                 open,
+    'açık':                 _utf8_acik,
+    'acik':                 _utf8_acik,
 
     # ── TİP DÖNÜŞÜMÜ ──────────────────────────────────────────────────────
     'tam_sayı':             int,
