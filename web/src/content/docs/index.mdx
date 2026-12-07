@@ -15,14 +15,16 @@ hero:
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
+import KurulumKutusu from '../../components/KurulumKutusu.astro';
+import Rozet from '../../components/Rozet.astro';
 
 PARS, Python altyapısını kullanan, tamamen Türkçe sözdizimli bir programlama dilidir.
 
 ## Hızlı Başlangıç
 
-```bash
-pip install pars-turkce-dil
-```
+<Rozet tur="surum">PyPI · v1.0.2</Rozet>
+
+<KurulumKutusu komut="pip install pars-turkce-dil" />
 
 ```pars
 yaz("Merhaba, Dünya!")

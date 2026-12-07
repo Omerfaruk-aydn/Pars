@@ -1,0 +1,12 @@
+---
+interface Props {
+	baslik?: string;
+	satir?: number | string;
+}
+const { baslik = 'Hata', satir } = Astro.props;
+---
+
+<div class="pars-hata" role="alert">
+	<strong>{baslik}</strong>{satir ? ` (satır ${satir})` : ''}
+	<slot />
+</div>

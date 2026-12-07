@@ -1,0 +1,8 @@
+---
+interface Props {
+	tur?: 'surum' | 'notr' | 'basari';
+}
+const { tur = 'notr' } = Astro.props;
+---
+
+<span class={`pars-rozet pars-rozet--${tur}`}><slot /></span>

@@ -14,6 +14,9 @@ importers:
       '@fontsource/ibm-plex-sans':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/ibm-plex-serif':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/jetbrains-mono':
         specifier: ^5.3.1
         version: 5.3.1
@@ -315,6 +318,9 @@ packages:
 
   '@fontsource/ibm-plex-sans@5.3.1':
     resolution: {integrity: sha512-hoPG0UApEs3Ih291ylTaf0nRsX8XJOC6xixDJrjyycEUtsNaEG7u4d2YSljBtxfeMtyBJYITGZXq2ssa1J4nQA==}
+
+  '@fontsource/ibm-plex-serif@5.3.1':
+    resolution: {integrity: sha512-UGev7zFbdSDtfmpi0AVDU4xFxPe1Z6UU5rwBqJzQ7LA5HyZmz7VAFez+AH0Vo7497cgzmXQlW4OCtHmhxyxJPA==}
 
   '@fontsource/jetbrains-mono@5.3.1':
     resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
@@ -1934,6 +1940,8 @@ snapshots:
       '@expressive-code/core': 0.44.4
 
   '@fontsource/ibm-plex-sans@5.3.1': {}
+
+  '@fontsource/ibm-plex-serif@5.3.1': {}
 
   '@fontsource/jetbrains-mono@5.3.1': {}
 

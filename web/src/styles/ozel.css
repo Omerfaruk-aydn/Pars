@@ -2,43 +2,90 @@
 @import '@fontsource/ibm-plex-sans/500.css';
 @import '@fontsource/ibm-plex-sans/600.css';
 @import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/ibm-plex-serif/400-italic.css';
 @import '@fontsource/jetbrains-mono/400.css';
 @import '@fontsource/jetbrains-mono/500.css';
 
-/* ── PARS tasarım belirteçleri ─────────────────────────────────────────── */
+/* ── PARS tasarım sistemi belirteçleri (web/design.md) ─────────────────── */
 :root {
-  --pars-amber: #f3b134;
-  --pars-amber-koyu: #ef9f27;
-  --pars-amber-acik: #f8c442;
-  --pars-lacivert: #0f172a;
-  --pars-lacivert-2: #1e293b;
+  /* Renk */
+  --pars-primary: #0f172a;
+  --pars-accent: #f3b134;
+  --pars-accent-hover: #ef9f27;
+  --pars-accent-soft: #f8c442;
+  --pars-canvas: #ffffff;
+  --pars-surface: #f8f4ea;
+  --pars-surface-sunken: #f1ecdf;
+  --pars-ink: #0f172a;
+  --pars-body: #334155;
+  --pars-muted: #64748b;
+  --pars-faint: #cbd5e1;
+  --pars-hairline: #e4d9be;
+  --pars-success: #2f855a;
+  --pars-warning: #b45309;
+  --pars-danger: #c2410c;
+  --pars-info: #0e7490;
+  --pars-accent-1: #fff7e3;
+  --pars-accent-2: #fde7b8;
+  --pars-accent-4: #b45309;
+  --pars-accent-5: #7c2d12;
+  --pars-accent-6: #d98e1b;
 
-  --sl-font: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
-    sans-serif;
+  /* Boşluk */
+  --pars-bosluk-xxs: 4px;
+  --pars-bosluk-xs: 8px;
+  --pars-bosluk-sm: 12px;
+  --pars-bosluk-md: 16px;
+  --pars-bosluk-lg: 20px;
+  --pars-bosluk-xl: 24px;
+  --pars-bosluk-xxl: 32px;
+  --pars-bosluk-xxxl: 40px;
+  --pars-bosluk-bolum: 48px;
+  --pars-bosluk-band: 64px;
+
+  /* Yarıçap */
+  --pars-yaricap-xs: 4px;
+  --pars-yaricap-sm: 6px;
+  --pars-yaricap-md: 10px;
+  --pars-yaricap-lg: 14px;
+  --pars-yaricap-xl: 20px;
+  --pars-yaricap-pill: 999px;
+
+  /* Gölge */
+  --pars-golge-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --pars-golge-md: 0 4px 12px rgb(15 23 42 / 0.08);
+  --pars-golge-lg: 0 12px 32px rgb(15 23 42 / 0.12);
+  --pars-odak: 0 0 0 3px rgb(243 177 52 / 0.35);
+
+  /* Tipografi */
+  --sl-font: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', sans-serif;
   --sl-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code',
     'Consolas', monospace;
+  --pars-serif: 'IBM Plex Serif', Georgia, serif;
 
-  /* Koyu tema (varsayılan) */
+  /* Starlight eşlemesi */
   --sl-color-accent-low: #3b2a0a;
-  --sl-color-accent: var(--pars-amber);
-  --sl-color-accent-high: var(--pars-amber-acik);
-  --sl-color-text-accent: var(--pars-amber-acik);
+  --sl-color-accent: var(--pars-accent);
+  --sl-color-accent-high: var(--pars-accent-soft);
+  --sl-color-text-accent: var(--pars-accent-soft);
 }
 
 :root[data-theme='light'] {
-  --sl-color-accent-low: #fef3c7;
-  --sl-color-accent: var(--pars-amber);
-  /* Beyaz üzerinde okunabilir koyu amber */
-  --sl-color-accent-high: #a16207;
-  --sl-color-text-accent: #a16207;
-  --sl-color-bg: #fffdf8;
-  --sl-color-bg-nav: #ffffff;
+  --sl-color-accent-low: var(--pars-accent-1);
+  --sl-color-accent: var(--pars-accent);
+  --sl-color-accent-high: var(--pars-accent-4);
+  --sl-color-text-accent: var(--pars-accent-4);
+  --sl-color-bg: var(--pars-canvas);
+  --sl-color-bg-nav: var(--pars-canvas);
+  --sl-color-bg-sidebar: var(--pars-canvas);
+  --sl-color-hairline: var(--pars-hairline);
 }
 
 /* ── Genel ─────────────────────────────────────────────────────────────── */
 ::selection {
-  background: var(--pars-amber);
-  color: var(--pars-lacivert);
+  background: var(--pars-accent);
+  color: var(--pars-primary);
 }
 
 body {
@@ -49,23 +96,30 @@ a {
   text-underline-offset: 3px;
 }
 
-/* ── Başlık ve logo ────────────────────────────────────────────────────── */
-.site-title img {
-  border-radius: 8px;
+:focus-visible {
+  outline: none;
+  box-shadow: var(--pars-odak);
+  border-radius: var(--pars-yaricap-xs);
 }
 
+.site-title img {
+  border-radius: var(--pars-yaricap-xs);
+}
+
+/* ── Hero ──────────────────────────────────────────────────────────────── */
 .hero {
-  border-radius: 20px;
-  padding: clamp(1.25rem, 4vw, 3rem);
+  border-radius: var(--pars-yaricap-xl);
+  padding: clamp(1.5rem, 4vw, 3rem);
   background: radial-gradient(
     65% 90% at 85% 0%,
-    color-mix(in srgb, var(--pars-amber) 20%, transparent),
+    color-mix(in srgb, var(--pars-accent) 22%, transparent),
     transparent 70%
   );
 }
 
 .hero h1 {
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
 
 .hero .tagline {
@@ -75,40 +129,224 @@ a {
 
 /* ── Markdown içeriği ──────────────────────────────────────────────────── */
 .sl-markdown-content h2 {
-  border-inline-start: 4px solid var(--pars-amber);
+  border-inline-start: 4px solid var(--pars-accent);
   padding-inline-start: 0.7rem;
   letter-spacing: -0.01em;
 }
 
+.sl-markdown-content h3 {
+  letter-spacing: -0.01em;
+}
+
+.sl-markdown-content blockquote {
+  font-family: var(--pars-serif);
+  font-style: italic;
+  border-inline-start-color: var(--pars-accent);
+}
+
 .sl-markdown-content pre {
-  border-radius: 12px;
-  border: 1px solid
-    color-mix(in srgb, var(--sl-color-gray-5) 60%, transparent);
+  border-radius: var(--pars-yaricap-md);
+  border: 1px solid color-mix(in srgb, var(--sl-color-gray-5) 60%, transparent);
 }
 
 .sl-markdown-content :not(pre) > code {
-  border-radius: 6px;
+  border-radius: var(--pars-yaricap-xs);
   padding: 0.1em 0.35em;
 }
 
-/* ── Kartlar ───────────────────────────────────────────────────────────── */
+/* ── Düğmeler ─────────────────────────────────────────────────────────── */
+.pars-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pars-bosluk-xs);
+  height: 40px;
+  padding: 0 var(--pars-bosluk-md);
+  border-radius: var(--pars-yaricap-sm);
+  font-family: var(--sl-font);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pars-btn--birincil {
+  background: var(--pars-primary);
+  color: #fff;
+  border: 1px solid var(--pars-primary);
+  box-shadow: var(--pars-golge-sm);
+}
+
+.pars-btn--birincil:hover {
+  background: #1e293b;
+  color: #fff;
+}
+
+.pars-btn--vurgu {
+  background: var(--pars-accent);
+  color: var(--pars-primary);
+  border: 1px solid var(--pars-accent-6);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.pars-btn--vurgu:hover {
+  background: var(--pars-accent-hover);
+  color: var(--pars-primary);
+}
+
+.pars-btn--hayalet {
+  background: transparent;
+  color: var(--pars-ink);
+  border: 1px solid var(--pars-hairline);
+}
+
+.pars-btn--hayalet:hover {
+  background: var(--pars-surface);
+}
+
+/* ── Rozetler ────────────────────────────────────────────────────────── */
+.pars-rozet {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--pars-yaricap-pill);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.pars-rozet--surum {
+  background: var(--pars-accent-1);
+  color: var(--pars-accent-5);
+  border: 1px solid var(--pars-accent-2);
+}
+
+.pars-rozet--notr {
+  background: var(--pars-surface);
+  color: var(--pars-muted);
+  border: 1px solid var(--pars-faint);
+}
+
+.pars-rozet--basari {
+  background: #ecfdf3;
+  color: var(--pars-success);
+  border: 1px solid #bbf7d0;
+}
+
+/* ── Kartlar ─────────────────────────────────────────────────────────── */
 .card {
-  border-radius: 14px;
+  border-radius: var(--pars-yaricap-lg);
   transition: transform 180ms ease, box-shadow 180ms ease,
     border-color 180ms ease;
 }
 
 .card:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--pars-amber) 55%, transparent);
-  box-shadow: 0 10px 26px rgb(15 23 42 / 0.12);
+  border-color: color-mix(in srgb, var(--pars-accent) 55%, transparent);
+  box-shadow: var(--pars-golge-md);
 }
 
-/* ── Özellik bölümleri ─────────────────────────────────────────────────── */
+.pars-paket-karti {
+  display: grid;
+  gap: var(--pars-bosluk-xs);
+  padding: var(--pars-bosluk-lg) var(--pars-bosluk-xl);
+  border: 1px solid var(--pars-hairline);
+  border-radius: var(--pars-yaricap-md);
+  background: var(--sl-color-bg);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.pars-paket-karti:hover {
+  border-color: var(--pars-accent);
+  box-shadow: var(--pars-golge-md);
+}
+
+.pars-paket-karti__baslik {
+  display: flex;
+  align-items: center;
+  gap: var(--pars-bosluk-xs);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.pars-paket-karti__aciklama {
+  margin: 0;
+  color: var(--pars-muted);
+  font-size: 15px;
+}
+
+/* ── Kurulum / kod kutusu ────────────────────────────────────────────── */
+.pars-kurulum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pars-bosluk-md);
+  padding: 14px 18px;
+  border-radius: var(--pars-yaricap-md);
+  background: var(--pars-primary);
+  color: #f8fafc;
+  font-family: var(--sl-font-mono);
+  font-size: 14px;
+  overflow-x: auto;
+}
+
+.pars-kurulum code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.pars-kurulum__etiket {
+  color: var(--pars-accent-soft);
+  user-select: none;
+}
+
+/* ── Arama kutusu ────────────────────────────────────────────────────── */
+.pars-arama {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--pars-faint);
+  border-radius: var(--pars-yaricap-sm);
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  font-family: var(--sl-font);
+  font-size: 16px;
+}
+
+.pars-arama:focus {
+  outline: none;
+  border-color: var(--pars-accent-6);
+  box-shadow: var(--pars-odak);
+}
+
+/* ── PARS hata kutusu ───────────────────────────────────────────────── */
+.pars-hata {
+  position: relative;
+  margin-block: var(--pars-bosluk-md);
+  padding: var(--pars-bosluk-md) var(--pars-bosluk-md)
+    var(--pars-bosluk-md) calc(var(--pars-bosluk-md) + 8px);
+  border: 1px solid #fdba74;
+  border-inline-start: 4px solid var(--pars-danger);
+  border-radius: var(--pars-yaricap-sm);
+  background: #fff7ed;
+  color: var(--pars-danger);
+  font-family: var(--sl-font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* ── Özellik bölümleri ──────────────────────────────────────────────── */
 .ozellik-izgara {
   display: grid;
-  gap: 1.5rem;
-  margin-block: 1.5rem;
+  gap: var(--pars-bosluk-xl);
+  margin-block: var(--pars-bosluk-xl);
 }
 
 @media (min-width: 768px) {
@@ -120,7 +358,7 @@ a {
 
 .ozellik-etiket {
   display: inline-block;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -132,7 +370,7 @@ a {
   font-size: 1.4rem;
 }
 
-/* ── Duyarlı hareket tercihi ───────────────────────────────────────────── */
+/* ── Hareket tercihi ────────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

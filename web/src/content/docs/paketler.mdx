@@ -1,0 +1,58 @@
+---
+title: Paketler
+---
+
+import AramaKutusu from '../../components/AramaKutusu.astro';
+import HataKutusu from '../../components/HataKutusu.astro';
+import KurulumKutusu from '../../components/KurulumKutusu.astro';
+import PaketKarti from '../../components/PaketKarti.astro';
+
+PARS paketleri standart Python paketleme araçlarıyla (`whl` / `tar.gz`)
+dağıtılır; yükleme ve yayımlama için `parskur` kullanılır.
+
+## Paket ara
+
+<AramaKutusu yerTutucu="Paket adı ara…" />
+
+<div style="display:grid; gap:16px; margin-block:24px;">
+	<PaketKarti
+		ad="pars-ornek-merhaba"
+		surum="0.1.0"
+		aciklama="PARS Paket İndeksi için örnek merhaba paketi."
+	/>
+	<PaketKarti
+		ad="pars-turkce-dil"
+		surum="1.0.2"
+		aciklama="PARS dilinin kendisi; PyPI üzerinden yayınlanır."
+	/>
+</div>
+
+## Paket yükleme
+
+<KurulumKutusu komut="parskur yükle requests" />
+
+Yerel bir indekse yönlendirmek için:
+
+<KurulumKutusu komut="parskur yükle requests --indeks http://localhost:8080/simple/" />
+
+<HataKutusu baslik="Paket bulunamadı" satir={0}>
+ERROR: No matching distribution found for requests
+İpucu: indeks adresini `parskur indeks` ile kontrol edin.
+</HataKutusu>
+
+## Paket yayımlama
+
+<KurulumKutusu komut="python -m build" />
+<KurulumKutusu komut="parskur yayınla dist/*.whl" />
+
+Depo adresi `PARS_INDEKS_URL` ortam değişkeninden veya `--indeks` ile verilir.
+
+## PARS Paket İndeksi
+
+PARS Paket İndeksi, topluluğun kendi kütüphanelerini yayımlayıp
+kurabileceği PyPI-benzeri bir depodur. İlk sürüm yerel geliştirme deposu
+olarak çalışır; herkese açık indeks için altyapı desteği aranıyor.
+
+- Yerel geliştirme: `D:\Pars\yerel-altyapi` (WSL + `pypi-server`)
+- Örnek paket: `paket-indeksi/ornek-pars-paketi`
+- Depo: [github.com/mrcbrbn5361/Pars](https://github.com/mrcbrbn5361/Pars)
