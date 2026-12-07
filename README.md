@@ -25,9 +25,15 @@ edilmektedir. Orijinal proje sahibi: **Omerfaruk Aydın** (Omerfaruk-aydn).
 
 Sürüm **1.0.1** ile birlikte çekirdek hatalar giderildi, standart
 kütüphane 10 modülden 28 modüle çıkarıldı ve `pip`/`python` yerine
-kendi komutları (`parskur`/`parspip`, `parspy`) eklendi. PARS kaynak
+kendi komutları (`parskur`, `parskopru` vb.) eklendi. PARS kaynak
 uzantısı artık **`.pars`** (eski `.prs` uyumlu). Python kütüphanelerini
 Türkçe sözdizimine uyarlayan bir **köprü** sistemi de eklendi.
+
+**1.0.2 güncellemeleri:**
+- Komut yardım/CLI ve dokümanlarda Türkçe-birincil komut yüzeyi
+- `pars goster <dosya.pars>` eklendi (`-p` uyumlu); `--giris/--surum/--yardim` öne çıkarıldı
+- Eski/İngilizce takma adlar (`parspip`, `parspy`, `--version` vb.) geri uyumlu korunuyor
+- Flake8/CI lint düzeltmeleri ve paket metadata tutarlılığı iyileştirildi
 
 ## Kurulum
 
