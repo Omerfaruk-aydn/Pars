@@ -206,6 +206,19 @@ flake8 pars/ --max-line-length=100 --ignore=E501,W503
 
 Katkı rehberi için [KATKI_REHBERI.md](dokuman/KATKI_REHBERI.md) dosyasına bakın.
 
+## Altyapı Desteği / Sponsorluk
+
+PARS’ı bireysel olarak geliştiriyorum. Bir sonraki hedef; kullanıcıların kendi
+PARS kütüphanelerini yayımlayıp kurabileceği **PARS Paket İndeksi** (PyPI-benzeri)
+altyapısını kurmak.
+
+Bu altyapı için sponsorluk (VPS/sunucu, gerekirse alan adı) desteği arıyorum.
+Destek veren kurum/kuruluşlar burada teşekkürle listelenecektir.
+
+- İletişim: GitHub Issues veya repo sahibi üzerinden
+- Proje: https://github.com/mrcbrbn5361/Pars
+- PyPI: https://pypi.org/project/pars-turkce-dil/
+
 ## Lisans
 
 MIT — Özgürce kullanın, değiştirin, dağıtın.
