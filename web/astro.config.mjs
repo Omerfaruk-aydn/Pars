@@ -1,6 +1,16 @@
 // @ts-check
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+
+// PARS sözdizimi vurgulama için VSCode dil bilgisini kullan.
+const parsDilbilgisi = JSON.parse(
+	readFileSync(
+		new URL('../vscode-uzantisi/syntaxes/pars.tmLanguage.json', import.meta.url),
+		'utf8'
+	)
+);
+parsDilbilgisi.name = 'pars';
 
 // https://astro.build/config
 export default defineConfig({
@@ -14,6 +24,20 @@ export default defineConfig({
 			locales: {
 				root: { label: 'Türkçe', lang: 'tr' },
 			},
+			logo: {
+				src: './src/assets/pars.svg',
+				alt: 'PARS',
+			},
+			customCss: ['./src/styles/ozel.css'],
+			expressiveCode: {
+				shiki: { langs: [parsDilbilgisi] },
+			},
+			head: [
+				{
+					tag: 'link',
+					attrs: { rel: 'icon', type: 'image/svg+xml', href: '/Pars/favicon.svg' },
+				},
+			],
 			social: [
 				{
 					icon: 'github',

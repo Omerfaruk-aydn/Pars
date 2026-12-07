@@ -1,0 +1,143 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+/* ── PARS tasarım belirteçleri ─────────────────────────────────────────── */
+:root {
+  --pars-amber: #f3b134;
+  --pars-amber-koyu: #ef9f27;
+  --pars-amber-acik: #f8c442;
+  --pars-lacivert: #0f172a;
+  --pars-lacivert-2: #1e293b;
+
+  --sl-font: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --sl-font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code',
+    'Consolas', monospace;
+
+  /* Koyu tema (varsayılan) */
+  --sl-color-accent-low: #3b2a0a;
+  --sl-color-accent: var(--pars-amber);
+  --sl-color-accent-high: var(--pars-amber-acik);
+  --sl-color-text-accent: var(--pars-amber-acik);
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #fef3c7;
+  --sl-color-accent: var(--pars-amber);
+  /* Beyaz üzerinde okunabilir koyu amber */
+  --sl-color-accent-high: #a16207;
+  --sl-color-text-accent: #a16207;
+  --sl-color-bg: #fffdf8;
+  --sl-color-bg-nav: #ffffff;
+}
+
+/* ── Genel ─────────────────────────────────────────────────────────────── */
+::selection {
+  background: var(--pars-amber);
+  color: var(--pars-lacivert);
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+/* ── Başlık ve logo ────────────────────────────────────────────────────── */
+.site-title img {
+  border-radius: 8px;
+}
+
+.hero {
+  border-radius: 20px;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: radial-gradient(
+    65% 90% at 85% 0%,
+    color-mix(in srgb, var(--pars-amber) 20%, transparent),
+    transparent 70%
+  );
+}
+
+.hero h1 {
+  letter-spacing: -0.02em;
+}
+
+.hero .tagline {
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  max-width: 46ch;
+}
+
+/* ── Markdown içeriği ──────────────────────────────────────────────────── */
+.sl-markdown-content h2 {
+  border-inline-start: 4px solid var(--pars-amber);
+  padding-inline-start: 0.7rem;
+  letter-spacing: -0.01em;
+}
+
+.sl-markdown-content pre {
+  border-radius: 12px;
+  border: 1px solid
+    color-mix(in srgb, var(--sl-color-gray-5) 60%, transparent);
+}
+
+.sl-markdown-content :not(pre) > code {
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+}
+
+/* ── Kartlar ───────────────────────────────────────────────────────────── */
+.card {
+  border-radius: 14px;
+  transition: transform 180ms ease, box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--pars-amber) 55%, transparent);
+  box-shadow: 0 10px 26px rgb(15 23 42 / 0.12);
+}
+
+/* ── Özellik bölümleri ─────────────────────────────────────────────────── */
+.ozellik-izgara {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .ozellik-izgara {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+.ozellik-etiket {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sl-color-text-accent);
+}
+
+.ozellik-izgara h3 {
+  margin-block: 0.25rem 0.5rem;
+  font-size: 1.4rem;
+}
+
+/* ── Duyarlı hareket tercihi ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
