@@ -82,6 +82,49 @@ def test_paket_argumanlari():
     assert s.paketler == ['numpy']
 
 
+def test_paket_indeks_argumanlari(monkeypatch):
+    from pars.cli import paket
+    monkeypatch.delenv('PARS_INDEKS_URL', raising=False)
+    monkeypatch.delenv('PARS_INDEKS_EK_URL', raising=False)
+    assert paket.indeks_ayarlari() == []
+    monkeypatch.setenv('PARS_INDEKS_URL', 'http://localhost:8080/simple/')
+    monkeypatch.setenv('PARS_INDEKS_EK_URL', 'https://pypi.org/simple')
+    assert paket.indeks_ayarlari() == [
+        '--index-url', 'http://localhost:8080/simple/',
+        '--extra-index-url', 'https://pypi.org/simple',
+    ]
+    assert paket.indeks_ayarlari(indeks='http://x/simple/')[:2] == [
+        '--index-url', 'http://x/simple/']
+
+
+def test_paket_depo_adresi():
+    from pars.cli import paket
+    assert paket._depo_adresi('http://localhost:8080/simple/') == \
+        'http://localhost:8080'
+    assert paket._depo_adresi('http://localhost:8080') == \
+        'http://localhost:8080'
+
+
+def test_paket_yeni_alt_komutlar():
+    from pars.cli import paket
+    ay = paket._arguman_ayristirici()
+    s = ay.parse_args(['yükle', 'x', '--indeks', 'http://i/simple/'])
+    assert s.indeks == 'http://i/simple/'
+    s = ay.parse_args(['yayınla', 'dist/a.whl'])
+    assert s.dosyalar == ['dist/a.whl']
+    assert ay.parse_args(['indeks']).komut == 'indeks'
+
+
+def test_paket_yukle_indeks_ile(monkeypatch):
+    from pars.cli import paket
+    cagrilar = []
+    monkeypatch.setattr(
+        paket, '_pip_calistir', lambda a: cagrilar.append(a) or 0)
+    assert paket.paket_yukle('ornek', indeks='http://i/simple/')
+    assert cagrilar[0] == [
+        'install', '--index-url', 'http://i/simple/', 'ornek']
+
+
 def test_pars_uzantisi_calistir(tmp_path, capsys):
     dosya = tmp_path / 'program.pars'
     dosya.write_text('yaz("pars uzantisi")\n', encoding='utf-8')

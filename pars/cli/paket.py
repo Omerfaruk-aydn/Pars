@@ -17,13 +17,19 @@ Kullanıcıya her zaman PARS markalı, Türkçe çıktı verir.
 """
 
 import argparse
+import os
 import subprocess
 import sys
 from typing import Iterable, List, Optional
+from urllib.error import URLError
+from urllib.request import urlopen
 
 from pars import __version__
 
 PROGRAM = 'parskur'
+
+_INDEKS_ENV = 'PARS_INDEKS_URL'
+_EK_INDEKS_ENV = 'PARS_INDEKS_EK_URL'
 
 _YUKLE = 'yükle'
 _KALDIR = 'kaldır'
@@ -33,6 +39,27 @@ _GOSTER = 'göster'
 _DISA = 'dışa'
 _ICE = 'içe'
 _ARA = 'ara'
+
+
+def indeks_ayarlari(indeks: Optional[str] = None,
+                    ek_indeks: Optional[str] = None) -> List[str]:
+    """Açık argüman veya ortam değişkeninden pip indeks seçenekleri üret."""
+    indeks = indeks or os.environ.get(_INDEKS_ENV)
+    ek_indeks = ek_indeks or os.environ.get(_EK_INDEKS_ENV)
+    secenekler: List[str] = []
+    if indeks:
+        secenekler += ['--index-url', indeks]
+    if ek_indeks:
+        secenekler += ['--extra-index-url', ek_indeks]
+    return secenekler
+
+
+def _depo_adresi(indeks: str) -> str:
+    """Basit indeks adresinden (…/simple/) yükleme (depo) adresini üret."""
+    adres = indeks.rstrip('/')
+    if adres.endswith('/simple'):
+        adres = adres[:-len('/simple')]
+    return adres
 
 
 def _pip_calistir(argumanlar: List[str]) -> int:
@@ -47,13 +74,14 @@ def _pip_calistir(argumanlar: List[str]) -> int:
 
 
 def paket_yukle(*paketler: str, gereksinim: Optional[str] = None,
-                sessiz: bool = False) -> bool:
+                sessiz: bool = False, indeks: Optional[str] = None,
+                ek_indeks: Optional[str] = None) -> bool:
     """Paket(ler)i yükle. Başarılıysa True döndür."""
     if not paketler and not gereksinim:
         print('Hata: yüklenecek paket belirtilmedi.', file=sys.stderr)
         return False
 
-    argumanlar = ['install']
+    argumanlar = ['install'] + indeks_ayarlari(indeks, ek_indeks)
     if sessiz:
         argumanlar.append('--quiet')
     if gereksinim:
@@ -83,10 +111,12 @@ def paket_kaldir(*paketler: str) -> bool:
     return False
 
 
-def paket_guncelle(*paketler: str) -> bool:
+def paket_guncelle(*paketler: str, indeks: Optional[str] = None,
+                   ek_indeks: Optional[str] = None) -> bool:
     hedef = list(paketler) if paketler else ['--all']
     print(f'▶  PARS paketi güncelleniyor: {", ".join(hedef)}')
-    kod = _pip_calistir(['install', '--upgrade', *hedef])
+    kod = _pip_calistir(['install', '--upgrade',
+                         *indeks_ayarlari(indeks, ek_indeks), *hedef])
     if kod == 0:
         print('✓  Güncelleme tamamlandı.')
         return True
@@ -139,6 +169,61 @@ def paket_ara(terim: str) -> int:
     return 0
 
 
+def paket_yayinla(*dosyalar: str, indeks: Optional[str] = None) -> bool:
+    """Paket dosyalarını (twine ile) PARS paket deposuna yükle."""
+    indeks = indeks or os.environ.get(_INDEKS_ENV)
+    if not indeks:
+        print(f'Hata: depo adresi yok. --indeks veya {_INDEKS_ENV} kullanın.',
+              file=sys.stderr)
+        return False
+    if not dosyalar:
+        print('Hata: yayınlanacak dosya belirtilmedi (örn. dist/*.whl).',
+              file=sys.stderr)
+        return False
+
+    depo = _depo_adresi(indeks)
+    komut = [sys.executable, '-m', 'twine', 'upload',
+             '--repository-url', depo]
+    kullanici = os.environ.get('PARS_DEPO_KULLANICI')
+    sifre = os.environ.get('PARS_DEPO_SIFRE')
+    if kullanici:
+        komut += ['--username', kullanici]
+    if sifre:
+        komut += ['--password', sifre]
+    komut += list(dosyalar)
+
+    print(f'▶  Paket yayınlanıyor: {depo}')
+    try:
+        kod = subprocess.call(komut)
+    except FileNotFoundError:
+        print('Hata: Python bulunamadı.', file=sys.stderr)
+        return False
+    if kod == 0:
+        print('✓  Paket yayınlandı.')
+        return True
+    print('✗  Yayınlama başarısız (twine kurulu mu?).', file=sys.stderr)
+    return False
+
+
+def paket_indeks_bilgi() -> int:
+    """Etkin paket indeksi ayarlarını göster ve erişimi dene."""
+    indeks = os.environ.get(_INDEKS_ENV)
+    ek = os.environ.get(_EK_INDEKS_ENV)
+    print(f'PARS paket indeksi : {indeks or "(tanımlı değil)"}')
+    print(f'Ek indeks          : {ek or "(tanımlı değil)"}')
+    if not indeks:
+        print(f'İpucu: {_INDEKS_ENV} ortam değişkenini ayarlayın.')
+        return 0
+    try:
+        with urlopen(indeks, timeout=5) as yanit:
+            print(f'Durum              : erişilebilir '
+                  f'(HTTP {yanit.getcode()})')
+    except (URLError, OSError) as e:
+        print(f'Durum              : erişilemiyor ({e})', file=sys.stderr)
+        return 1
+    return 0
+
+
 def _arguman_ayristirici() -> argparse.ArgumentParser:
     ay = argparse.ArgumentParser(
         prog=PROGRAM,
@@ -152,12 +237,27 @@ def _arguman_ayristirici() -> argparse.ArgumentParser:
     p.add_argument('paketler', nargs='*')
     p.add_argument('-r', '--gereksinim', default=None)
     p.add_argument('--sessiz', action='store_true')
+    p.add_argument('--indeks', default=None,
+                   help=f'Paket indeksi URL ({_INDEKS_ENV})')
+    p.add_argument('--ek-indeks', default=None,
+                   help=f'Ek paket indeksi URL ({_EK_INDEKS_ENV})')
 
     p = alt.add_parser('kaldır', aliases=['kaldir', 'sil'])
     p.add_argument('paketler', nargs='+')
 
     p = alt.add_parser('güncelle', aliases=['guncelle', 'yenile'])
     p.add_argument('paketler', nargs='*')
+    p.add_argument('--indeks', default=None,
+                   help=f'Paket indeksi URL ({_INDEKS_ENV})')
+    p.add_argument('--ek-indeks', default=None,
+                   help=f'Ek paket indeksi URL ({_EK_INDEKS_ENV})')
+
+    p = alt.add_parser('yayınla', aliases=['yayinla', 'gonder'])
+    p.add_argument('dosyalar', nargs='+')
+    p.add_argument('--indeks', default=None,
+                   help=f'Paket deposu URL ({_INDEKS_ENV})')
+
+    alt.add_parser('indeks', aliases=['depo', 'indeks-bilgi'])
 
     p = alt.add_parser('listele', aliases=['liste'])
     p.add_argument('--eski', action='store_true')
@@ -192,12 +292,23 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
             *secenekler.paketler,
             gereksinim=secenekler.gereksinim,
             sessiz=secenekler.sessiz,
+            indeks=secenekler.indeks,
+            ek_indeks=secenekler.ek_indeks,
         )
         return 0 if basarili else 1
     if komut in ('kaldır', 'kaldir', 'sil'):
         return 0 if paket_kaldir(*secenekler.paketler) else 1
     if komut in ('güncelle', 'guncelle', 'yenile'):
-        return 0 if paket_guncelle(*secenekler.paketler) else 1
+        return 0 if paket_guncelle(
+            *secenekler.paketler,
+            indeks=secenekler.indeks,
+            ek_indeks=secenekler.ek_indeks,
+        ) else 1
+    if komut in ('yayınla', 'yayinla', 'gonder'):
+        return 0 if paket_yayinla(
+            *secenekler.dosyalar, indeks=secenekler.indeks) else 1
+    if komut in ('indeks', 'depo', 'indeks-bilgi'):
+        return paket_indeks_bilgi()
     if komut in ('listele', 'liste'):
         return paket_listele(eski=secenekler.eski)
     if komut in ('göster', 'goster', 'bilgi'):
