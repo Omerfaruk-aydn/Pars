@@ -28,7 +28,7 @@ export default defineConfig({
 				src: './src/assets/pars.svg',
 				alt: 'PARS',
 			},
-			customCss: ['./src/styles/ozel.css', './src/styles/tema.css'],
+			customCss: ['./src/styles/tema.css'],
 			components: {
 				TableOfContents: './src/components/TableOfContents.astro',
 				MobileTableOfContents: './src/components/MobileTableOfContents.astro',

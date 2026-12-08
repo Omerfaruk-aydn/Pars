@@ -66,12 +66,24 @@
 }
 
 /* ── Ortak ─────────────────────────────────────────────────────────────── */
-/* Ana sayfa Starlight içerik kabından tam genişliğe taşar. */
+/* Ana sayfa Starlight içerik kabını tam genişliğe açar (kaydırma çubuğu payıyla). */
 .pars-ana {
-  width: 100vw;
-  max-width: 100vw;
-  margin-inline: calc(50% - 50vw);
+  width: 100%;
+  margin: 0;
   overflow-x: hidden;
+}
+
+.sl-container:has(.pars-ana) {
+  max-width: none;
+  width: 100%;
+}
+
+.content-panel:has(.pars-ana) {
+  padding-inline: 0;
+}
+
+.sl-markdown-content:has(.pars-ana) {
+  width: 100%;
 }
 .pars-konteyner {
   width: 100%;
@@ -761,6 +773,174 @@
   font-size: 13px;
   color: rgb(255 255 255 / 0.55);
   }
+
+/* ── Doküman sayfaları: ortak bileşenler ───────────────────────────── */
+.sl-anchor-link {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pars-amber-500);
+  outline-offset: 2px;
+}
+
+.sl-markdown-content h2 {
+  letter-spacing: -0.01em;
+}
+
+.sl-markdown-content pre {
+  border-radius: var(--pars-yaricap-md);
+}
+
+.sl-markdown-content :not(pre) > code {
+  border-radius: var(--pars-yaricap-sm);
+}
+
+.card {
+  border-radius: var(--pars-yaricap-md);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.card:hover {
+  border-color: var(--pars-amber-500);
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+}
+
+nav[aria-labelledby='starlight__on-this-page'] a:hover {
+  color: var(--pars-amber-700);
+  background: color-mix(in srgb, var(--pars-amber-500) 12%, transparent);
+}
+
+.pars-rozet {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--pars-yaricap-sm);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.pars-rozet--surum {
+  background: #fff4d6;
+  color: #7a4f00;
+  border: 1px solid #f6d98a;
+}
+
+.pars-rozet--notr {
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
+}
+
+.pars-rozet--basari {
+  background: #ecfdf3;
+  color: #1f6f48;
+  border: 1px solid #bbf7d0;
+}
+
+.pars-kurulum {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--pars-yaricap-sm);
+  background: var(--pars-navy-900);
+  color: #f8fafc;
+  font-family: var(--sl-font-mono);
+  font-size: 13px;
+  overflow-x: auto;
+  margin-block: 12px;
+}
+
+.pars-kurulum code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: 0;
+}
+
+.pars-kurulum__etiket {
+  color: var(--pars-amber-500);
+  user-select: none;
+}
+
+.pars-paket-karti {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--pars-yaricap-md);
+  background: var(--sl-color-bg);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.pars-paket-karti:hover {
+  border-color: var(--pars-amber-500);
+  box-shadow: 0 4px 12px rgb(15 23 42 / 0.08);
+}
+
+.pars-paket-karti__baslik {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.pars-paket-karti__baslik a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pars-paket-karti__baslik a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--pars-amber-500);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.pars-paket-karti__aciklama {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 15px;
+}
+
+.pars-arama {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--pars-yaricap-sm);
+  background: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  font-family: var(--sl-font);
+  font-size: 16px;
+}
+
+.pars-arama:focus {
+  outline: none;
+  border-color: var(--pars-amber-600);
+  box-shadow: 0 0 0 3px rgb(246 190 62 / 0.35);
+}
+
+.pars-hata {
+  position: relative;
+  margin-block: 16px;
+  padding: 16px 16px 16px 22px;
+  border: 1px solid #fdba74;
+  border-inline-start: 4px solid #c2410c;
+  border-radius: var(--pars-yaricap-sm);
+  background: #fff7ed;
+  color: #9a3412;
+  font-family: var(--sl-font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
 
 /* ── Erişilebilirlik / hareket ─────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
