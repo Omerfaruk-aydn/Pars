@@ -95,6 +95,19 @@ body:has(.pars-ana) footer.sl-flex {
 body:has(.pars-ana) .content-panel {
   padding-block: 0;
 }
+
+/* Header'ı da içerik konteyneriyle hizala. */
+body:has(.pars-ana) header.header > div.header {
+  width: 100%;
+  max-width: var(--pars-konteyner);
+  margin-inline: auto;
+}
+
+@media (max-width: 640px) {
+  body:has(.pars-ana) header.header > div.header {
+    padding-inline: 16px;
+  }
+}
 .pars-konteyner {
   width: 100%;
   max-width: var(--pars-konteyner);
