@@ -85,6 +85,16 @@
 .sl-markdown-content:has(.pars-ana) {
   width: 100%;
 }
+
+/* Ana sayfada Starlight'ın yinelenen başlığını ve boş footer'ını gizle. */
+body:has(.pars-ana) h1#_top,
+body:has(.pars-ana) footer.sl-flex {
+  display: none;
+}
+
+body:has(.pars-ana) .content-panel {
+  padding-block: 0;
+}
 .pars-konteyner {
   width: 100%;
   max-width: var(--pars-konteyner);
