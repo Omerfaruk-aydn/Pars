@@ -96,6 +96,33 @@ body:has(.pars-ana) .content-panel {
   padding-block: 0;
 }
 
+/* Ana sayfada header'ı nav şeridiyle aynı koyu zemine al: tek parça üst alan. */
+body:has(.pars-ana) {
+  --sl-color-bg-nav: var(--pars-navy-900);
+}
+
+body:has(.pars-ana) header.header {
+  --sl-color-text: #f8fafc;
+  --sl-color-text-accent: var(--pars-amber-400);
+  --sl-color-gray-1: #f8fafc;
+  --sl-color-gray-2: #e2e8f0;
+  --sl-color-gray-3: #cbd5e1;
+  --sl-color-gray-4: #94a3b8;
+  --sl-color-gray-5: rgb(255 255 255 / 0.14);
+  --sl-color-gray-6: rgb(255 255 255 / 0.08);
+  --sl-color-black: #0f172a;
+  --sl-color-white: #ffffff;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+/* Arama kutusunu sağdaki simge grubunun yanına al. */
+body:has(.pars-ana)
+  header.header
+  > div.header
+  > div.sl-flex:not(.right-group):not(.title-wrapper) {
+  margin-inline-start: auto;
+}
+
 /* Header'ı da içerik konteyneriyle hizala. */
 body:has(.pars-ana) header.header > div.header {
   width: 100%;
