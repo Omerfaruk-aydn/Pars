@@ -92,16 +92,14 @@ body:has(.pars-ana) footer.sl-flex {
   display: none;
 }
 
-body:has(.pars-ana) .content-panel {
+body:has(.pars-ana) .content-panel,
+body:has(.pars-ana) main {
   padding-block: 0;
 }
 
-/* Ana sayfada header'ı nav şeridiyle aynı koyu zemine al: tek parça üst alan. */
-body:has(.pars-ana) {
+/* Header'ı nav şeridiyle aynı koyu zemine al: tüm sayfalarda tek parça üst alan. */
+header.header {
   --sl-color-bg-nav: var(--pars-navy-900);
-}
-
-body:has(.pars-ana) header.header {
   --sl-color-text: #f8fafc;
   --sl-color-text-accent: var(--pars-amber-400);
   --sl-color-gray-1: #f8fafc;
@@ -116,24 +114,48 @@ body:has(.pars-ana) header.header {
 }
 
 /* Arama kutusunu sağdaki simge grubunun yanına al. */
-body:has(.pars-ana)
-  header.header
+header.header
   > div.header
   > div.sl-flex:not(.right-group):not(.title-wrapper) {
   margin-inline-start: auto;
 }
 
-/* Header'ı da içerik konteyneriyle hizala. */
-body:has(.pars-ana) header.header > div.header {
+/* Header'ı içerik konteyneriyle hizala. */
+header.header > div.header {
   width: 100%;
   max-width: var(--pars-konteyner);
   margin-inline: auto;
 }
 
 @media (max-width: 640px) {
-  body:has(.pars-ana) header.header > div.header {
+  header.header > div.header {
     padding-inline: 16px;
   }
+}
+
+/* Kenar çubuğu ve doküman tipografisi */
+#starlight__sidebar a[aria-current='page'] {
+  color: var(--pars-amber-700);
+  background: color-mix(in srgb, var(--pars-amber-500) 14%, transparent);
+  border-radius: var(--pars-yaricap-sm);
+}
+
+:root[data-theme='dark'] #starlight__sidebar a[aria-current='page'] {
+  color: var(--pars-amber-400);
+}
+
+.sl-markdown-content h1 {
+  font-size: clamp(28px, 4vw, 36px);
+  letter-spacing: -0.02em;
+}
+
+.sl-markdown-content h2 {
+  font-size: 26px;
+}
+
+.sl-markdown-content table {
+  border-radius: var(--pars-yaricap-sm);
+  overflow: hidden;
 }
 .pars-konteyner {
   width: 100%;
