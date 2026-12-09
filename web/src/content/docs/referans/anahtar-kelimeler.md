@@ -36,3 +36,6 @@ desteklenir.
 | `bekle` | `await` |
 | `ver` | `yield` |
 | `lambda` | `lambda` |
+| `eşleş` / `esles` | `match` |
+| `durum` | `case` |
+| `varsayılan` / `varsayilan` | `case _` |

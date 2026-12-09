@@ -137,3 +137,19 @@ class TestBuiltins:
 
     def test_herhangi(self):
         assert calistir("iddia herhangi([False, True, False]) is True") is True
+
+
+def test_match_case_turkce(capsys):
+    from pars.cekirdek.yurutucu import calistir
+    kod = """
+x = 2
+eşleş x:
+    durum 1:
+        yaz("bir")
+    durum 2:
+        yaz("iki")
+    varsayılan:
+        yaz("baska")
+"""
+    assert calistir(kod) is True
+    assert 'iki' in capsys.readouterr().out

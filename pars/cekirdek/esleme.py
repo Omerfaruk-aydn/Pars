@@ -18,6 +18,11 @@ KELIME_ESLEME: Dict[str, str] = {
     'değilse':          'else',
     'degilse':          'else',
     'yoksa':            'elif',
+    'eşleş':            'match',
+    'esles':            'match',
+    'durum':            'case',
+    'varsayılan':       'case _',
+    'varsayilan':       'case _',
 
     # ── DÖNGÜ ─────────────────────────────────────────────────────────────
     'iken':             'while',
