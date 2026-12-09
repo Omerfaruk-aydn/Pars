@@ -17,7 +17,7 @@ Kullanım:
   pars -s / --surum          → Versiyon bilgisi
   pars paket ...             → Paket yönetimi (parskur / parspip)
   pars python ...            → Python modu (parspy)
-  pars yeni <proje_adı>      → Yeni proje iskeleti oluştur
+  pars yeni <proje_adı>      → Yeni proje iskeleti oluştur (--kutuphane ile kütüphane)
   pars çalıştır <komut>      → Sistem komutu çalıştır
 """
 
@@ -41,12 +41,93 @@ def _dosya_oku(dosya_yolu: str) -> str:
         return f.read()
 
 
-def _yeni_proje_olustur(proje_adi: str) -> None:
+def _paket_adi(ad: str) -> str:
+    """Kullanıcı adını ASCII Python paket adına çevir."""
+    esleme = str.maketrans('çğıİöşüÇĞÖŞÜ', 'cgiiosuCGOSU')
+    temiz = ad.translate(esleme).lower()
+    temiz = ''.join(k if (k.isalnum() and k.isascii()) else '_' for k in temiz)
+    return temiz.strip('_') or 'pars_paketi'
+
+
+def _kutuphane_iskeleti(yol: Path, proje_adi: str) -> None:
+    """Yayınlanabilir bir PARS kütüphanesi oluştur."""
+    paket = _paket_adi(proje_adi)
+    (yol / paket).mkdir(parents=True)
+    (yol / 'testler').mkdir()
+
+    (yol / paket / '__init__.py').write_text('', encoding='utf-8')
+    (yol / paket / '__init__.pars').write_text(
+        f'# {proje_adi} - PARS kutuphanesi\n\n'
+        f'fonksiyon selamla(isim: str = "Dünya") -> str:\n'
+        f'    döndür f"Merhaba, {{isim}}!"\n\n'
+        f'__tum__ = ["selamla"]\n',
+        encoding='utf-8'
+    )
+
+    (yol / 'pyproject.toml').write_text(
+        f'[build-system]\n'
+        f'requires = ["setuptools>=77", "wheel"]\n'
+        f'build-backend = "setuptools.build_meta"\n\n'
+        f'[project]\n'
+        f'name = "{paket.replace("_", "-")}"\n'
+        f'version = "0.1.0"\n'
+        f'description = "PARS ile yazılmış bir kütüphane."\n'
+        f'readme = "README.md"\n'
+        f'requires-python = ">=3.10"\n'
+        f'license = "MIT"\n\n'
+        f'[tool.setuptools]\n'
+        f'packages = ["{paket}"]\n\n'
+        f'[tool.setuptools.package-data]\n'
+        f'"{paket}" = ["*.pars"]\n',
+        encoding='utf-8'
+    )
+
+    (yol / 'testler' / f'test_{paket}.pars').write_text(
+        f'# {proje_adi} testleri\n\n'
+        f'den_aktar {paket} içe_aktar selamla\n\n'
+        f'iddia selamla("PARS") == "Merhaba, PARS!"\n'
+        f'yaz("Tüm testler geçti!")\n',
+        encoding='utf-8'
+    )
+
+    (yol / 'README.md').write_text(
+        f'# {proje_adi}\n\n'
+        f'PARS ile yazılmış bir kütüphane.\n\n'
+        f'## Kurulum\n\n'
+        f'```bash\nparskur yükle {paket.replace("_", "-")}\n```\n\n'
+        f'## Kullanım\n\n'
+        f'```pars\n'
+        f'den_aktar {paket} içe_aktar selamla\n'
+        f'yaz(selamla("Dünya"))\n'
+        f'```\n\n'
+        f'## Geliştirme\n\n'
+        f'```bash\npars testler/test_{paket}.pars\n```\n\n'
+        f'## Yayınlama\n\n'
+        f'```bash\nparskur yükle build twine\npython -m build\nparskur yayınla dist/*.whl\n```\n',
+        encoding='utf-8'
+    )
+
+    (yol / '.gitignore').write_text(
+        '__pycache__/\n*.pyc\n.pars_cache/\ndist/\nbuild/\n*.egg-info/\n',
+        encoding='utf-8'
+    )
+
+    print(f'Kütüphane oluşturuldu: {proje_adi}/ (paket: {paket})')
+    print(f'  cd {proje_adi}')
+    print(f'  pars testler/test_{paket}.pars')
+    print('  python -m build')
+
+
+def _yeni_proje_olustur(proje_adi: str, kutuphane: bool = False) -> None:
     """Yeni PARS proje iskeleti oluştur."""
     yol = Path(proje_adi)
     if yol.exists():
         print(f'Hata: "{proje_adi}" dizini zaten var.', file=sys.stderr)
         sys.exit(1)
+
+    if kutuphane:
+        _kutuphane_iskeleti(yol, proje_adi)
+        return
 
     yol.mkdir(parents=True)
     (yol / 'testler').mkdir()
@@ -129,7 +210,7 @@ Kullanım:
   pars köprü <modül>          Python kütüphanesini PARS'a uyarla
   pars köprü dışa <modül>     PARS sarmalayıcı (.pars) dosyası üret
   pars --surum                Sürüm bilgisi
-  pars yeni <proje_adı>       Yeni proje oluştur
+  pars yeni <proje_adı>       Yeni proje oluştur (--kutuphane: kütüphane)
   pars çalıştır <komut>       Sistem komutu çalıştır
 
 Ayrı komutlar:
@@ -203,12 +284,14 @@ def main(argv=None) -> None:
         sys.exit(kopru_main(kalan))
         return
 
-    # Yeni proje
+    # Yeni proje / kütüphane
     if komut in ('yeni', 'new'):
-        if not kalan:
-            print('Kullanım: pars yeni <proje_adı>', file=sys.stderr)
+        kutuphane = '--kutuphane' in kalan or '--kütüphane' in kalan
+        adlar = [a for a in kalan if not a.startswith('--')]
+        if not adlar:
+            print('Kullanım: pars yeni <proje_adı> [--kutuphane]', file=sys.stderr)
             sys.exit(1)
-        _yeni_proje_olustur(kalan[0])
+        _yeni_proje_olustur(adlar[0], kutuphane=kutuphane)
         return
 
     # Sistem komutu çalıştır (güvenli: kabuk yok)

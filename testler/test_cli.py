@@ -243,3 +243,22 @@ def test_yerel_pars_paketi_ice_aktar(tmp_path, capsys):
 
     komutlar.main([str(ana)])
     assert '5' in capsys.readouterr().out
+
+
+def test_repl_banner_turkce():
+    from pars.cekirdek import repl
+    assert 'için' in repl.BANNER
+    assert 'icin' not in repl.BANNER
+
+
+def test_yeni_kutuphane_iskeleti(tmp_path, monkeypatch, capsys):
+    from pars.cli import komutlar
+    monkeypatch.chdir(tmp_path)
+    komutlar._yeni_proje_olustur('Deneme Kutuphanesi', kutuphane=True)
+    kok = tmp_path / 'Deneme Kutuphanesi'
+    assert (kok / 'deneme_kutuphanesi' / '__init__.pars').exists()
+    assert (kok / 'deneme_kutuphanesi' / '__init__.py').exists()
+    assert (kok / 'pyproject.toml').exists()
+    assert (kok / 'testler' / 'test_deneme_kutuphanesi.pars').exists()
+    assert 'package-data' in (kok / 'pyproject.toml').read_text(encoding='utf-8')
+    assert 'Kütüphane oluşturuldu' in capsys.readouterr().out

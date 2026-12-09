@@ -17,36 +17,36 @@ from .yurutucu import ad_alani_olustur, PARS_SURUM
 
 BANNER = f"""
 ============================================================
-    PARS  Turkce Programlama Dili  v{PARS_SURUM}
-    "Pars gibi hizli. Turkce gibi guzel."
+    PARS  Türkçe Programlama Dili  v{PARS_SURUM}
+    "Pars gibi hızlı. Türkçe gibi güzel."
 
-    Yardim icin: .yardim    Cikmak icin: .cikis
-    Standart kutuphane hazir: matematik, metin, liste, dosya,
-    zaman, isletim, veri, ag, veritabani ve daha fazlasi.
+    Yardım için: .yardim    Çıkmak için: .cikis
+    Standart kütüphane hazır: matematik, metin, liste, dosya,
+    zaman, işletim, veri, ağ, veritabanı ve daha fazlası.
 ============================================================
 """
 
 YARDIM = """
 +----------------------------+------------------------------------------+
-|  PARS - HIZLI BASVURU     |                                          |
+|  PARS - HIZLI BAŞVURU     |                                          |
 +----------------------------+------------------------------------------+
-|  eger x > 0:              |  if x > 0:                               |
-|  degilse:                 |  else:                                   |
+|  eğer x > 0:              |  if x > 0:                               |
+|  değilse:                 |  else:                                   |
 |  yoksa x == 0:            |  elif x == 0:                            |
 |  iken x < 10:             |  while x < 10:                           |
-|  icin i icinde ...:       |  for i in ...:                           |
+|  için i içinde ...:       |  for i in ...:                           |
 |  fonksiyon ad(...):       |  def ad(...)                             |
-|  dondur sonuc             |  return sonuc                            |
-|  sinif Ad(Ana):           |  class Ad(Ana):                          |
-|  ice_aktar numpy ...      |  import numpy ...                        |
-|  den_aktar x ice ...      |  from x import ...                       |
-|  dene: / haric E:         |  try: / except E:                        |
+|  döndür sonuç             |  return sonuç                            |
+|  sınıf Ad(Ana):           |  class Ad(Ana):                          |
+|  içe_aktar numpy ...      |  import numpy ...                        |
+|  den_aktar x içe ...      |  from x import ...                       |
+|  dene: / hariç E:         |  try: / except E:                        |
 |  ile f(...) olarak x      |  with f(...) as x:                       |
-|  yukselt Hata(...)        |  raise Exception(...)                    |
-|  ve / veya / degil        |  and / or / not                          |
-|  dogru / yanlis / yok     |  True / False / None                     |
-|  esezamansiz / bekle      |  async / await                           |
-|  ver sonuc                |  yield sonuc                             |
+|  yükselt Hata(...)        |  raise Exception(...)                    |
+|  ve / veya / değil        |  and / or / not                          |
+|  doğru / yanlış / yok     |  True / False / None                     |
+|  eşzamansız / bekle      |  async / await                           |
+|  ver sonuç                |  yield sonuç                             |
 +----------------------------+------------------------------------------+
 |  YERLESIK                 |                                          |
 |  yaz(...)                 |  Ekrana yaz                              |

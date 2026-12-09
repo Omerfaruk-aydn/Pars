@@ -6,8 +6,24 @@ Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md
 
 ## [Yayınlanmamış]
 
-### Eklenecek
-- 1.0.3 planındaki maddeler: [`dokuman/SURUM_1.0.3_PLANI.md`](dokuman/SURUM_1.0.3_PLANI.md)
+### Eklenen
+- `pars yeni <ad> --kutuphane`: yayınlanabilir PARS kütüphanesi iskeleti
+  (`__init__.pars`, `pyproject.toml`, test, README).
+- GitHub Issues ve Discussions kanalları; hata/özellik şablonları.
+- `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`.
+- Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md).
+
+### Değişen
+- Sürüm artık tek kaynaktan (`pars/__init__.py`) okunuyor.
+- PyPI yayını Trusted Publishing (OIDC) kullanıyor; API token'ı gerekmiyor.
+- REPL banner ve hızlı başvuru metinleri Türkçe karakterlerle yazıldı.
+- CI'da kapsam eşiği (%55) ve Python 3.14 testleri.
+
+### Düzeltilen
+- REPL'de `icin`/`eger` gibi ASCII yazımların birincil görünmesi.
+
+### Planlanan
+- Kalan 1.0.3 maddeleri: [`dokuman/SURUM_1.0.3_PLANI.md`](dokuman/SURUM_1.0.3_PLANI.md)
 
 ## [1.0.2] - 2026-12-07
 
