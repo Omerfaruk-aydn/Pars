@@ -1,0 +1,59 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import KurulumKutusu from '../../components/KurulumKutusu.astro';
+import Rozet from '../../components/Rozet.astro';
+import paketler from '../../data/paketler.json';
+
+export function getStaticPaths() {
+	return paketler.paketler.map((paket) => ({
+		params: { ad: paket.ad },
+		props: { paket },
+	}));
+}
+
+const { paket } = Astro.props;
+const taban = import.meta.env.BASE_URL.replace(/\/$/, '');
+const kok = Astro.site ?? new URL('https://mrcbrbn5361.github.io');
+const indeks = new URL(`${taban}/simple/`, kok).href;
+const kurulum = `pip install --index-url ${indeks} ${paket.ad}`;
+---
+
+<StarlightPage
+	frontmatter={{
+		title: paket.ad,
+		description: paket.aciklama,
+	}}
+>
+	<p>
+		<Rozet tur="surum">v{paket.surum}</Rozet>
+		<Rozet tur="basari">PARS Paket İndeksi</Rozet>
+	</p>
+
+	<p>{paket.aciklama}</p>
+
+	<KurulumKutusu komut={kurulum} />
+
+	<h2>Paket dosyaları</h2>
+	<ul>
+		{paket.dosyalar.map((dosya) => (
+			<li>
+				<a href={dosya.dosya}>{dosya.dosya.split('/').pop()}</a>
+				<br />
+				<code>sha256: {dosya.sha256.slice(0, 16)}…</code>
+			</li>
+		))}
+	</ul>
+
+	<h2>Bağlantılar</h2>
+	<ul>
+		<li><a href={paket.kaynak}>Kaynak kod</a></li>
+		<li><a href={`${taban}/paketler/`}>Tüm paketler</a></li>
+		<li><a href={`${taban}/simple/`}>Makine indeksi (/simple)</a></li>
+	</ul>
+
+	<h2>Meta</h2>
+	<ul>
+		<li>Lisans: {paket.lisans}</li>
+		<li>Sürüm: {paket.surum}</li>
+	</ul>
+</StarlightPage>
