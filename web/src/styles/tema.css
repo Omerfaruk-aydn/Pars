@@ -413,27 +413,30 @@ header.header > div.header {
   gap: 6px;
 }
 
-.pars-noktalar i {
+.pars-noktalar span {
   width: 10px;
   height: 10px;
   border-radius: 50%;
   background: #475569;
   display: inline-block;
+  flex: 0 0 auto;
 }
 
-.pars-noktalar i:first-child {
+.pars-noktalar span:first-child {
   background: #ef4444;
 }
-.pars-noktalar i:nth-child(2) {
+.pars-noktalar span:nth-child(2) {
   background: #f6be3e;
 }
-.pars-noktalar i:nth-child(3) {
+.pars-noktalar span:nth-child(3) {
   background: #22c55e;
 }
 
 .pars-kod-panel pre {
   margin: 0;
   padding: 18px;
+  border: 0;
+  border-radius: 0;
   overflow-x: auto;
   font-family: var(--sl-font-mono);
   font-size: 14px;
@@ -1126,6 +1129,13 @@ nav[aria-labelledby='starlight__on-this-page'] a:hover {
 
 .pagination-links a:hover {
   border-color: var(--pars-amber-500);
+}
+
+/* Ana sayfa kod paneli, doküman pre stillerinden etkilenmesin. */
+.sl-markdown-content .pars-kod-panel pre {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 /* Koyu tema yüzeyleri */
