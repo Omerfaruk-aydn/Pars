@@ -52,3 +52,6 @@ site/
 
 # VS Code extension packaging
 *.vsix
+
+# Playwright MCP çıktıları
+.playwright-mcp/
