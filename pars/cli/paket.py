@@ -18,6 +18,7 @@ Kullanıcıya her zaman PARS markalı, Türkçe çıktı verir.
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 from typing import Iterable, List, Optional
@@ -154,8 +155,41 @@ def paket_ice(dosya: str) -> bool:
     return paket_yukle(gereksinim=dosya)
 
 
-def paket_ara(terim: str) -> int:
-    """Yüklü paketler içinde ara (pip search kaldırıldı)."""
+def _paket_normal(ad: str) -> str:
+    """PEP 503 paket adı normalizasyonu."""
+    return re.sub(r'[-_.]+', '-', ad.strip().lower())
+
+
+def _indekste_ara(terim: str, indeks: str) -> int:
+    """PEP 503 indeks kökünde paket adı ara."""
+    try:
+        with urlopen(indeks, timeout=10) as yanit:
+            html = yanit.read().decode('utf-8', 'replace')
+    except (URLError, OSError) as e:
+        print(f'Hata: indeks erişilemedi ({e}).', file=sys.stderr)
+        return 1
+
+    adlar = sorted({
+        _paket_normal(m.group(1))
+        for m in re.finditer(r'<a [^>]*>([^<]+)</a>', html)
+    })
+    terim = _paket_normal(terim)
+    bulunan = [ad for ad in adlar if terim in ad]
+    if bulunan:
+        print(f'"{indeks}" içinde {len(bulunan)} paket bulundu:')
+        for ad in bulunan:
+            print(f'  {ad}')
+    else:
+        print(f'İndekste "{terim}" ile eşleşen paket yok.')
+    return 0
+
+
+def paket_ara(terim: str, indeks: Optional[str] = None) -> int:
+    """Paket ara: önce ayarlı indekste, yoksa yüklü paketlerde."""
+    indeks = indeks or os.environ.get(_INDEKS_ENV)
+    if indeks:
+        return _indekste_ara(terim, indeks)
+
     try:
         sonuc = subprocess.run(
             [sys.executable, '-m', 'pip', 'list'],
@@ -278,6 +312,8 @@ def _arguman_ayristirici() -> argparse.ArgumentParser:
 
     p = alt.add_parser('ara', aliases=['search'])
     p.add_argument('terim')
+    p.add_argument('--indeks', default=None,
+                   help=f'Paket indeksi URL ({_INDEKS_ENV})')
 
     return ay
 
@@ -333,7 +369,7 @@ def main(argv: Optional[Iterable[str]] = None) -> int:
     if komut in ('içe', 'ice'):
         return 0 if paket_ice(secenekler.dosya) else 1
     if komut in ('ara', 'search'):
-        return paket_ara(secenekler.terim)
+        return paket_ara(secenekler.terim, indeks=secenekler.indeks)
 
     ay.print_help()
     return 1

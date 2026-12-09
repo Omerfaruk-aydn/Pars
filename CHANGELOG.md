@@ -9,6 +9,8 @@ Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md
 ### Eklenen
 - `pars yeni <ad> --kutuphane`: yayınlanabilir PARS kütüphanesi iskeleti
   (`__init__.pars`, `pyproject.toml`, test, README).
+- `parskur ara` artık ayarlı paket indeksinde arıyor (indeks yoksa yüklü
+  paketlere geri düşer).
 - GitHub Issues ve Discussions kanalları; hata/özellik şablonları.
 - `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`.
 - Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md).

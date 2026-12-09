@@ -262,3 +262,23 @@ def test_yeni_kutuphane_iskeleti(tmp_path, monkeypatch, capsys):
     assert (kok / 'testler' / 'test_deneme_kutuphanesi.pars').exists()
     assert 'package-data' in (kok / 'pyproject.toml').read_text(encoding='utf-8')
     assert 'Kütüphane oluşturuldu' in capsys.readouterr().out
+
+
+def test_paket_ara_indekste(monkeypatch, capsys):
+    from pars.cli import paket
+
+    class Yanit:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b'<a href="requests/">requests</a><a href="numpy/">numpy</a>'
+
+    monkeypatch.setattr(paket, 'urlopen', lambda *a, **k: Yanit())
+    assert paket.paket_ara('req', indeks='https://ornek/simple/') == 0
+    cikti = capsys.readouterr().out
+    assert 'requests' in cikti
+    assert 'numpy' not in cikti
