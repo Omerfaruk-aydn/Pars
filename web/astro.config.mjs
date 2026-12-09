@@ -51,19 +51,40 @@ export default defineConfig({
 			],
 			sidebar: [
 				{
-					label: 'Başlangıç',
-					items: [{ autogenerate: { directory: 'baslangic' } }],
+					label: 'Eğitimler',
+					items: [
+						{ label: 'Başlangıç', slug: 'baslangic' },
+						{ label: 'Dile Genel Bakış', slug: 'baslangic/genel-bakis' },
+						{ label: 'İlk Program', slug: 'baslangic/ilk-program' },
+					],
 				},
 				{
-					label: 'Dil Referansı',
-					items: [{ autogenerate: { directory: 'referans' } }],
+					label: 'Nasıl Yapılır',
+					items: [
+						{ label: 'Kurulum', slug: 'baslangic/kurulum' },
+						{ label: 'Etkileşimli Mod (REPL)', slug: 'baslangic/repl' },
+						{ label: 'Komut Satırı', slug: 'baslangic/komut-satiri' },
+					],
 				},
 				{
-					label: 'Paketler',
-					items: [{ autogenerate: { directory: 'paketler' } }],
+					label: 'Referans',
+					items: [
+						{ label: 'Dil Referansı', slug: 'referans' },
+						{ label: 'Anahtar Kelimeler', slug: 'referans/anahtar-kelimeler' },
+						{ label: 'Operatörler ve Değerler', slug: 'referans/operatorler' },
+						{ label: 'Yerleşik Fonksiyonlar', slug: 'referans/yerlesik-fonksiyonlar' },
+						{ label: 'Standart Kütüphane', slug: 'referans/standart-kutuphane' },
+						{ label: 'Paketler', slug: 'paketler' },
+						{ label: 'pars-turkce-dil', slug: 'paketler/pars-turkce-dil' },
+					],
 				},
-				{ label: 'Topluluk', slug: 'topluluk' },
-				{ label: 'Hakkında', slug: 'hakkinda' },
+				{
+					label: 'Açıklama',
+					items: [
+						{ label: 'Topluluk', slug: 'topluluk' },
+						{ label: 'Hakkında', slug: 'hakkinda' },
+					],
+				},
 			],
 		}),
 	],
