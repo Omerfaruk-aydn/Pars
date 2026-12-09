@@ -1,0 +1,45 @@
+name: Hata Bildirimi
+description: PARS'ta bir hata bildir
+title: "[Hata] "
+labels: ["hata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Güvenlik açığı bildireceksen lütfen herkese açık issue açma;
+        [SECURITY.md](../SECURITY.md) adımlarını izle.
+  - type: textarea
+    id: ne-oldu
+    attributes:
+      label: Ne oldu?
+      description: Beklediğin ve gerçekleşen davranış.
+    validations:
+      required: true
+  - type: textarea
+    id: yeniden-uret
+    attributes:
+      label: Yeniden üretme adımları
+      description: En küçük PARS örneği ve çalıştırdığın komut.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: surum
+    attributes:
+      label: PARS sürümü
+      description: "`pars --surum` çıktısı"
+      placeholder: "PARS v1.0.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: İşletim sistemi
+      options: [Windows, Linux, macOS, WSL, Diğer]
+    validations:
+      required: true
+  - type: textarea
+    id: hata-mesaji
+    attributes:
+      label: Hata mesajı / yığın izi
+      render: shell

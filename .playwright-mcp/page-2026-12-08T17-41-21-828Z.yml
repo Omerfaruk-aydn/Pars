@@ -1,0 +1,270 @@
+- generic [active] [ref=f17e1]:
+  - link "İçeriğe geç" [ref=f17e2] [cursor=pointer]:
+    - /url: "#_top"
+  - generic [ref=f17e3]:
+    - banner [ref=f17e4]:
+      - generic [ref=f17e5]:
+        - link "PARS PARS" [ref=f17e7] [cursor=pointer]:
+          - /url: /Pars/
+          - img "PARS" [ref=f17e8]
+          - generic [ref=f17e9]: PARS
+        - button "Ara" [ref=f17e12] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f17e15]: Ara
+          - generic [ref=f17e16]:
+            - generic [ref=f17e17]: Ctrl
+            - generic [ref=f17e18]: K
+        - generic [ref=f17e19]:
+          - link "GitHub" [ref=f17e21] [cursor=pointer]:
+            - /url: https://github.com/mrcbrbn5361/Pars
+          - generic [ref=f17e26]:
+            - generic [ref=f17e27]: Tema seç
+            - combobox "Tema seç" [ref=f17e28] [cursor=pointer]:
+              - option "Koyu"
+              - option "Açık"
+              - option "Otomatik" [selected]
+    - main [ref=f17e32]:
+      - generic [ref=f17e36]:
+        - navigation "Ana menü" [ref=f17e37]:
+          - generic [ref=f17e38]:
+            - link "Başlangıç" [ref=f17e39] [cursor=pointer]:
+              - /url: /Pars/baslangic/
+            - link "Belgeler" [ref=f17e40] [cursor=pointer]:
+              - /url: /Pars/referans/
+            - link "Paketler" [ref=f17e41] [cursor=pointer]:
+              - /url: /Pars/paketler/
+            - link "Özellikler" [ref=f17e42] [cursor=pointer]:
+              - /url: "#ozellikler"
+            - link "Komutlar" [ref=f17e43] [cursor=pointer]:
+              - /url: "#komutlar"
+            - link "Katkı Sağla" [ref=f17e44] [cursor=pointer]:
+              - /url: /Pars/topluluk/
+            - link "GitHub" [ref=f17e45] [cursor=pointer]:
+              - /url: https://github.com/mrcbrbn5361/Pars
+        - generic [ref=f17e47]:
+          - generic [ref=f17e48]:
+            - heading "Pars gibi hızlı. Türkçe gibi güzel." [level=1] [ref=f17e49]
+            - paragraph [ref=f17e50]: PARS, Python altyapısını kullanan, tamamen Türkçe sözdizimli bir programlama dilidir.
+            - generic [ref=f17e51]:
+              - link "Başla" [ref=f17e52] [cursor=pointer]:
+                - /url: /Pars/baslangic/
+              - link "GitHub" [ref=f17e53] [cursor=pointer]:
+                - /url: https://github.com/mrcbrbn5361/Pars
+            - generic [ref=f17e54]:
+              - generic [ref=f17e55]: PyPI · v1.0.2
+              - generic [ref=f17e56]:
+                - generic [ref=f17e57]: $
+                - text: pip install pars-turkce-dil
+          - generic "PARS kod örneği" [ref=f17e58]:
+            - generic [ref=f17e59]: merhaba.pars
+            - code [ref=f17e66]: "yaz(\"Merhaba, Dünya!\") # Türkçe anahtar kelimeler için i içinde aralık(3): yaz(f\"Merhaba {i}\")"
+        - generic [ref=f17e69]:
+          - generic [ref=f17e70]:
+            - heading "Hızlı Başlangıç" [level=3] [ref=f17e71]
+            - paragraph [ref=f17e72]: İlk programını yaz ve çalıştır.
+            - link "Başla →" [ref=f17e73] [cursor=pointer]:
+              - /url: /Pars/baslangic/ilk-program/
+          - generic [ref=f17e74]:
+            - heading "Kurulum (pip)" [level=3] [ref=f17e75]
+            - paragraph [ref=f17e76]: Tek komutla kur.
+            - link "pip install pars-turkce-dil" [ref=f17e77] [cursor=pointer]:
+              - /url: /Pars/baslangic/kurulum/
+          - generic [ref=f17e78]:
+            - heading "Belgeler" [level=3] [ref=f17e79]
+            - paragraph [ref=f17e80]: Dil referansı ve standart kütüphane.
+            - link "İncele →" [ref=f17e81] [cursor=pointer]:
+              - /url: /Pars/referans/
+          - generic [ref=f17e82]:
+            - heading "Paketler" [level=3] [ref=f17e83]
+            - paragraph [ref=f17e84]: Paketleri bul veya kendini yayımla.
+            - link "Göz at →" [ref=f17e85] [cursor=pointer]:
+              - /url: /Pars/paketler/
+        - generic [ref=f17e87]:
+          - generic [ref=f17e88]:
+            - heading "Neden PARS?" [level=2] [ref=f17e89]
+            - link "Tümünü gör →" [ref=f17e90] [cursor=pointer]:
+              - /url: /Pars/baslangic/genel-bakis/
+          - generic [ref=f17e91]:
+            - generic [ref=f17e92]:
+              - generic [ref=f17e93]: Dil
+              - heading "Türkçe sözdizimi, Python gücü" [level=3] [ref=f17e94]
+              - paragraph [ref=f17e95]: Anahtar kelimeler ve hata mesajları Türkçe; arka planda Python çalıştığı için tüm Python kütüphaneleri PARS içinden kullanılabilir.
+              - link "Daha fazla →" [ref=f17e96] [cursor=pointer]:
+                - /url: /Pars/baslangic/genel-bakis/
+            - generic [ref=f17e97]:
+              - generic [ref=f17e98]: fonksiyon.pars
+              - code [ref=f17e105]: "fonksiyon selamla(isim): döndür f\"Merhaba, {isim}!\" yaz(selamla(\"PARS\"))"
+          - generic [ref=f17e106]:
+            - generic [ref=f17e107]:
+              - generic [ref=f17e108]: Paketler
+              - heading "Kendi kütüphaneni yayımla" [level=3] [ref=f17e109]
+              - paragraph [ref=f17e110]:
+                - code [ref=f17e111]: parskur
+                - text: paketleri yönetir; PARS Paket İndeksi ile topluluk kendi kütüphanelerini yayımlayıp kurabilir.
+              - link "Paketlere göz at →" [ref=f17e112] [cursor=pointer]:
+                - /url: /Pars/paketler/
+            - generic [ref=f17e113]:
+              - generic [ref=f17e114]: Terminal window
+              - code [ref=f17e121]: $ parskur yükle requests $ python -m build $ parskur yayınla dist/*.whl
+        - generic [ref=f17e123]:
+          - generic [ref=f17e124]:
+            - heading "Özellikler" [level=2] [ref=f17e125]
+            - link "Tümünü gör →" [ref=f17e126] [cursor=pointer]:
+              - /url: /Pars/referans/
+          - generic [ref=f17e127]:
+            - article [ref=f17e128]:
+              - heading "Türkçe sözdizimi" [level=3] [ref=f17e129]
+              - paragraph [ref=f17e130]: Anahtar kelimeler, hata mesajları ve dokümantasyon Türkçe.
+              - code [ref=f17e131]: eğer · için · fonksiyon
+            - article [ref=f17e132]:
+              - heading "Python ekosistemi" [level=3] [ref=f17e133]
+              - paragraph [ref=f17e134]: Tüm Python kütüphaneleri PARS içinden kullanılabilir.
+              - code [ref=f17e135]: içe_aktar requests
+            - article [ref=f17e136]:
+              - heading "Paket yöneticisi" [level=3] [ref=f17e137]
+              - paragraph [ref=f17e138]: Paket yükle; PARS Paket İndeksi ile kütüphaneni yayımla.
+              - code [ref=f17e139]: parskur
+            - article [ref=f17e140]:
+              - heading "Standart kütüphane" [level=3] [ref=f17e141]
+              - paragraph [ref=f17e142]: 28 modüllü Türkçe standart kütüphane, 31 örnek program.
+              - code [ref=f17e143]: matematik · dosya
+        - generic [ref=f17e145]:
+          - heading "PARS ile neler yapılır?" [level=2] [ref=f17e147]
+          - generic [ref=f17e148]:
+            - generic [ref=f17e149]:
+              - strong [ref=f17e150]: Web
+              - generic [ref=f17e151]: Flask ve benzeri çerçevelerle API ve web uygulamaları.
+            - generic [ref=f17e152]:
+              - strong [ref=f17e153]: Veri
+              - generic [ref=f17e154]: Veri işleme, istatistik, dosya ve veritabanı otomasyonu.
+            - generic [ref=f17e155]:
+              - strong [ref=f17e156]: Eğitim
+              - generic [ref=f17e157]: Türkçe sözdizimi ile programlamaya giriş.
+            - generic [ref=f17e158]:
+              - strong [ref=f17e159]: Otomasyon
+              - generic [ref=f17e160]: Sistem komutları, süreç yönetimi ve günlük işler.
+        - generic [ref=f17e162]:
+          - generic [ref=f17e163]:
+            - heading "Komutlar" [level=2] [ref=f17e164]
+            - link "Komut satırı →" [ref=f17e165] [cursor=pointer]:
+              - /url: /Pars/baslangic/komut-satiri/
+          - generic [ref=f17e166]:
+            - generic [ref=f17e167]: "pars dosya.pars # çalıştır"
+            - generic [ref=f17e168]: "pars -g # etkileşimli mod (REPL)"
+            - generic [ref=f17e169]: "pars -cevir dosya.pars # Python karşılığını göster"
+            - generic [ref=f17e170]: "pars -kontrol dosya.pars # sözdizimi kontrolü"
+            - generic [ref=f17e171]: "pars derle dosya.pars # Python'a derle"
+            - generic [ref=f17e172]: "parskur yükle requests # paket yükle (pip yerine)"
+            - generic [ref=f17e173]: "parspy dosya.py # Python çalıştır (python yerine)"
+        - generic [ref=f17e175]:
+          - generic [ref=f17e176]:
+            - generic [ref=f17e177]:
+              - heading "Sürüm notları" [level=2] [ref=f17e178]
+              - link "Tümü →" [ref=f17e179] [cursor=pointer]:
+                - /url: https://github.com/mrcbrbn5361/Pars/releases
+            - list [ref=f17e180]:
+              - listitem [ref=f17e181]:
+                - time [ref=f17e182]: 2026-12-07
+                - link "v1.0.2 — Türkçe komut yüzeyi, UTF-8 düzeltmesi ve CI temizliği." [ref=f17e183] [cursor=pointer]:
+                  - /url: https://github.com/mrcbrbn5361/Pars/releases/tag/v1.0.2
+              - listitem [ref=f17e184]:
+                - time [ref=f17e185]: 2026-12-07
+                - link "v1.0.1 — İlk kararlı sürüm." [ref=f17e186] [cursor=pointer]:
+                  - /url: https://github.com/mrcbrbn5361/Pars/releases/tag/v1.0.1
+              - listitem [ref=f17e187]:
+                - time [ref=f17e188]: 2026-12-07
+                - link "v1.0.0 — Türkçe programlama dilinin ilk sürümü." [ref=f17e189] [cursor=pointer]:
+                  - /url: https://github.com/mrcbrbn5361/Pars/releases/tag/v1.0.0
+          - generic [ref=f17e190]:
+            - generic [ref=f17e191]:
+              - heading "Değişiklik günlüğü" [level=2] [ref=f17e192]
+              - link "Tümü →" [ref=f17e193] [cursor=pointer]:
+                - /url: /Pars/topluluk/
+            - list [ref=f17e194]:
+              - listitem [ref=f17e195]:
+                - time [ref=f17e196]: 1.0.2
+                - link "Türkçe komut yüzeyi ve UTF-8 düzeltmesi" [ref=f17e197] [cursor=pointer]:
+                  - /url: /Pars/baslangic/komut-satiri/
+              - listitem [ref=f17e198]:
+                - time [ref=f17e199]: 0.1.0
+                - link "Örnek paket ve Paket İndeksi MVP" [ref=f17e200] [cursor=pointer]:
+                  - /url: /Pars/paketler/pars-ornek-merhaba/
+              - listitem [ref=f17e201]:
+                - time [ref=f17e202]: v1
+                - link "Dil referansı ve standart kütüphane" [ref=f17e203] [cursor=pointer]:
+                  - /url: /Pars/referans/
+        - generic [ref=f17e205]:
+          - generic [ref=f17e206]:
+            - generic [ref=f17e207]: ">>>"
+            - heading "PARS açık kaynak" [level=2] [ref=f17e208]
+            - paragraph [ref=f17e209]: Hata bildir, doküman yaz, paket yayımla. MIT lisansıyla geliştiriliyor.
+          - generic [ref=f17e210]:
+            - link "GitHub'da katkı sağla" [ref=f17e211] [cursor=pointer]:
+              - /url: https://github.com/mrcbrbn5361/Pars
+            - link "Belgeleri oku" [ref=f17e212] [cursor=pointer]:
+              - /url: /Pars/baslangic/
+        - generic [ref=f17e214]:
+          - generic [ref=f17e215]:
+            - generic [ref=f17e216]:
+              - heading "Dil" [level=3] [ref=f17e217]
+              - list [ref=f17e218]:
+                - listitem [ref=f17e219]:
+                  - link "Başlangıç" [ref=f17e220] [cursor=pointer]:
+                    - /url: /Pars/baslangic/
+                - listitem [ref=f17e221]:
+                  - link "Belgeler" [ref=f17e222] [cursor=pointer]:
+                    - /url: /Pars/referans/
+                - listitem [ref=f17e223]:
+                  - link "Özellikler" [ref=f17e224] [cursor=pointer]:
+                    - /url: /Pars/baslangic/genel-bakis/
+                - listitem [ref=f17e225]:
+                  - link "Komutlar" [ref=f17e226] [cursor=pointer]:
+                    - /url: /Pars/baslangic/komut-satiri/
+            - generic [ref=f17e227]:
+              - heading "Paketler" [level=3] [ref=f17e228]
+              - list [ref=f17e229]:
+                - listitem [ref=f17e230]:
+                  - link "Paket indeksi" [ref=f17e231] [cursor=pointer]:
+                    - /url: /Pars/paketler/
+                - listitem [ref=f17e232]:
+                  - link "parskur" [ref=f17e233] [cursor=pointer]:
+                    - /url: /Pars/paketler/
+                - listitem [ref=f17e234]:
+                  - link "Yayımlama" [ref=f17e235] [cursor=pointer]:
+                    - /url: /Pars/paketler/pars-ornek-merhaba/
+            - generic [ref=f17e236]:
+              - heading "Topluluk" [level=3] [ref=f17e237]
+              - list [ref=f17e238]:
+                - listitem [ref=f17e239]:
+                  - link "GitHub" [ref=f17e240] [cursor=pointer]:
+                    - /url: https://github.com/mrcbrbn5361/Pars
+                - listitem [ref=f17e241]:
+                  - link "Katkı" [ref=f17e242] [cursor=pointer]:
+                    - /url: /Pars/topluluk/
+                - listitem [ref=f17e243]:
+                  - link "Hata bildir" [ref=f17e244] [cursor=pointer]:
+                    - /url: https://github.com/mrcbrbn5361/Pars/issues
+            - generic [ref=f17e245]:
+              - heading "Kaynaklar" [level=3] [ref=f17e246]
+              - list [ref=f17e247]:
+                - listitem [ref=f17e248]:
+                  - link "PyPI" [ref=f17e249] [cursor=pointer]:
+                    - /url: https://pypi.org/project/pars-turkce-dil/
+                - listitem [ref=f17e250]:
+                  - link "Sürüm notları" [ref=f17e251] [cursor=pointer]:
+                    - /url: https://github.com/mrcbrbn5361/Pars/releases
+                - listitem [ref=f17e252]:
+                  - link "Lisans (MIT)" [ref=f17e253] [cursor=pointer]:
+                    - /url: /Pars/hakkinda/
+            - generic [ref=f17e254]:
+              - heading "İletişim" [level=3] [ref=f17e255]
+              - list [ref=f17e256]:
+                - listitem [ref=f17e257]:
+                  - link "miracbirben@gmail.com" [ref=f17e258] [cursor=pointer]:
+                    - /url: mailto:miracbirben@gmail.com
+                - listitem [ref=f17e259]:
+                  - link "@mrcbrbn5361" [ref=f17e260] [cursor=pointer]:
+                    - /url: https://github.com/mrcbrbn5361
+          - generic [ref=f17e261]:
+            - generic [ref=f17e262]: © 2026 PARS · Açık kaynak · MIT
+            - link "Yukarı dön ▲" [ref=f17e263] [cursor=pointer]:
+              - /url: "#_top"

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pars-turkce-dil"
-version = "1.0.2"
+dynamic = ["version"]
 description = "PARS — Türkçe Programlama Dili. Pars gibi hızlı. Türkçe gibi güzel."
 readme = "README.md"
 license = "MIT"
@@ -56,6 +56,9 @@ dev = [
 
 [tool.setuptools.packages.find]
 include = ["pars", "pars.*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "pars.__version__"}
 
 [tool.pytest.ini_options]
 testpaths = ["testler"]

@@ -44,7 +44,11 @@ jobs:
       continue-on-error: true
 
     - name: Testleri çalıştır
-      run: pytest testler/ --cov=pars --cov-report=xml -v
+      run: pytest testler/ -v
+
+    - name: Kapsam eşiği
+      if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
+      run: pytest testler/ --cov=pars --cov-report=xml --cov-fail-under=55
 
     - name: Kapsam raporu yükle
       if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'

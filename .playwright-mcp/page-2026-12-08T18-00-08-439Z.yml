@@ -1,0 +1,276 @@
+- generic [active] [ref=f23e1]:
+  - link "İçeriğe geç" [ref=f23e2] [cursor=pointer]:
+    - /url: "#_top"
+  - generic [ref=f23e3]:
+    - banner [ref=f23e4]:
+      - generic [ref=f23e5]:
+        - link "PARS PARS" [ref=f23e7] [cursor=pointer]:
+          - /url: /Pars/
+          - img "PARS" [ref=f23e8]
+          - generic [ref=f23e9]: PARS
+        - button "Ara" [ref=f23e12] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f23e15]: Ara
+          - generic [ref=f23e16]:
+            - generic [ref=f23e17]: Ctrl
+            - generic [ref=f23e18]: K
+        - generic [ref=f23e19]:
+          - link "GitHub" [ref=f23e21] [cursor=pointer]:
+            - /url: https://github.com/mrcbrbn5361/Pars
+          - generic [ref=f23e26]:
+            - generic [ref=f23e27]: Tema seç
+            - combobox "Tema seç" [ref=f23e28] [cursor=pointer]:
+              - option "Koyu"
+              - option "Açık"
+              - option "Otomatik" [selected]
+    - navigation "Ana":
+      - list [ref=f23e32]:
+        - listitem [ref=f23e33]:
+          - group [ref=f23e34]:
+            - generic "Başlangıç" [ref=f23e35] [cursor=pointer]
+            - list [ref=f23e39]:
+              - listitem [ref=f23e40]:
+                - link "Başlangıç" [ref=f23e41] [cursor=pointer]:
+                  - /url: /Pars/baslangic/
+              - listitem [ref=f23e42]:
+                - link "Genel Bakış" [ref=f23e43] [cursor=pointer]:
+                  - /url: /Pars/baslangic/genel-bakis/
+              - listitem [ref=f23e44]:
+                - link "İlk Program" [ref=f23e45] [cursor=pointer]:
+                  - /url: /Pars/baslangic/ilk-program/
+              - listitem [ref=f23e46]:
+                - link "Komut Satırı" [ref=f23e47] [cursor=pointer]:
+                  - /url: /Pars/baslangic/komut-satiri/
+              - listitem [ref=f23e48]:
+                - link "Kurulum" [ref=f23e49] [cursor=pointer]:
+                  - /url: /Pars/baslangic/kurulum/
+              - listitem [ref=f23e50]:
+                - link "Etkileşimli Mod (REPL)" [ref=f23e51] [cursor=pointer]:
+                  - /url: /Pars/baslangic/repl/
+        - listitem [ref=f23e52]:
+          - group [ref=f23e53]:
+            - generic "Dil Referansı" [ref=f23e54] [cursor=pointer]
+            - list [ref=f23e58]:
+              - listitem [ref=f23e59]:
+                - link "Dil Referansı" [ref=f23e60] [cursor=pointer]:
+                  - /url: /Pars/referans/
+              - listitem [ref=f23e61]:
+                - link "Anahtar Kelimeler" [ref=f23e62] [cursor=pointer]:
+                  - /url: /Pars/referans/anahtar-kelimeler/
+              - listitem [ref=f23e63]:
+                - link "Operatörler ve Değerler" [ref=f23e64] [cursor=pointer]:
+                  - /url: /Pars/referans/operatorler/
+              - listitem [ref=f23e65]:
+                - link "Standart Kütüphane" [ref=f23e66] [cursor=pointer]:
+                  - /url: /Pars/referans/standart-kutuphane/
+              - listitem [ref=f23e67]:
+                - link "Yerleşik Fonksiyonlar" [ref=f23e68] [cursor=pointer]:
+                  - /url: /Pars/referans/yerlesik-fonksiyonlar/
+        - listitem [ref=f23e69]:
+          - group [ref=f23e70]:
+            - generic "Paketler" [ref=f23e71] [cursor=pointer]
+            - list [ref=f23e75]:
+              - listitem [ref=f23e76]:
+                - link "Paketler" [ref=f23e77] [cursor=pointer]:
+                  - /url: /Pars/paketler/
+              - listitem [ref=f23e78]:
+                - link "pars-ornek-merhaba" [ref=f23e79] [cursor=pointer]:
+                  - /url: /Pars/paketler/pars-ornek-merhaba/
+              - listitem [ref=f23e80]:
+                - link "pars-turkce-dil" [ref=f23e81] [cursor=pointer]:
+                  - /url: /Pars/paketler/pars-turkce-dil/
+        - listitem [ref=f23e82]:
+          - link "Topluluk" [ref=f23e83] [cursor=pointer]:
+            - /url: /Pars/topluluk/
+        - listitem [ref=f23e84]:
+          - link "Hakkında" [ref=f23e85] [cursor=pointer]:
+            - /url: /Pars/hakkinda/
+    - generic [ref=f23e87]:
+      - complementary [ref=f23e88]:
+        - navigation "Sayfa içeriği" [ref=f23e92]:
+          - heading "Sayfa içeriği" [level=2] [ref=f23e93]
+          - list
+      - main [ref=f23e95]:
+        - heading "Anahtar Kelimeler" [level=1] [ref=f23e98]
+        - generic [ref=f23e100]:
+          - generic [ref=f23e101]:
+            - paragraph [ref=f23e102]:
+              - text: ASCII alternatifler (
+              - code [ref=f23e103]: eger
+              - text: ","
+              - code [ref=f23e104]: degilse
+              - text: gibi) Türkçe karaktersiz klavyeler için desteklenir.
+            - table [ref=f23e105]:
+              - rowgroup [ref=f23e106]:
+                - row [ref=f23e107]:
+                  - columnheader "PARS" [ref=f23e108]
+                  - columnheader "Python" [ref=f23e109]
+              - rowgroup [ref=f23e110]:
+                - row [ref=f23e111]:
+                  - cell [ref=f23e112]:
+                    - code [ref=f23e113]: eğer
+                    - text: /
+                    - code [ref=f23e114]: eger
+                  - cell [ref=f23e115]:
+                    - code [ref=f23e116]: if
+                - row [ref=f23e117]:
+                  - cell [ref=f23e118]:
+                    - code [ref=f23e119]: değilse
+                    - text: /
+                    - code [ref=f23e120]: degilse
+                  - cell [ref=f23e121]:
+                    - code [ref=f23e122]: else
+                - row [ref=f23e123]:
+                  - cell [ref=f23e124]:
+                    - code [ref=f23e125]: yoksa
+                  - cell [ref=f23e126]:
+                    - code [ref=f23e127]: elif
+                - row [ref=f23e128]:
+                  - cell [ref=f23e129]:
+                    - code [ref=f23e130]: iken
+                  - cell [ref=f23e131]:
+                    - code [ref=f23e132]: while
+                - row [ref=f23e133]:
+                  - cell [ref=f23e134]:
+                    - code [ref=f23e135]: için
+                    - text: /
+                    - code [ref=f23e136]: icin
+                  - cell [ref=f23e137]:
+                    - code [ref=f23e138]: for
+                - row [ref=f23e139]:
+                  - cell [ref=f23e140]:
+                    - code [ref=f23e141]: içinde
+                    - text: /
+                    - code [ref=f23e142]: icinde
+                  - cell [ref=f23e143]:
+                    - code [ref=f23e144]: in
+                - row [ref=f23e145]:
+                  - cell [ref=f23e146]:
+                    - code [ref=f23e147]: fonksiyon
+                  - cell [ref=f23e148]:
+                    - code [ref=f23e149]: def
+                - row [ref=f23e150]:
+                  - cell [ref=f23e151]:
+                    - code [ref=f23e152]: döndür
+                    - text: /
+                    - code [ref=f23e153]: dondur
+                  - cell [ref=f23e154]:
+                    - code [ref=f23e155]: return
+                - row [ref=f23e156]:
+                  - cell [ref=f23e157]:
+                    - code [ref=f23e158]: sınıf
+                    - text: /
+                    - code [ref=f23e159]: sinif
+                  - cell [ref=f23e160]:
+                    - code [ref=f23e161]: class
+                - row [ref=f23e162]:
+                  - cell [ref=f23e163]:
+                    - code [ref=f23e164]: içe_aktar
+                    - text: /
+                    - code [ref=f23e165]: ice_aktar
+                  - cell [ref=f23e166]:
+                    - code [ref=f23e167]: import
+                - row [ref=f23e168]:
+                  - cell [ref=f23e169]:
+                    - code [ref=f23e170]: den_aktar
+                  - cell [ref=f23e171]:
+                    - code [ref=f23e172]: from
+                - row [ref=f23e173]:
+                  - cell [ref=f23e174]:
+                    - code [ref=f23e175]: olarak
+                  - cell [ref=f23e176]:
+                    - code [ref=f23e177]: as
+                - row [ref=f23e178]:
+                  - cell [ref=f23e179]:
+                    - code [ref=f23e180]: dene
+                  - cell [ref=f23e181]:
+                    - code [ref=f23e182]: try
+                - row [ref=f23e183]:
+                  - cell [ref=f23e184]:
+                    - code [ref=f23e185]: hariç
+                    - text: /
+                    - code [ref=f23e186]: haric
+                  - cell [ref=f23e187]:
+                    - code [ref=f23e188]: except
+                - row [ref=f23e189]:
+                  - cell [ref=f23e190]:
+                    - code [ref=f23e191]: sonunda
+                  - cell [ref=f23e192]:
+                    - code [ref=f23e193]: finally
+                - row [ref=f23e194]:
+                  - cell [ref=f23e195]:
+                    - code [ref=f23e196]: yükselt
+                    - text: /
+                    - code [ref=f23e197]: yukselt
+                  - cell [ref=f23e198]:
+                    - code [ref=f23e199]: raise
+                - row [ref=f23e200]:
+                  - cell [ref=f23e201]:
+                    - code [ref=f23e202]: ile
+                  - cell [ref=f23e203]:
+                    - code [ref=f23e204]: with
+                - row [ref=f23e205]:
+                  - cell [ref=f23e206]:
+                    - code [ref=f23e207]: geç
+                    - text: /
+                    - code [ref=f23e208]: gec
+                  - cell [ref=f23e209]:
+                    - code [ref=f23e210]: pass
+                - row [ref=f23e211]:
+                  - cell [ref=f23e212]:
+                    - code [ref=f23e213]: kes
+                  - cell [ref=f23e214]:
+                    - code [ref=f23e215]: break
+                - row [ref=f23e216]:
+                  - cell [ref=f23e217]:
+                    - code [ref=f23e218]: devam
+                  - cell [ref=f23e219]:
+                    - code [ref=f23e220]: continue
+                - row [ref=f23e221]:
+                  - cell [ref=f23e222]:
+                    - code [ref=f23e223]: sil
+                  - cell [ref=f23e224]:
+                    - code [ref=f23e225]: del
+                - row [ref=f23e226]:
+                  - cell [ref=f23e227]:
+                    - code [ref=f23e228]: iddia
+                  - cell [ref=f23e229]:
+                    - code [ref=f23e230]: assert
+                - row [ref=f23e231]:
+                  - cell [ref=f23e232]:
+                    - code [ref=f23e233]: global
+                  - cell [ref=f23e234]:
+                    - code [ref=f23e235]: global
+                - row [ref=f23e236]:
+                  - cell [ref=f23e237]:
+                    - code [ref=f23e238]: yerel_değil
+                  - cell [ref=f23e239]:
+                    - code [ref=f23e240]: nonlocal
+                - row [ref=f23e241]:
+                  - cell [ref=f23e242]:
+                    - code [ref=f23e243]: eşzamansız
+                    - text: /
+                    - code [ref=f23e244]: esezamansiz
+                  - cell [ref=f23e245]:
+                    - code [ref=f23e246]: async
+                - row [ref=f23e247]:
+                  - cell [ref=f23e248]:
+                    - code [ref=f23e249]: bekle
+                  - cell [ref=f23e250]:
+                    - code [ref=f23e251]: await
+                - row [ref=f23e252]:
+                  - cell [ref=f23e253]:
+                    - code [ref=f23e254]: ver
+                  - cell [ref=f23e255]:
+                    - code [ref=f23e256]: yield
+                - row [ref=f23e257]:
+                  - cell [ref=f23e258]:
+                    - code [ref=f23e259]: lambda
+                  - cell [ref=f23e260]:
+                    - code [ref=f23e261]: lambda
+          - generic [ref=f23e263]:
+            - link [ref=f23e264] [cursor=pointer]:
+              - /url: /Pars/referans/
+              - generic [ref=f23e267]: ÖncekiDil Referansı
+            - link [ref=f23e268] [cursor=pointer]:
+              - /url: /Pars/referans/operatorler/
+              - generic [ref=f23e271]: SonrakiOperatörler ve Değerler

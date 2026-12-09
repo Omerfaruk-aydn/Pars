@@ -1,0 +1,31 @@
+name: Özellik İsteği
+description: PARS için yeni bir özellik veya iyileştirme öner
+title: "[Özellik] "
+labels: ["ozellik"]
+body:
+  - type: textarea
+    id: sorun
+    attributes:
+      label: Hangi sorunu çözer?
+      description: Kısa bağlam ve kullanım senaryosu.
+    validations:
+      required: true
+  - type: textarea
+    id: oneri
+    attributes:
+      label: Önerdiğin çözüm
+      description: Örnek PARS sözdizimi de yazabilirsin.
+      render: pars
+    validations:
+      required: true
+  - type: textarea
+    id: alternatif
+    attributes:
+      label: Değerlendirdiğin alternatifler
+  - type: dropdown
+    id: kapsam
+    attributes:
+      label: Kapsam
+      options: [Dil / sözdizimi, Standart kütüphane, CLI / parskur, Web sitesi, Dokümantasyon, Paket indeksi]
+    validations:
+      required: true

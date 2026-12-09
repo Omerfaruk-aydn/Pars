@@ -296,3 +296,23 @@ Web için önceki commit'e revert: `git revert <sha>`.
 - Paket imzalama (Sigstore) ve ayrıntılı kimlik doğrulama
 - Çok dilli dokümantasyon (İngilizce)
 - Gerçek PyPI benzeri web yükleme arayüzü
+
+---
+
+## 11. Uygulama Durumu (2026-12-09)
+
+Tamamlananlar:
+- [x] Sürüm politikası (`dokuman/SURUM_POLITIKASI.md`): 1.0.9 -> 1.1.0, 1.9.0 -> 2.0.0
+- [x] D2 Tek kaynak sürüm (`pyproject.toml` dinamik, `pars/__init__.py`)
+- [x] D1 Trusted Publishing workflow'u (PyPI'de trusted publisher tanımı kullanıcı tarafında yapılmalı)
+- [x] D3 Kök `CHANGELOG.md` (Keep a Changelog)
+- [x] J1 GitHub Issues açıldı + hata/özellik şablonları
+- [x] J2 GitHub Discussions açıldı
+- [x] F1 `SECURITY.md`
+- [x] Davranış kuralları (`CODE_OF_CONDUCT.md`)
+- [x] Kök `CONTRIBUTING.md`
+- [x] E1 Kapsam ölçümü: %58; CI eşiği şimdilik %55 (hedef %80)
+
+Kalanlar: Diátaxis geçişi, manifestten paket sayfaları, paket-ekle aracı,
+`parskur ara`, 28 modül duman testi, koyu tema doğrulaması, macOS PR işi,
+match/case araştırması.
