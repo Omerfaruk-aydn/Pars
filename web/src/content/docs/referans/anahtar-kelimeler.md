@@ -37,5 +37,4 @@ desteklenir.
 | `ver` | `yield` |
 | `lambda` | `lambda` |
 | `eşleş` / `esles` | `match` |
-| `durum` | `case` |
-| `varsayılan` / `varsayilan` | `case _` |
+| `kalıp` / `kalip` | `case` |

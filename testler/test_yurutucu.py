@@ -144,11 +144,11 @@ def test_match_case_turkce(capsys):
     kod = """
 x = 2
 eşleş x:
-    durum 1:
+    kalıp 1:
         yaz("bir")
-    durum 2:
+    kalıp 2:
         yaz("iki")
-    varsayılan:
+    kalıp _:
         yaz("baska")
 """
     assert calistir(kod) is True

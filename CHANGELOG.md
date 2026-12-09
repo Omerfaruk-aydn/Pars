@@ -11,7 +11,8 @@ Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md
   (`__init__.pars`, `pyproject.toml`, test, README).
 - `parskur ara` artık ayarlı paket indeksinde arıyor (indeks yoksa yüklü
   paketlere geri düşer).
-- Türkçe `match/case`: `eşleş`, `durum`, `varsayılan` anahtar kelimeleri.
+- Türkçe `match/case`: `eşleş` ve `kalıp` anahtar kelimeleri
+  (varsayılan dal için `kalıp _`).
 - 28 standart modül için duman testleri.
 - GitHub Issues ve Discussions kanalları; hata/özellik şablonları.
 - `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`.
