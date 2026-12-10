@@ -4,7 +4,13 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) biçimini ve
 [Semantic Versioning](https://semver.org/lang/tr/) ilkelerini izler.
 Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md)
 
-## [Yayınlanmamış]
+## [1.0.3] - 2026-12-10
+
+### Eklenen
+- Python 3.15 `tembel içe_aktar` (lazy import) sözdizimi desteği ve CI 3.15 matrisi.
+- Web sitesinde kullanıcı odaklı `/hizli-baslangic/` sayfası ve Diátaxis URL mimarisi (`/ogreticiler/`, `/nasil-yapilir/`, `/basvuru/`, `/aciklamalar/`).
+- Paket indeksi için `onaylandi` etiketiyle tetiklenen otomatik manifest PR otomasyonu.
+- 460 birim test ve %81 test kapsamı.
 
 ### Eklenen
 - `pars yeni <ad> --kutuphane`: yayınlanabilir PARS kütüphanesi iskeleti

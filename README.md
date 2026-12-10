@@ -35,7 +35,7 @@ Türkçe sözdizimine uyarlayan bir **köprü** sistemi de eklendi.
 - **Geri uyumluluk:** Eski/İngilizce takma adlar çalışmaya devam eder (`parspip`, `parspy`, `--version`, `--help`, `--repl`, `-p` vb.).
 - **Kalite/CI:** Gerçek flake8 hataları giderildi; `.flake8` eklendi; CI lint ayarı uyumlu hale getirildi.
 - **Paketleme:** Sürüm ve metadata tutarlılığı düzeltildi (1.0.2), depo hijyeni iyileştirildi.
-- **Test:** 332 test geçiyor.
+- **Test:** 460 test geçiyor (%81 kapsam).
 
 ## Kurulum
 
