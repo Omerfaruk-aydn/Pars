@@ -50,6 +50,7 @@ export default defineConfig({
 				},
 			],
 			sidebar: [
+				{ label: 'Hızlı Başlangıç ve Sözdizimi Özeti', slug: 'hizli-baslangic' },
 				{
 					label: 'Eğitimler',
 					items: [
