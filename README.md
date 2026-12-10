@@ -195,7 +195,7 @@ Ek olarak `ornekler/cocuklar/` altında 10 adet `.kolay` örneği vardır.
 ## Geliştirme
 
 ```bash
-git clone https://github.com/pars-lang/pars.git
+git clone https://github.com/mrcbrbn5361/Pars.git
 cd pars
 pip install -e ".[dev]"
 pytest testler/
