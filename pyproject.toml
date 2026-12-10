@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{name = "PARS Topluluğu"}]
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 keywords = ["türkçe", "programlama", "dil", "pars", "turkish", "programming", "language"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -20,8 +20,6 @@ classifiers = [
     "Natural Language :: Turkish",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -68,10 +66,10 @@ python_functions = ["test_*"]
 addopts = "-v --tb=short"
 
 [tool.mypy]
-python_version = "3.8"
+python_version = "3.10"
 warn_return_any = true
 warn_unused_configs = true
 
 [tool.black]
 line-length = 100
-target-version = ["py38"]
+target-version = ["py310"]

@@ -11,7 +11,7 @@ kullanılabilir.
 ## Özellikler
 
 - Tamamen Türkçe sözdizimi (`eğer`, `fonksiyon`, `döndür`, `için` …)
-- Python 3.8+ uyumluluğu ve tüm Python kütüphaneleri
+- Python 3.10+ uyumluluğu ve tüm Python kütüphaneleri
 - Türkçe hata mesajları ve ipuçları
 - Etkileşimli REPL
 - 28 modüllü Türkçe standart kütüphane

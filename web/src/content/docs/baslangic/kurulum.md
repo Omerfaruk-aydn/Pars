@@ -5,7 +5,7 @@ description: PARS'ı pip veya parskur ile kur.
 
 ## Gereksinimler
 
-- Python 3.8 veya üzeri
+- Python 3.10 veya üzeri
 - Windows, Linux veya macOS
 
 ## pip ile kurulum

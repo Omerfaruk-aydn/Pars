@@ -63,7 +63,7 @@ pip install pars-turkce-dil
 
 ## Hangi Python sürümlerini destekler?
 
-Python 3.8 ve üzeri.
+Python 3.10 ve üzeri.
 
 ## `pip` ve `python` yerine ne kullanmalıyım?
 
