@@ -48,7 +48,7 @@ jobs:
 
     - name: Kapsam eşiği
       if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
-      run: pytest testler/ --cov=pars --cov-report=xml --cov-fail-under=55
+      run: pytest testler/ --cov=pars --cov-report=xml --cov-fail-under=65
 
     - name: Kapsam raporu yükle
       if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
