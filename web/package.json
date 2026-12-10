@@ -8,6 +8,7 @@
     "build": "astro build && node scripts/bolum-yollar.mjs && node scripts/simple-indeks.mjs",
     "preview": "astro preview",
     "kontrol": "node scripts/baglanti-kontrol.mjs",
+    "paket-ekle": "node scripts/paket-ekle.mjs",
     "astro": "astro"
   },
   "dependencies": {
