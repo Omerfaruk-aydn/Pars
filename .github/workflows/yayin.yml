@@ -37,7 +37,9 @@ jobs:
         python - <<'PY'
         import os, tomllib
         veri = tomllib.load(open('pyproject.toml', 'rb'))['project']
-        ad, surum = veri['name'], veri['version']
+        ad = veri['name']
+        import sys; sys.path.insert(0, '.')
+        from pars import __version__ as surum
         etiket = os.environ.get('GITHUB_REF_NAME', '')
         etiket_surum = etiket[1:] if etiket.startswith('v') else ''
         uygun = (etiket_surum == surum and ad == 'pars-turkce-dil')
