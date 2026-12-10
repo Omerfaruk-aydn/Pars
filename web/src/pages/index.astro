@@ -6,19 +6,19 @@ const y = (yol = '') => `${taban}/${yol}`;
 const yil = new Date().getFullYear();
 
 const menu = [
-  ['Başlangıç', y('baslangic/')],
-  ['Belgeler', y('referans/')],
+  ['Başlangıç', y('ogreticiler/')],
+  ['Belgeler', y('basvuru/')],
   ['Paketler', y('paketler/')],
   ['Özellikler', '#ozellikler'],
   ['Komutlar', '#komutlar'],
-  ['Katkı Sağla', y('topluluk/')],
+  ['Katkı Sağla', y('aciklamalar/topluluk/')],
   ['GitHub', 'https://github.com/mrcbrbn5361/Pars'],
 ];
 
 const bilgiler = [
-  ['Hızlı Başlangıç', 'İlk programını yaz ve çalıştır.', 'Başla →', y('baslangic/ilk-program/')],
-  ['Kurulum (pip)', 'Tek komutla kur.', 'pip install pars-turkce-dil', y('baslangic/kurulum/')],
-  ['Belgeler', 'Dil referansı ve standart kütüphane.', 'İncele →', y('referans/')],
+  ['Hızlı Başlangıç', 'İlk programını yaz ve çalıştır.', 'Başla →', y('ogreticiler/ilk-program/')],
+  ['Kurulum (pip)', 'Tek komutla kur.', 'pip install pars-turkce-dil', y('nasil-yapilir/kurulum/')],
+  ['Belgeler', 'Dil referansı ve standart kütüphane.', 'İncele →', y('basvuru/')],
   ['Paketler', 'Paketleri bul veya kendini yayımla.', 'Göz at →', y('paketler/')],
 ];
 
@@ -68,7 +68,7 @@ const surumler = [
 						programlama dilidir.
 					</p>
 					<div class="pars-hero__butonlar">
-						<a class="pars-btn pars-btn--amber" href={y('baslangic/')}>Başla</a>
+						<a class="pars-btn pars-btn--amber" href={y('ogreticiler/')}>Başla</a>
 						<a class="pars-btn pars-btn--cizgi" href="https://github.com/mrcbrbn5361/Pars">
 							GitHub
 						</a>
@@ -113,7 +113,7 @@ const surumler = [
 			<div class="pars-konteyner">
 				<div class="pars-baslik-satir">
 					<h2>Neden PARS?</h2>
-					<a href={y('baslangic/genel-bakis/')}>Tümünü gör →</a>
+					<a href={y('ogreticiler/genel-bakis/')}>Tümünü gör →</a>
 				</div>
 
 				<div class="pars-ozellik-satiri">
@@ -125,7 +125,7 @@ const surumler = [
 							çalıştığı için tüm Python kütüphaneleri PARS içinden
 							kullanılabilir.
 						</p>
-						<a href={y('baslangic/genel-bakis/')}>Daha fazla →</a>
+						<a href={y('ogreticiler/genel-bakis/')}>Daha fazla →</a>
 					</div>
 					<div class="pars-kod-panel">
 						<div class="pars-kod-panel__ust">
@@ -166,7 +166,7 @@ const surumler = [
 			<div class="pars-konteyner">
 				<div class="pars-baslik-satir">
 					<h2>Özellikler</h2>
-					<a href={y('referans/')}>Tümünü gör →</a>
+					<a href={y('basvuru/')}>Tümünü gör →</a>
 				</div>
 				<div class="pars-kart-grid">
 					{kartlar.map(([baslik, aciklama, etiket]) => (
@@ -200,7 +200,7 @@ const surumler = [
 			<div class="pars-konteyner">
 				<div class="pars-baslik-satir">
 					<h2>Komutlar</h2>
-					<a href={y('baslangic/komut-satiri/')}>Komut satırı →</a>
+					<a href={y('nasil-yapilir/komut-satiri/')}>Komut satırı →</a>
 				</div>
 				<div class="pars-terminal">
 					<div><span class="c-komut">pars dosya.pars</span> <span class="c-yorum"># çalıştır</span></div>
@@ -235,12 +235,12 @@ const surumler = [
 				<div>
 					<div class="pars-baslik-satir">
 						<h2>Değişiklik günlüğü</h2>
-						<a href={y('topluluk/')}>Tümü →</a>
+						<a href={y('aciklamalar/topluluk/')}>Tümü →</a>
 					</div>
 					<ul class="pars-haber-listesi">
 						<li>
 							<time>1.0.2</time>
-							<a href={y('baslangic/komut-satiri/')}>Türkçe komut yüzeyi ve UTF-8 düzeltmesi</a>
+							<a href={y('nasil-yapilir/komut-satiri/')}>Türkçe komut yüzeyi ve UTF-8 düzeltmesi</a>
 						</li>
 						<li>
 							<time>0.1.0</time>
@@ -248,7 +248,7 @@ const surumler = [
 						</li>
 						<li>
 							<time>v1</time>
-							<a href={y('referans/')}>Dil referansı ve standart kütüphane</a>
+							<a href={y('basvuru/')}>Dil referansı ve standart kütüphane</a>
 						</li>
 					</ul>
 				</div>
@@ -266,7 +266,7 @@ const surumler = [
 					<a class="pars-btn pars-btn--amber" href="https://github.com/mrcbrbn5361/Pars">
 						GitHub'da katkı sağla
 					</a>
-					<a class="pars-btn pars-btn--cizgi" href={y('baslangic/')}>Belgeleri oku</a>
+					<a class="pars-btn pars-btn--cizgi" href={y('ogreticiler/')}>Belgeleri oku</a>
 				</div>
 			</div>
 		</section>
@@ -277,10 +277,10 @@ const surumler = [
 					<div>
 						<h3>Dil</h3>
 						<ul>
-							<li><a href={y('baslangic/')}>Başlangıç</a></li>
-							<li><a href={y('referans/')}>Belgeler</a></li>
-							<li><a href={y('baslangic/genel-bakis/')}>Özellikler</a></li>
-							<li><a href={y('baslangic/komut-satiri/')}>Komutlar</a></li>
+							<li><a href={y('ogreticiler/')}>Başlangıç</a></li>
+							<li><a href={y('basvuru/')}>Belgeler</a></li>
+							<li><a href={y('ogreticiler/genel-bakis/')}>Özellikler</a></li>
+							<li><a href={y('nasil-yapilir/komut-satiri/')}>Komutlar</a></li>
 						</ul>
 					</div>
 					<div>
@@ -295,7 +295,7 @@ const surumler = [
 						<h3>Topluluk</h3>
 						<ul>
 							<li><a href="https://github.com/mrcbrbn5361/Pars">GitHub</a></li>
-							<li><a href={y('topluluk/')}>Katkı</a></li>
+							<li><a href={y('aciklamalar/topluluk/')}>Katkı</a></li>
 							<li><a href="https://github.com/mrcbrbn5361/Pars/issues">Hata bildir</a></li>
 						</ul>
 					</div>
@@ -304,7 +304,7 @@ const surumler = [
 						<ul>
 							<li><a href="https://pypi.org/project/pars-turkce-dil/">PyPI</a></li>
 							<li><a href="https://github.com/mrcbrbn5361/Pars/releases">Sürüm notları</a></li>
-							<li><a href={y('hakkinda/')}>Lisans (MIT)</a></li>
+							<li><a href={y('aciklamalar/hakkinda/')}>Lisans (MIT)</a></li>
 						</ul>
 					</div>
 					<div>

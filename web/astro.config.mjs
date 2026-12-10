@@ -16,6 +16,21 @@ parsDilbilgisi.name = 'pars';
 export default defineConfig({
 	site: 'https://mrcbrbn5361.github.io',
 	base: '/Pars',
+	redirects: {
+		'/baslangic': '/Pars/ogreticiler',
+		'/baslangic/genel-bakis': '/Pars/ogreticiler/genel-bakis',
+		'/baslangic/ilk-program': '/Pars/ogreticiler/ilk-program',
+		'/baslangic/kurulum': '/Pars/nasil-yapilir/kurulum',
+		'/baslangic/repl': '/Pars/nasil-yapilir/repl',
+		'/baslangic/komut-satiri': '/Pars/nasil-yapilir/komut-satiri',
+		'/referans': '/Pars/basvuru',
+		'/referans/anahtar-kelimeler': '/Pars/basvuru/anahtar-kelimeler',
+		'/referans/operatorler': '/Pars/basvuru/operatorler',
+		'/referans/yerlesik-fonksiyonlar': '/Pars/basvuru/yerlesik-fonksiyonlar',
+		'/referans/standart-kutuphane': '/Pars/basvuru/standart-kutuphane',
+		'/topluluk': '/Pars/aciklamalar/topluluk',
+		'/hakkinda': '/Pars/aciklamalar/hakkinda',
+	},
 	integrations: [
 		starlight({
 			title: 'PARS',
@@ -54,36 +69,36 @@ export default defineConfig({
 				{
 					label: 'Eğitimler',
 					items: [
-						{ label: 'Başlangıç', slug: 'baslangic' },
-						{ label: 'Dile Genel Bakış', slug: 'baslangic/genel-bakis' },
-						{ label: 'İlk Program', slug: 'baslangic/ilk-program' },
+						{ label: 'Başlangıç', slug: 'ogreticiler' },
+						{ label: 'Dile Genel Bakış', slug: 'ogreticiler/genel-bakis' },
+						{ label: 'İlk Program', slug: 'ogreticiler/ilk-program' },
 					],
 				},
 				{
 					label: 'Nasıl Yapılır',
 					items: [
-						{ label: 'Kurulum', slug: 'baslangic/kurulum' },
-						{ label: 'Etkileşimli Mod (REPL)', slug: 'baslangic/repl' },
-						{ label: 'Komut Satırı', slug: 'baslangic/komut-satiri' },
+						{ label: 'Kurulum', slug: 'nasil-yapilir/kurulum' },
+						{ label: 'Etkileşimli Mod (REPL)', slug: 'nasil-yapilir/repl' },
+						{ label: 'Komut Satırı', slug: 'nasil-yapilir/komut-satiri' },
 					],
 				},
 				{
-					label: 'Referans',
+					label: 'Başvuru',
 					items: [
-						{ label: 'Dil Referansı', slug: 'referans' },
-						{ label: 'Anahtar Kelimeler', slug: 'referans/anahtar-kelimeler' },
-						{ label: 'Operatörler ve Değerler', slug: 'referans/operatorler' },
-						{ label: 'Yerleşik Fonksiyonlar', slug: 'referans/yerlesik-fonksiyonlar' },
-						{ label: 'Standart Kütüphane', slug: 'referans/standart-kutuphane' },
+						{ label: 'Dil Referansı', slug: 'basvuru' },
+						{ label: 'Anahtar Kelimeler', slug: 'basvuru/anahtar-kelimeler' },
+						{ label: 'Operatörler ve Değerler', slug: 'basvuru/operatorler' },
+						{ label: 'Yerleşik Fonksiyonlar', slug: 'basvuru/yerlesik-fonksiyonlar' },
+						{ label: 'Standart Kütüphane', slug: 'basvuru/standart-kutuphane' },
 						{ label: 'Paketler', slug: 'paketler' },
 						{ label: 'pars-turkce-dil', slug: 'paketler/pars-turkce-dil' },
 					],
 				},
 				{
-					label: 'Açıklama',
+					label: 'Açıklamalar',
 					items: [
-						{ label: 'Topluluk', slug: 'topluluk' },
-						{ label: 'Hakkında', slug: 'hakkinda' },
+						{ label: 'Topluluk', slug: 'aciklamalar/topluluk' },
+						{ label: 'Hakkında', slug: 'aciklamalar/hakkinda' },
 					],
 				},
 			],
