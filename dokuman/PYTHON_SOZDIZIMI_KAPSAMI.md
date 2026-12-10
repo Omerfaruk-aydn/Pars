@@ -40,7 +40,7 @@ Durum işaretleri:
 | 3.14 | Template string `t""` | `t"..."` (tokenizer desteği gerekli) | ❓ |
 | 3.14 | Ertelenmiş açıklamalar | aynı | ⏳ |
 | 3.14 | `except A, B:` (parantezsiz) | `hariç A, B:` | ⏳ |
-| 3.15 | Henüz kamuya açık veri yok | takip edilecek | ❓ |
+| 3.15 | Tembel içe aktarma (lazy import) ve diğer 3.15 yenilikleri | `tembel içe_aktar` (değerlendirilecek) | ❓ |
 
 ## Notlar
 
