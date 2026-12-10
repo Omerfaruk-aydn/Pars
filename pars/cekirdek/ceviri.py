@@ -54,6 +54,11 @@ def cevir(pars_kodu: str) -> str:
             # NOT: '...' (ellipsis) bir nitelik noktası değildir.
             if _nitelik_mi(tokenlar, i):
                 parcalar.append(metin)
+            elif (metin in ('ş', 'Ş')
+                  and i + 1 < len(tokenlar)
+                  and tokenlar[i + 1][0] == 'STR'):
+                # Türkçe şablon dizesi öneki: ş"..." -> t"..."
+                parcalar.append('t')
             else:
                 parcalar.append(tum_esleme.get(metin, metin))
         else:

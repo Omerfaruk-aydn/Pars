@@ -38,6 +38,7 @@ KELIME_ESLEME: Dict[str, str] = {
     'sinif':            'class',
     'lambda':           'lambda',
     'ver':              'yield',
+    'verden':           'yield from',
 
     # ── MODÜL ─────────────────────────────────────────────────────────────
     'içe_aktar':        'import',

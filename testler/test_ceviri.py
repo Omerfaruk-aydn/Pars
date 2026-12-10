@@ -258,3 +258,26 @@ class TestSyntaxKontrol:
         kod = "sınıf Araba:\n    fonksiyon __init__(öz):\n        öz.renk = 'kırmızı'"
         gecerli, _ = syntax_kontrol(kod)
         assert gecerli is True
+
+
+def test_verden_yield_from():
+    from pars.cekirdek.ceviri import cevir
+    assert cevir('verden x') == 'yield from x'
+    assert cevir('ver from x') == 'yield from x'
+    # 'den' tek başına değişken olarak kalır
+    assert cevir('den = 5') == 'den = 5'
+
+
+def test_haric_yildiz():
+    from pars.cekirdek.ceviri import cevir
+    assert cevir('hariç* Hata:') == 'except* Exception:'
+    assert cevir('hariç Hata:') == 'except Exception:'
+
+
+def test_sablon_dize_oneki():
+    from pars.cekirdek.ceviri import cevir
+    assert cevir('ş"merhaba"') == 't"merhaba"'
+    # ş değişkeni bozulmaz
+    assert cevir('ş = 5') == 'ş = 5'
+    # arada boşluk varsa önek sayılmaz
+    assert cevir('ş "abc"') == 'ş "abc"'
