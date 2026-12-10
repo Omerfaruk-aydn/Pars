@@ -57,10 +57,11 @@ jobs:
     - name: Paketi kontrol et
       run: twine check dist/*
 
-    - name: PyPI'ye yükle (Trusted Publishing / OIDC)
+    - name: PyPI'ye yükle (API token)
       if: startsWith(github.ref, 'refs/tags/') && steps.kontrol.outputs.uygun == 'true'
       uses: pypa/gh-action-pypi-publish@release/v1
       with:
+        password: ${{ secrets.PYPI_API_TOKEN }}
         skip-existing: true
 
     - name: GitHub Release oluştur
