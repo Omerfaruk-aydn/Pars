@@ -59,12 +59,26 @@ def cevir(pars_kodu: str) -> str:
                   and tokenlar[i + 1][0] == 'STR'):
                 # Türkçe şablon dizesi öneki: ş"..." -> t"..."
                 parcalar.append('t')
+            elif (metin == 'tembel'
+                  and _sonraki_isim_mi(tokenlar, i,
+                                       ('içe_aktar', 'ice_aktar'))):
+                # Yumuşak anahtar kelime: yalnızca içe_aktar'dan önce 'lazy'.
+                parcalar.append('lazy')
             else:
                 parcalar.append(tum_esleme.get(metin, metin))
         else:
             parcalar.append(metin)
 
     return ''.join(parcalar)
+
+
+def _sonraki_isim_mi(tokenlar, indeks: int, adlar) -> bool:
+    """Sonraki anlamlı token verilen ISIM adlarından biri mi?"""
+    j = indeks + 1
+    while j < len(tokenlar) and not tokenlar[j][1].strip():
+        j += 1
+    return (j < len(tokenlar) and tokenlar[j][0] == 'ISIM'
+            and tokenlar[j][1] in adlar)
 
 
 def _nitelik_mi(tokenlar, indeks: int) -> bool:

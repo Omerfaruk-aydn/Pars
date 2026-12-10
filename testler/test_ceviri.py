@@ -281,3 +281,15 @@ def test_sablon_dize_oneki():
     assert cevir('ş = 5') == 'ş = 5'
     # arada boşluk varsa önek sayılmaz
     assert cevir('ş "abc"') == 'ş "abc"'
+
+
+def test_tembel_ice_aktar():
+    from pars.cekirdek.ceviri import cevir
+    assert cevir('tembel içe_aktar matematik') == 'lazy import matematik'
+    assert (cevir('den_aktar matematik tembel içe_aktar faktoriyel')
+            == 'from matematik lazy import faktoriyel')
+    # Yumuşak anahtar kelime: değişken olarak bozulmaz
+    assert cevir('tembel = 10') == 'tembel = 10'
+    assert cevir('yaz(tembel)') == 'yaz(tembel)'
+    # Yalnızca içe_aktar'dan önce etkin
+    assert cevir('tembel + 1') == 'tembel + 1'
