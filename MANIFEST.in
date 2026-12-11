@@ -8,5 +8,4 @@ recursive-include ornekler *.pars
 recursive-include testler *.py
 recursive-include dokuman *.md
 recursive-include vscode-uzantisi *.json
-recursive-include website *.yml *.md *.css
 recursive-include .github *.yml
