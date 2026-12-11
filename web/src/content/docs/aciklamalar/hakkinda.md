@@ -11,6 +11,8 @@ Python ekosisteminin tamamına erişir.
 
 ## Sürümler
 
+- **1.0.3** (2026) — Tam Türkçe sözdizimi ve metot köprüsü (`.ekle`, `.böl`, `.kırp`, `.anahtarlar` vb.), `eşleş`/`kalıp`, `verden`, tembel `içe_aktar`; otomatik `.pars` içe aktarma kancası, `pars yeni --kutuphane` iskeleti, boşluk/Türkçe karakterli dizin taşınabilirliği, Windows konsol UTF-8 koruması ve 492 birim test.
+
 - **1.0.2** (2026) — Türkçe komut yüzeyi, paketleme ve CI düzeltmeleri
 - **1.0.1** — ilk kararlı sürüm
 
