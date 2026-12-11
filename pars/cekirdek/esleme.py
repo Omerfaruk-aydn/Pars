@@ -402,3 +402,16 @@ __all__ = [
     'PARS_BUILTINS',
     'PARS_ISTISNALAR',
 ]
+
+
+# Türkçe metot takma adları (yalnızca noktadan sonra ve "(" ile çağrılınca).
+METOT_ESLEME = {
+    'ekle': 'append', 'uzat': 'extend', 'araya_ekle': 'insert',
+    'çıkar': 'pop', 'temizle': 'clear', 'sırala': 'sort',
+    'ters_çevir': 'reverse',
+    'böl': 'split', 'birleştir': 'join', 'kırp': 'strip',
+    'değiştir': 'replace', 'büyüt': 'upper', 'küçült': 'lower',
+    'başlıyor_mu': 'startswith', 'bitiyor_mu': 'endswith',
+    'anahtarlar': 'keys', 'değerler': 'values', 'öğeler': 'items',
+    'al': 'get', 'satır_oku': 'readline', 'satırları_oku': 'readlines',
+}

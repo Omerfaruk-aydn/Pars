@@ -15,7 +15,7 @@ Kurallar:
 
 import re
 from typing import Tuple
-from .esleme import KELIME_ESLEME, PARS_ISTISNALAR
+from .esleme import KELIME_ESLEME, METOT_ESLEME, PARS_ISTISNALAR
 from .tokenizer import tokenize
 
 _ONEK_RE = re.compile(r'^([rRbBuUfF]{0,2})(.*)$', re.DOTALL)
@@ -53,7 +53,10 @@ def cevir(pars_kodu: str) -> str:
             # Örn: dosya.sil, vt.sil, kayit.geç
             # NOT: '...' (ellipsis) bir nitelik noktası değildir.
             if _nitelik_mi(tokenlar, i):
-                parcalar.append(metin)
+                if metin in METOT_ESLEME and _sonraki_parantez_mi(tokenlar, i):
+                    parcalar.append(METOT_ESLEME[metin])
+                else:
+                    parcalar.append(metin)
             elif (metin in ('ş', 'Ş')
                   and i + 1 < len(tokenlar)
                   and tokenlar[i + 1][0] == 'STR'):
@@ -79,6 +82,14 @@ def _sonraki_isim_mi(tokenlar, indeks: int, adlar) -> bool:
         j += 1
     return (j < len(tokenlar) and tokenlar[j][0] == 'ISIM'
             and tokenlar[j][1] in adlar)
+
+
+def _sonraki_parantez_mi(tokenlar, indeks: int) -> bool:
+    """Bir sonraki anlamlı token '(' mi?"""
+    j = indeks + 1
+    while j < len(tokenlar) and not tokenlar[j][1].strip():
+        j += 1
+    return j < len(tokenlar) and tokenlar[j][1] == '('
 
 
 def _nitelik_mi(tokenlar, indeks: int) -> bool:
