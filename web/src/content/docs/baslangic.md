@@ -3,7 +3,7 @@ title: Başlangıç
 description: PARS kurulumu ve ilk program.
 ---
 
-PARS'ı kur, ilk programını çalıştır. Ayrıntılı dersler için [Eğitimler](/Pars/ogreticiler/) bölümüne bak.
+PARS'ı kur, ilk programını çalıştır. Ayrıntılı dersler için [Eğitimler](/Pars/baslangic/) bölümüne bak.
 
 ## Kurulum
 
@@ -24,7 +24,7 @@ pars merhaba.pars
 
 ## Sırada
 
-- [Dile Genel Bakış](/Pars/ogreticiler/genel-bakis/)
+- [Dile Genel Bakış](/Pars/baslangic/genel-bakis/)
 - [Kurulum](/Pars/nasil-yapilir/kurulum/)
-- [İlk Program](/Pars/ogreticiler/ilk-program/)
+- [İlk Program](/Pars/baslangic/ilk-program/)
 - [Hızlı Başlangıç ve Sözdizimi Özeti](/Pars/hizli-baslangic/)

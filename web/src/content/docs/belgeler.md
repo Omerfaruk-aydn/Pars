@@ -11,7 +11,7 @@ PARS dokümantasyonunun giriş noktası.
 
 - [Başlangıç](/Pars/baslangic/) - kurulum ve ilk program
 - [Hızlı Başlangıç](/Pars/hizli-baslangic/) - 3 dakikada sözdizimi özeti
-- [Eğitimler](/Pars/ogreticiler/) - ayrıntılı dersler
+- [Eğitimler](/Pars/baslangic/) - ayrıntılı dersler
 
 ## Kullan
 

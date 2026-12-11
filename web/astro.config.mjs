@@ -17,8 +17,9 @@ export default defineConfig({
 	site: 'https://mrcbrbn5361.github.io',
 	base: '/Pars',
 	redirects: {
-		'/baslangic/genel-bakis': '/Pars/ogreticiler/genel-bakis',
-		'/baslangic/ilk-program': '/Pars/ogreticiler/ilk-program',
+		'/ogreticiler': '/Pars/baslangic',
+		'/ogreticiler/genel-bakis': '/Pars/baslangic/genel-bakis',
+		'/ogreticiler/ilk-program': '/Pars/baslangic/ilk-program',
 		'/baslangic/kurulum': '/Pars/nasil-yapilir/kurulum',
 		'/baslangic/repl': '/Pars/nasil-yapilir/repl',
 		'/baslangic/komut-satiri': '/Pars/nasil-yapilir/komut-satiri',
@@ -78,9 +79,8 @@ export default defineConfig({
 				{
 					label: 'Eğitimler',
 					items: [
-						{ label: 'Başlangıç', slug: 'ogreticiler' },
-						{ label: 'Dile Genel Bakış', slug: 'ogreticiler/genel-bakis' },
-						{ label: 'İlk Program', slug: 'ogreticiler/ilk-program' },
+						{ label: 'Dile Genel Bakış', slug: 'baslangic/genel-bakis' },
+						{ label: 'İlk Program', slug: 'baslangic/ilk-program' },
 					],
 				},
 				{

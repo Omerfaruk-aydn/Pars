@@ -34,5 +34,5 @@ parskur yükle pars-turkce-dil --indeks http://localhost:8080/simple/
 pars --surum
 ```
 
-Sürüm numarası görünüyorsa hazırsın. Sonra [İlk Program](../../ogreticiler/ilk-program/) sayfasına
+Sürüm numarası görünüyorsa hazırsın. Sonra [İlk Program](../../baslangic/ilk-program/) sayfasına
 geç.
