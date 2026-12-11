@@ -84,7 +84,12 @@ def ad_alani_olustur(dosya_adi: str = '<pars>') -> dict:
     # Yerel `.pars` modüllerinin içe aktarılabilmesi için kanca.
     ice_aktarma.kur()
     if dosya_adi and not dosya_adi.startswith('<'):
-        ice_aktarma.yol_ekle(os.path.dirname(os.path.abspath(dosya_adi)))
+        betik_dizini = os.path.dirname(os.path.abspath(dosya_adi))
+        ice_aktarma.yol_ekle(betik_dizini)
+        # Betik dizini, üst dizini ve çalışma dizini sys.path'in başında.
+        for dizin in (betik_dizini, os.path.dirname(betik_dizini), os.getcwd()):
+            if dizin and dizin not in sys.path:
+                sys.path.insert(0, dizin)
 
     alan = {
         '__name__':     '__main__',

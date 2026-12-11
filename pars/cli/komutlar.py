@@ -9,12 +9,12 @@ Kullanım:
   pars <dosya.kolay>         → Kolay PARS dosyası çalıştır
   pars <dosya.py>            → Python dosyası çalıştır (parspy gibi)
   pars -g                    → Etkileşimli mod (REPL)
-  pars -cevir <dosya.pars>   → Python karşılığını göster
+  pars -çevir <dosya.pars>   → Python karşılığını göster
   pars -p <dosya.pars>       → Çalıştır + Python kodunu göster
   pars -kontrol <dosya.pars> → Sözdizimi kontrolü
   pars derle <dosya.pars>    → .py dosyasına derle
   pars köprü <modül>         → Python kütüphanesini PARS'a uyarla
-  pars -s / --surum          → Versiyon bilgisi
+  pars -s / --sürüm          → Versiyon bilgisi
   pars paket ...             → Paket yönetimi (parskur / parspip)
   pars python ...            → Python modu (parspy)
   pars yeni <proje_adı>      → Yeni proje iskeleti oluştur (--kutuphane ile kütüphane)
@@ -149,7 +149,7 @@ def _yeni_proje_olustur(proje_adi: str, kutuphane: bool = False) -> None:
         f'yaz("{proje_adi} projesine hoş geldiniz!")\n\n'
         f'fonksiyon merhaba(isim: str) -> str:\n'
         f'    döndür f"Merhaba, {{isim}}!"\n\n'
-        f'yaz(merhaba("Dünya"))\n',
+        f'yaz(merhaba("Dünya"))\n\n'f'bilgi = sözlük(ad="{proje_adi}", sürüm="1.0.0")\n'f'yaz(bilgi["ad"])\n',
         encoding='utf-8'
     )
 
@@ -213,14 +213,14 @@ Kullanım:
   pars <dosya.pars>           .pars (ve eski .prs) dosyasını çalıştır
   pars <dosya.kolay>          Kolay PARS dosyasını çalıştır
   pars <dosya.py>             Python dosyasını çalıştır
-  pars --giris                Etkileşimli mod (konsol)
-  pars -cevir <dosya.pars>    Python karşılığını göster
-  pars goster <dosya.pars>    Çalıştır + Python kodunu göster
+  pars --giriş                Etkileşimli mod (konsol)
+  pars -çevir <dosya.pars>    Python karşılığını göster
+  pars göster <dosya.pars>    Çalıştır + Python kodunu göster
   pars -kontrol <dosya.pars>  Sözdizimi kontrolü
   pars derle <dosya.pars>     Python dosyasına derle
   pars köprü <modül>          Python kütüphanesini PARS'a uyarla
   pars köprü dışa <modül>     PARS sarmalayıcı (.pars) dosyası üret
-  pars --surum                Sürüm bilgisi
+  pars --sürüm                Sürüm bilgisi
   pars yeni <proje_adı>       Yeni proje oluştur (--kutuphane: kütüphane)
   pars çalıştır <komut>       Sistem komutu çalıştır
 
@@ -318,16 +318,16 @@ def main(argv=None) -> None:
         return
 
     # Dosya çevir
-    if komut in ('-cevir', 'cevir', 'çevir'):
+    if komut in ('-cevir', '-çevir', 'cevir', 'çevir'):
         if not kalan:
-            print('Kullanım: pars -cevir <dosya.pars>', file=sys.stderr)
+            print('Kullanım: pars -çevir <dosya.pars>', file=sys.stderr)
             sys.exit(1)
         kod = _dosya_oku(kalan[0])
         print(cevir_ve_goster(kod))
         return
 
     # Python kodunu göster + çalıştır
-    if komut in ('-p', '--goster', 'goster'):
+    if komut in ('-p', '--goster', 'goster', 'göster'):
         if not kalan:
             print('Kullanım: pars -p <dosya.pars>', file=sys.stderr)
             sys.exit(1)
