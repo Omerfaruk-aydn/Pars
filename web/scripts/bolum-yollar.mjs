@@ -100,6 +100,8 @@ for (const dosya of sayfalar) {
 		let yeni = goreliBaglantilariDuzelt(
 			html.slice(0, sinir.bas) + bolumHam + html.slice(sinir.son)
 		);
+		// h1 içeriğini bölüm başlığıyla değiştir (yinelenen h1'leri önle).
+		yeni = yeni.replace(/(<h1[^>]*>)[\s\S]*?(<\/h1>)/, `$1${bolumBasligi}$2`);
 		yeni = yeni.replace(
 			/<title>[^<]*<\/title>/,
 			`<title>${bolumBasligi} | ${sayfaBasligi} | PARS</title>`
