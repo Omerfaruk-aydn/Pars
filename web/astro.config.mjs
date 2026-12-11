@@ -17,7 +17,6 @@ export default defineConfig({
 	site: 'https://mrcbrbn5361.github.io',
 	base: '/Pars',
 	redirects: {
-		'/baslangic': '/Pars/ogreticiler',
 		'/baslangic/genel-bakis': '/Pars/ogreticiler/genel-bakis',
 		'/baslangic/ilk-program': '/Pars/ogreticiler/ilk-program',
 		'/baslangic/kurulum': '/Pars/nasil-yapilir/kurulum',
