@@ -1,5 +1,8 @@
 # Değişiklik Günlüğü
 
+
+## v1.0.3 (Kapanış yaması)
+- Türkçe metot takma adları köprüsü (.ekle, .böl, .kırp, .anahtarlar ...).
 ## v1.0.2 (Komut yüzeyi Türkçeleştirme + kalite düzeltmeleri)
 
 ### Komut yüzeyi (Türkçe birincil)

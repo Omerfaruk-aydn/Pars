@@ -17,6 +17,7 @@ Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md
 - Web sitesinde kullanıcı odaklı `/hizli-baslangic/` sayfası ve Diátaxis URL mimarisi (`/ogreticiler/`, `/nasil-yapilir/`, `/basvuru/`, `/aciklamalar/`).
 - Paket indeksi için `onaylandi` etiketiyle tetiklenen otomatik manifest PR otomasyonu.
 - 460 birim test ve %81 test kapsamı.
+- Türkçe metot takma adları köprüsü (`.ekle`, `.böl`, `.kırp`, `.anahtarlar` vb.).
 
 ### Eklenen
 - `pars yeni <ad> --kutuphane`: yayınlanabilir PARS kütüphanesi iskeleti
