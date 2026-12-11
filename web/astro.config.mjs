@@ -67,6 +67,16 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Hızlı Başlangıç ve Sözdizimi Özeti', slug: 'hizli-baslangic' },
 				{
+					label: 'Giriş',
+					items: [
+						{ label: 'Başlangıç', slug: 'baslangic' },
+						{ label: 'Belgeler', slug: 'belgeler' },
+						{ label: 'Özellikler', slug: 'ozellikler' },
+						{ label: 'Komutlar', slug: 'komutlar' },
+						{ label: 'Katkı Sağla', slug: 'katki-sagla' },
+					],
+				},
+				{
 					label: 'Eğitimler',
 					items: [
 						{ label: 'Başlangıç', slug: 'ogreticiler' },
