@@ -1,0 +1,14 @@
+içe_aktar pars_otomasyon
+
+fonksiyon ana():
+    yaz(pars_otomasyon.selamla("PARS"))
+    web_sonuc = pars_otomasyon.adres_kontrol_et("https://httpbin.org/get")
+    eşleş web_sonuc["durum"]:
+        kalıp "Çalışıyor":
+            yaz(f"Erişilebilir ({web_sonuc['durum_kodu']}): {web_sonuc['url']}")
+        kalıp _:
+            yaz(f"Durum: {web_sonuc['durum']}")
+    yaz(pars_otomasyon.uzanti_ozeti_yaz(".", "klasor_ozeti.txt"))
+
+eğer __name__ == "__main__":
+    ana()

@@ -1,0 +1,13 @@
+içe_aktar dosya_duzenle
+içe_aktar durum_kontrol
+
+__surum__ = "0.1.0"
+
+fonksiyon selamla(ad="Dünya"):
+    döndür f"Merhaba, {ad}!"
+
+fonksiyon uzanti_ozeti_yaz(klasor_yolu, rapor_yolu="rapor.txt"):
+    döndür dosya_duzenle.uzanti_ozeti_yaz(klasor_yolu, rapor_yolu)
+
+fonksiyon adres_kontrol_et(url, zaman_asimi=5):
+    döndür durum_kontrol.adres_kontrol_et(url, zaman_asimi)

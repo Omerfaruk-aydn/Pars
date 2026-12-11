@@ -394,8 +394,6 @@ def main(argv=None) -> None:
     sys.exit(1)
 
 
-if __name__ == '__main__':
-    main()
 
 
 def _ortami_hazirla() -> None:
@@ -420,3 +418,8 @@ _eski_main = main
 def main(*args, **kwargs):
     _ortami_hazirla()
     return _eski_main(*args, **kwargs)
+
+
+if __name__ == '__main__':
+    _ortami_hazirla()
+    main()

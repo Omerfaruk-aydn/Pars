@@ -220,3 +220,8 @@ def kalan_sure(tarih_nesne: Union[datetime, date]) -> str:
     if gunler < 365:
         return f'{gunler // 30} ay kaldı'
     return f'{gunler // 365} yıl kaldı'
+
+
+def ctime(saniye: float = None) -> str:
+    """Yerel saati okunabilir metne çevir."""
+    return _time.ctime(_time.time() if saniye is None else saniye)
