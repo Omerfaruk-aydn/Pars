@@ -394,8 +394,6 @@ def main(argv=None) -> None:
     sys.exit(1)
 
 
-
-
 def _ortami_hazirla() -> None:
     """UTF-8 çıktı ve .pars içe aktarma kancasını hazırla."""
     for akis in (sys.stdout, sys.stderr):
