@@ -34,3 +34,15 @@ __all__ = [
     "calistir",
     "cevir",
 ]
+
+
+def _kancayi_kur() -> None:
+    """.pars modüllerini yükleyen kancayı etkinleştir."""
+    try:
+        from pars.cekirdek.ice_aktarma import kur
+        kur()
+    except Exception:
+        pass
+
+
+_kancayi_kur()

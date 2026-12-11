@@ -29,6 +29,8 @@ class ParsYukleyici(importlib.abc.Loader):
         return None
 
     def exec_module(self, modul) -> None:
+        # Modülün kendi dizinindeki kardeş .pars modülleri de bulunabilsin.
+        yol_ekle(os.path.dirname(os.path.abspath(self.yol)))
         with open(self.yol, encoding='utf-8') as dosya:
             kaynak = dosya.read()
 
@@ -90,7 +92,7 @@ def kur():
     """Kancayı bir kez ``sys.meta_path`` sonuna ekler."""
     global _kuruldu
     if not _kuruldu:
-        sys.meta_path.append(_bulucu)
+        sys.meta_path.insert(0, _bulucu)
         _kuruldu = True
     return _bulucu
 

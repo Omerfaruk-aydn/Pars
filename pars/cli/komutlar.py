@@ -55,7 +55,18 @@ def _kutuphane_iskeleti(yol: Path, proje_adi: str) -> None:
     (yol / paket).mkdir(parents=True)
     (yol / 'testler').mkdir()
 
-    (yol / paket / '__init__.py').write_text('', encoding='utf-8')
+    (yol / paket / '__init__.py').write_text(
+        f'"""{proje_adi} PARS paketi."""\n'
+        f'import sys\n'
+        f'from pathlib import Path\n\n'
+        f'sys.path.insert(0, str(Path(__file__).resolve().parent))\n'
+        f'try:\n'
+        f'    from pars.cekirdek.ice_aktarma import kur\n'
+        f'    kur()\n'
+        f'except ImportError:\n'
+        f'    pass\n',
+        encoding='utf-8'
+    )
     (yol / paket / '__init__.pars').write_text(
         f'# {proje_adi} - PARS kutuphanesi\n\n'
         f'fonksiyon selamla(isim: str = "Dünya") -> str:\n'
@@ -385,3 +396,27 @@ def main(argv=None) -> None:
 
 if __name__ == '__main__':
     main()
+
+
+def _ortami_hazirla() -> None:
+    """UTF-8 çıktı ve .pars içe aktarma kancasını hazırla."""
+    for akis in (sys.stdout, sys.stderr):
+        try:
+            akis.reconfigure(encoding='utf-8', errors='replace')
+        except (AttributeError, ValueError):
+            pass
+    try:
+        import os
+        from pars.cekirdek.ice_aktarma import kur, yol_ekle
+        kur()
+        yol_ekle(os.getcwd())
+    except Exception:
+        pass
+
+
+_eski_main = main
+
+
+def main(*args, **kwargs):
+    _ortami_hazirla()
+    return _eski_main(*args, **kwargs)

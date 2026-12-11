@@ -6,6 +6,12 @@ Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md
 
 ## [1.0.3] - 2026-12-10
 
+### Düzeltilen
+- `.pars` içe aktarma kancası CLI başlangıcında ve `pars` paketi yüklenirken otomatik kurulur; paket içindeki kardeş `.pars` modülleri bulunur.
+- `pars yeni --kutuphane` iskeletinde `__init__.py`, `.pars` yükleyicisini devreye sokar.
+- Windows `cp1254` konsolunda `UnicodeEncodeError` yerine güvenli UTF-8 çıktı (`errors="replace"`).
+
+
 ### Eklenen
 - Python 3.15 `tembel içe_aktar` (lazy import) sözdizimi desteği ve CI 3.15 matrisi.
 - Web sitesinde kullanıcı odaklı `/hizli-baslangic/` sayfası ve Diátaxis URL mimarisi (`/ogreticiler/`, `/nasil-yapilir/`, `/basvuru/`, `/aciklamalar/`).
