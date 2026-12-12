@@ -5,7 +5,7 @@ import pytest
 from pars.cekirdek.ceviri import cevir
 
 METOTLAR = [
-    ("l.ekle(1)", "l.append(1)"),
+    ("l.ekle(1)", "l.ekle(1)"),
     ("l.uzat([2])", "l.extend([2])"),
     ("l.araya_ekle(0, 0)", "l.insert(0, 0)"),
     ("l.çıkar()", "l.pop()"),
@@ -69,3 +69,19 @@ def test_rastgele_metin():
 def test_liste_modulu():
     from pars.standart import liste
     assert liste is not None
+
+
+def test_ekle_liste_ve_ozel_sinif():
+    from pars.cekirdek.yurutucu import calistir
+    assert calistir('l = [1, 2]\nl.ekle(3)\niddia l == [1, 2, 3]')
+    assert calistir(
+        'sınıf Kutu:\n'
+        '    fonksiyon ekle(öz, x):\n'
+        '        öz.x = x\n'
+        '        döndür öz.x\n'
+        'k = Kutu()\n'
+        'iddia k.ekle(5) == 5\n'
+        'kutu = Kutu()\n'
+        'kutu.ekle(7)\n'
+        'iddia kutu.x == 7\n'
+    )

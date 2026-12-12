@@ -10,6 +10,7 @@ import sys
 import importlib
 from typing import Tuple
 from .esleme import PARS_BUILTINS, PARS_ISTISNALAR
+from . import metot_koprusu
 from .ceviri import cevir
 from .hatalar import hata_goster
 from . import ice_aktarma
@@ -101,6 +102,7 @@ def ad_alani_olustur(dosya_adi: str = '<pars>') -> dict:
     _standart_yukle(alan)
     liste_modulu = alan.get('liste')
     alan.update(PARS_BUILTINS)
+    alan['__pars_metot__'] = metot_koprusu.calistir
     alan.update(PARS_ISTISNALAR)
 
     # 'liste' hem built-in d?n??t?r?c? hem standart k?t?phane mod?l?d?r.
@@ -170,7 +172,7 @@ def calistir(pars_kodu: str,
     alan = ad_alani_olustur(dosya_adi)
 
     try:
-        derlenmis = compile(python_kodu, dosya_adi, 'exec')
+        derlenmis = compile(metot_koprusu.uygula(python_kodu), dosya_adi, 'exec')
         exec(derlenmis, alan)
         return True
 

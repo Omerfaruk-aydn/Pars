@@ -53,7 +53,8 @@ def cevir(pars_kodu: str) -> str:
             # Örn: dosya.sil, vt.sil, kayit.geç
             # NOT: '...' (ellipsis) bir nitelik noktası değildir.
             if _nitelik_mi(tokenlar, i):
-                if metin in METOT_ESLEME and _sonraki_parantez_mi(tokenlar, i):
+                if (metin != 'ekle' and metin in METOT_ESLEME
+                        and _sonraki_parantez_mi(tokenlar, i)):
                     parcalar.append(METOT_ESLEME[metin])
                 else:
                     parcalar.append(metin)

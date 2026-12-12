@@ -14,6 +14,7 @@ import os
 import sys
 
 from .ceviri import cevir
+from .metot_koprusu import uygula as _metot_uygula
 
 _UZANTILAR = ('.pars', '.prs')
 
@@ -43,7 +44,7 @@ class ParsYukleyici(importlib.abc.Loader):
         for anahtar, deger in temel.items():
             modul.__dict__.setdefault(anahtar, deger)
 
-        kod = compile(python_kodu, self.yol, 'exec')
+        kod = compile(_metot_uygula(python_kodu), self.yol, 'exec')
         exec(kod, modul.__dict__)
 
 
