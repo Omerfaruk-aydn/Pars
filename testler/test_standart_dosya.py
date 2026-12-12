@@ -4,12 +4,10 @@ Standart kütüphane — dosya modülü testleri
 
 import pytest
 import os
-import tempfile
-from pathlib import Path
 from pars.standart.dosya import (
     oku, yaz, ekle, satirlari_oku, satirlari_yaz,
     var_mi, klasor_mu, dosya_mi, sil,
-    klasor_olustur, klasor_sil, listele, boyut,
+    klasor_olustur, listele, boyut,
     uzanti, dosya_adi, tam_yol,
 )
 

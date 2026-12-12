@@ -1,0 +1,25 @@
+içe_aktar yol
+içe_aktar zaman
+
+fonksiyon uzanti_ozeti_yaz(klasor_yolu, rapor_yolu="rapor.txt"):
+    ozet = sözlük()
+    dene:
+        yol_nesnesi = yol.yol(klasor_yolu)
+        eğer değil yol_nesnesi.exists():
+            döndür f"Klasör bulunamadı: {klasor_yolu}"
+        için oge içinde yol_nesnesi.iterdir():
+            eğer oge.is_file():
+                uzanti = oge.suffix.lower()
+                eğer uzanti == "":
+                    uzanti = "uzantisiz"
+                ozet[uzanti] = ozet.get(uzanti, 0) + 1
+        zaman_damgasi = zaman.simdi_metin()
+        ile açık(rapor_yolu, "w") olarak dosya:
+            dosya.write(f"Rapor Zamanı: {zaman_damgasi}\n")
+            dosya.write(f"Hedef Klasör: {klasor_yolu}\n")
+            dosya.write(("-" * 30) + "\n")
+            için anahtar, deger içinde ozet.items():
+                dosya.write(f"{anahtar}: {deger}\n")
+        döndür f"Rapor oluşturuldu: {rapor_yolu}"
+    hariç Exception olarak hata:
+        döndür f"Dosya işlemi hatası: {hata}"

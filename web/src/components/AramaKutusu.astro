@@ -1,0 +1,29 @@
+---
+interface Props {
+	hedef?: string;
+	yerTutucu?: string;
+}
+const { hedef = '[data-paket]', yerTutucu = 'Paket ara…' } = Astro.props;
+---
+
+<input
+	class="pars-arama"
+	type="search"
+	placeholder={yerTutucu}
+	aria-label={yerTutucu}
+	data-pars-arama
+	data-hedef={hedef}
+/>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-pars-arama]').forEach((girdi) => {
+		girdi.addEventListener('input', () => {
+			const terim = (girdi as HTMLInputElement).value.toLocaleLowerCase('tr');
+			const hedef = girdi.dataset.hedef || '[data-paket]';
+			document.querySelectorAll<HTMLElement>(hedef).forEach((kart) => {
+				const ad = (kart.dataset.paket || '').toLocaleLowerCase('tr');
+				kart.hidden = terim !== '' && !ad.includes(terim);
+			});
+		});
+	});
+</script>

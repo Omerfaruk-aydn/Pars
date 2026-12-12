@@ -1,0 +1,17 @@
+içe_aktar köprü
+
+istek = köprü.bagla("requests")
+
+fonksiyon adres_kontrol_et(url, zaman_asimi=5):
+    dene:
+        yanit = istek.get(url, timeout=zaman_asimi)
+        durum_kodu = yanit.status_code
+        eğer 200 <= durum_kodu < 300:
+            durum_metni = "Çalışıyor"
+        yoksa 300 <= durum_kodu < 400:
+            durum_metni = "Yönlendirme"
+        değilse:
+            durum_metni = "Uyarı / Hata"
+        döndür sözlük(url=url, durum_kodu=durum_kodu, durum=durum_metni)
+    hariç Exception olarak hata:
+        döndür sözlük(url=url, durum_kodu=yok, durum=f"Bağlantı hatası: {hata}")

@@ -1,0 +1,22 @@
+{
+  "surum": 1,
+  "paketler": [
+    {
+      "ad": "pars-ornek-merhaba",
+      "surum": "0.1.0",
+      "aciklama": "PARS Paket İndeksi için örnek merhaba paketi.",
+      "lisans": "MIT",
+      "kaynak": "https://github.com/mrcbrbn5361/Pars/tree/main/paket-indeksi/ornek-pars-paketi",
+      "dosyalar": [
+        {
+          "dosya": "https://github.com/mrcbrbn5361/Pars/releases/download/ornek-paket-v0.1.0/pars_ornek_merhaba-0.1.0-py3-none-any.whl",
+          "sha256": "f0e198af26997b7263333557722ad1b25e352a704ad256469c6aa9a1f241afb1"
+        },
+        {
+          "dosya": "https://github.com/mrcbrbn5361/Pars/releases/download/ornek-paket-v0.1.0/pars_ornek_merhaba-0.1.0.tar.gz",
+          "sha256": "41443286ad317f4fd7c472145c6c352ae9b251ac9c414728b0a6f6810c43376c"
+        }
+      ]
+    }
+  ]
+}

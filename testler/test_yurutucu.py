@@ -3,8 +3,6 @@ Yürütücü entegrasyon testleri
 """
 
 import pytest
-from unittest.mock import patch
-from io import StringIO
 from pars.cekirdek.yurutucu import calistir
 
 
@@ -137,3 +135,19 @@ class TestBuiltins:
 
     def test_herhangi(self):
         assert calistir("iddia herhangi([False, True, False]) is True") is True
+
+
+def test_match_case_turkce(capsys):
+    from pars.cekirdek.yurutucu import calistir
+    kod = """
+x = 2
+eşleş x:
+    kalıp 1:
+        yaz("bir")
+    kalıp 2:
+        yaz("iki")
+    kalıp _:
+        yaz("baska")
+"""
+    assert calistir(kod) is True
+    assert 'iki' in capsys.readouterr().out

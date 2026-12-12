@@ -1,0 +1,20 @@
+---
+interface Props {
+	ad: string;
+	surum: string;
+	aciklama: string;
+	baglanti?: string;
+}
+const { ad, surum, aciklama, baglanti } = Astro.props;
+---
+
+<article class="pars-paket-karti" data-paket={ad}>
+	<h3 class="pars-paket-karti__baslik">
+		{baglanti ? <a href={baglanti}>{ad}</a> : ad}
+		<span class="pars-rozet pars-rozet--surum">v{surum}</span>
+	</h3>
+	<p class="pars-paket-karti__aciklama">{aciklama}</p>
+	<div class="pars-kurulum">
+		<code><span class="pars-kurulum__etiket">$</span> parskur yükle {ad}</code>
+	</div>
+</article>

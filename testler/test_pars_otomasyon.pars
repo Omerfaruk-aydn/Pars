@@ -1,0 +1,5 @@
+içe_aktar pars_otomasyon
+
+iddia pars_otomasyon.selamla("Dünya") == "Merhaba, Dünya!"
+iddia pars_otomasyon.selamla("PARS") == "Merhaba, PARS!"
+yaz("Tüm testler geçti!")

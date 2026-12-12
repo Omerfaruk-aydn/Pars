@@ -1,0 +1,14 @@
+---
+import ParsTocList from './ParsTocList.astro';
+
+const { toc } = Astro.locals.starlightRoute;
+---
+
+{toc && (
+	<nav aria-labelledby="starlight__on-this-page">
+		<h2 id="starlight__on-this-page">
+			{Astro.locals.t('tableOfContents.onThisPage')}
+		</h2>
+		<ParsTocList toc={toc.items} />
+	</nav>
+)}

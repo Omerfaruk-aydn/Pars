@@ -1,0 +1,563 @@
+/*
+ * parsc parser: girinti tabanli bloklari olan kucuk bir PARS alt kumesi.
+ *
+ * Desteklenen deyimler:
+ *   x = ifade
+ *   yaz(ifade[, ifade...])
+ *   eger kosul:
+ *       ...
+ *   degilse:
+ *       ...
+ *   iken kosul:
+ *       ...
+ */
+#include "parser.h"
+
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    const TokenListesi *tokenler;
+    size_t konum;
+    Hata *hata;
+} Ayristirici;
+
+static Dugum *deyim_ayristir(Ayristirici *a);
+static Dugum *ifade_ayristir(Ayristirici *a);
+
+static void *bellek_ayir(size_t boyut)
+{
+    void *alan = calloc(1, boyut);
+
+    if (alan == NULL) {
+        fprintf(stderr, "parsc: bellek yetersiz\n");
+        exit(1);
+    }
+    return alan;
+}
+
+static char *metin_kopyala(const char *kaynak)
+{
+    size_t uzunluk = strlen(kaynak);
+    char *kopya = (char *)bellek_ayir(uzunluk + 1);
+
+    memcpy(kopya, kaynak, uzunluk + 1);
+    return kopya;
+}
+
+static const Token *simdiki(const Ayristirici *a)
+{
+    return &a->tokenler->ogeler[a->konum];
+}
+
+static TokenTuru sonraki_tur(const Ayristirici *a)
+{
+    if (a->konum + 1 >= a->tokenler->adet) {
+        return TOKEN_DOSYA_SONU;
+    }
+    return a->tokenler->ogeler[a->konum + 1].tur;
+}
+
+static int kontrol(const Ayristirici *a, TokenTuru tur)
+{
+    return simdiki(a)->tur == tur;
+}
+
+static int kontrol_anahtar(const Ayristirici *a, const char *ad)
+{
+    const Token *t = simdiki(a);
+
+    return t->tur == TOKEN_ANAHTAR && t->metin != NULL && strcmp(t->metin, ad) == 0;
+}
+
+static const Token *ilerle(Ayristirici *a)
+{
+    const Token *t = simdiki(a);
+
+    if (t->tur != TOKEN_DOSYA_SONU) {
+        a->konum++;
+    }
+    return t;
+}
+
+static int bekle(Ayristirici *a, TokenTuru tur, const char *ne)
+{
+    if (kontrol(a, tur)) {
+        ilerle(a);
+        return 1;
+    }
+    hata_ayarla(a->hata, simdiki(a)->satir, "%s bekleniyordu, '%s' bulundu",
+                ne, token_turu_adi(simdiki(a)->tur));
+    return 0;
+}
+
+static int satir_sonu_bekle(Ayristirici *a)
+{
+    if (kontrol(a, TOKEN_SATIR_SONU)) {
+        ilerle(a);
+        return 1;
+    }
+    hata_ayarla(a->hata, simdiki(a)->satir, "satir sonu bekleniyordu, '%s' bulundu",
+                token_turu_adi(simdiki(a)->tur));
+    return 0;
+}
+
+static Dugum *dugum_olustur(DugumTuru tur, int satir)
+{
+    Dugum *d = (Dugum *)bellek_ayir(sizeof *d);
+
+    d->tur = tur;
+    d->satir = satir;
+    return d;
+}
+
+static void listeye_ekle(Dugum **ilk, Dugum **son, Dugum *deyim)
+{
+    deyim->sonraki = NULL;
+    if (*son == NULL) {
+        *ilk = deyim;
+    } else {
+        (*son)->sonraki = deyim;
+    }
+    *son = deyim;
+}
+
+static void dugum_serbest_birak(Dugum *d)
+{
+    if (d == NULL) {
+        return;
+    }
+    dugum_serbest_birak(d->sol);
+    dugum_serbest_birak(d->sag);
+    dugum_serbest_birak(d->kosul);
+    dugum_serbest_birak(d->govde);
+    dugum_serbest_birak(d->degilse_govde);
+    dugum_serbest_birak(d->argumanlar);
+    dugum_serbest_birak(d->sonraki);
+    free(d->metin);
+    free(d);
+}
+
+void dugumu_serbest_birak(Dugum *kok)
+{
+    dugum_serbest_birak(kok);
+}
+
+static Dugum *ikili_dugum(const char *islec, Dugum *sol, Dugum *sag, int satir)
+{
+    Dugum *d = dugum_olustur(DUGUM_IKILI_ISLEM, satir);
+
+    d->metin = metin_kopyala(islec);
+    d->sol = sol;
+    d->sag = sag;
+    return d;
+}
+
+static const char *karsilastirma_operatoru(TokenTuru tur)
+{
+    switch (tur) {
+    case TOKEN_ESIT_ESIT: return "==";
+    case TOKEN_ESIT_DEGIL: return "!=";
+    case TOKEN_KUCUK: return "<";
+    case TOKEN_BUYUK: return ">";
+    case TOKEN_KUCUK_ESIT: return "<=";
+    case TOKEN_BUYUK_ESIT: return ">=";
+    default: return NULL;
+    }
+}
+
+static const char *toplama_operatoru(TokenTuru tur)
+{
+    switch (tur) {
+    case TOKEN_ARTI: return "+";
+    case TOKEN_EKSI: return "-";
+    default: return NULL;
+    }
+}
+
+static const char *carpma_operatoru(TokenTuru tur)
+{
+    switch (tur) {
+    case TOKEN_YILDIZ: return "*";
+    case TOKEN_BOLU: return "/";
+    case TOKEN_YUZDE: return "%";
+    default: return NULL;
+    }
+}
+
+static Dugum *birincil_ayristir(Ayristirici *a)
+{
+    const Token *t = simdiki(a);
+    Dugum *d;
+
+    if (t->tur == TOKEN_SAYI) {
+        ilerle(a);
+        d = dugum_olustur(DUGUM_SAYI, t->satir);
+        d->tam_deger = t->tam_deger;
+        return d;
+    }
+    if (t->tur == TOKEN_ONDALIK) {
+        ilerle(a);
+        d = dugum_olustur(DUGUM_ONDALIK, t->satir);
+        d->ondalik_deger = t->ondalik_deger;
+        return d;
+    }
+    if (t->tur == TOKEN_METIN) {
+        ilerle(a);
+        d = dugum_olustur(DUGUM_METIN, t->satir);
+        d->metin = metin_kopyala(t->metin);
+        return d;
+    }
+    if (t->tur == TOKEN_TANIMLATICI) {
+        ilerle(a);
+        d = dugum_olustur(DUGUM_DEGISKEN, t->satir);
+        d->metin = metin_kopyala(t->metin);
+        return d;
+    }
+    if (t->tur == TOKEN_SOL_PARANTEZ) {
+        ilerle(a);
+        d = ifade_ayristir(a);
+        if (d == NULL) {
+            return NULL;
+        }
+        if (!bekle(a, TOKEN_SAG_PARANTEZ, "')'")) {
+            dugumu_serbest_birak(d);
+            return NULL;
+        }
+        return d;
+    }
+    if (t->tur == TOKEN_ANAHTAR && t->metin != NULL) {
+        hata_ayarla(a->hata, t->satir, "'%s' bir ifade konumunda kullanilamaz", t->metin);
+        return NULL;
+    }
+    hata_ayarla(a->hata, t->satir, "ifade bekleniyordu, '%s' bulundu", token_turu_adi(t->tur));
+    return NULL;
+}
+
+static Dugum *tekli_ayristir(Ayristirici *a)
+{
+    if (kontrol(a, TOKEN_EKSI)) {
+        const Token *t = ilerle(a);
+        Dugum *d = dugum_olustur(DUGUM_TEKLI_EKSI, t->satir);
+
+        d->sol = tekli_ayristir(a);
+        if (d->sol == NULL) {
+            dugumu_serbest_birak(d);
+            return NULL;
+        }
+        return d;
+    }
+    return birincil_ayristir(a);
+}
+
+static Dugum *carpma_ayristir(Ayristirici *a)
+{
+    Dugum *sol = tekli_ayristir(a);
+
+    if (sol == NULL) {
+        return NULL;
+    }
+    for (;;) {
+        const char *islec = carpma_operatoru(simdiki(a)->tur);
+        int satir;
+        Dugum *sag;
+
+        if (islec == NULL) {
+            break;
+        }
+        satir = simdiki(a)->satir;
+        ilerle(a);
+        sag = tekli_ayristir(a);
+        if (sag == NULL) {
+            dugumu_serbest_birak(sol);
+            return NULL;
+        }
+        sol = ikili_dugum(islec, sol, sag, satir);
+    }
+    return sol;
+}
+
+static Dugum *toplama_ayristir(Ayristirici *a)
+{
+    Dugum *sol = carpma_ayristir(a);
+
+    if (sol == NULL) {
+        return NULL;
+    }
+    for (;;) {
+        const char *islec = toplama_operatoru(simdiki(a)->tur);
+        int satir;
+        Dugum *sag;
+
+        if (islec == NULL) {
+            break;
+        }
+        satir = simdiki(a)->satir;
+        ilerle(a);
+        sag = carpma_ayristir(a);
+        if (sag == NULL) {
+            dugumu_serbest_birak(sol);
+            return NULL;
+        }
+        sol = ikili_dugum(islec, sol, sag, satir);
+    }
+    return sol;
+}
+
+static Dugum *ifade_ayristir(Ayristirici *a)
+{
+    Dugum *sol = toplama_ayristir(a);
+
+    if (sol == NULL) {
+        return NULL;
+    }
+    for (;;) {
+        const char *islec = karsilastirma_operatoru(simdiki(a)->tur);
+        int satir;
+        Dugum *sag;
+
+        if (islec == NULL) {
+            break;
+        }
+        satir = simdiki(a)->satir;
+        ilerle(a);
+        sag = toplama_ayristir(a);
+        if (sag == NULL) {
+            dugumu_serbest_birak(sol);
+            return NULL;
+        }
+        sol = ikili_dugum(islec, sol, sag, satir);
+    }
+    return sol;
+}
+
+static Dugum *blok_ayristir(Ayristirici *a)
+{
+    Dugum *ilk = NULL;
+    Dugum *son = NULL;
+
+    if (!bekle(a, TOKEN_GIRINTI, "girinti (blok govdesi)")) {
+        return NULL;
+    }
+    for (;;) {
+        Dugum *deyim;
+
+        while (kontrol(a, TOKEN_SATIR_SONU)) {
+            ilerle(a);
+        }
+        if (kontrol(a, TOKEN_GERI_GIRINTI)) {
+            ilerle(a);
+            break;
+        }
+        if (kontrol(a, TOKEN_DOSYA_SONU)) {
+            hata_ayarla(a->hata, simdiki(a)->satir, "blok kapanmadan dosya sona erdi");
+            dugumu_serbest_birak(ilk);
+            return NULL;
+        }
+        deyim = deyim_ayristir(a);
+        if (deyim == NULL) {
+            dugumu_serbest_birak(ilk);
+            return NULL;
+        }
+        listeye_ekle(&ilk, &son, deyim);
+    }
+    return ilk;
+}
+
+static Dugum *atama_ayristir(Ayristirici *a)
+{
+    const Token *ad = ilerle(a);
+    Dugum *d = dugum_olustur(DUGUM_ATAMA, ad->satir);
+
+    d->metin = metin_kopyala(ad->metin);
+    ilerle(a); /* '=' */
+    d->sol = ifade_ayristir(a);
+    if (d->sol == NULL) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    if (!satir_sonu_bekle(a)) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    return d;
+}
+
+static Dugum *yaz_ayristir(Ayristirici *a)
+{
+    const Token *anahtar = ilerle(a);
+    Dugum *d = dugum_olustur(DUGUM_YAZ, anahtar->satir);
+    Dugum *ilk = NULL;
+    Dugum *son = NULL;
+
+    if (!bekle(a, TOKEN_SOL_PARANTEZ, "'('")) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    for (;;) {
+        Dugum *arg = ifade_ayristir(a);
+
+        if (arg == NULL) {
+            dugumu_serbest_birak(ilk);
+            dugumu_serbest_birak(d);
+            return NULL;
+        }
+        listeye_ekle(&ilk, &son, arg);
+        if (kontrol(a, TOKEN_VIRGUL)) {
+            ilerle(a);
+            continue;
+        }
+        break;
+    }
+    d->argumanlar = ilk;
+    if (!bekle(a, TOKEN_SAG_PARANTEZ, "')'")) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    if (!satir_sonu_bekle(a)) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    return d;
+}
+
+static Dugum *eger_ayristir(Ayristirici *a)
+{
+    const Token *anahtar = ilerle(a);
+    Dugum *d = dugum_olustur(DUGUM_EGER, anahtar->satir);
+
+    d->kosul = ifade_ayristir(a);
+    if (d->kosul == NULL) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    if (!bekle(a, TOKEN_IKI_NOKTA, "':'")) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    if (!satir_sonu_bekle(a)) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    d->govde = blok_ayristir(a);
+    if (d->govde == NULL) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    if (kontrol_anahtar(a, "değilse")) {
+        ilerle(a);
+        if (!bekle(a, TOKEN_IKI_NOKTA, "':'")) {
+            dugumu_serbest_birak(d);
+            return NULL;
+        }
+        if (!satir_sonu_bekle(a)) {
+            dugumu_serbest_birak(d);
+            return NULL;
+        }
+        d->degilse_govde = blok_ayristir(a);
+        if (d->degilse_govde == NULL) {
+            dugumu_serbest_birak(d);
+            return NULL;
+        }
+    }
+    return d;
+}
+
+static Dugum *iken_ayristir(Ayristirici *a)
+{
+    const Token *anahtar = ilerle(a);
+    Dugum *d = dugum_olustur(DUGUM_IKEN, anahtar->satir);
+
+    d->kosul = ifade_ayristir(a);
+    if (d->kosul == NULL) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    if (!bekle(a, TOKEN_IKI_NOKTA, "':'")) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    if (!satir_sonu_bekle(a)) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    d->govde = blok_ayristir(a);
+    if (d->govde == NULL) {
+        dugumu_serbest_birak(d);
+        return NULL;
+    }
+    return d;
+}
+
+static Dugum *deyim_ayristir(Ayristirici *a)
+{
+    const Token *t = simdiki(a);
+
+    if (t->tur == TOKEN_TANIMLATICI) {
+        if (sonraki_tur(a) == TOKEN_ESITTIR) {
+            return atama_ayristir(a);
+        }
+        hata_ayarla(a->hata, t->satir, "tanimlayicidan sonra '=' bekleniyordu");
+        return NULL;
+    }
+    if (t->tur == TOKEN_ANAHTAR && t->metin != NULL) {
+        if (strcmp(t->metin, "yaz") == 0) {
+            return yaz_ayristir(a);
+        }
+        if (strcmp(t->metin, "eğer") == 0) {
+            return eger_ayristir(a);
+        }
+        if (strcmp(t->metin, "iken") == 0) {
+            return iken_ayristir(a);
+        }
+        if (strcmp(t->metin, "değilse") == 0) {
+            hata_ayarla(a->hata, t->satir, "beklenmeyen 'değilse' (once bir 'eğer' blogu gerekir)");
+            return NULL;
+        }
+        hata_ayarla(a->hata, t->satir, "'%s' henuz parsc cekirdeginde desteklenmiyor", t->metin);
+        return NULL;
+    }
+    if (t->tur == TOKEN_GIRINTI) {
+        hata_ayarla(a->hata, t->satir, "beklenmeyen girinti");
+        return NULL;
+    }
+    if (t->tur == TOKEN_GERI_GIRINTI) {
+        hata_ayarla(a->hata, t->satir, "beklenmeyen geri girinti");
+        return NULL;
+    }
+    if (t->tur == TOKEN_DOSYA_SONU) {
+        hata_ayarla(a->hata, t->satir, "deyim bekleniyordu ama dosya sona erdi");
+        return NULL;
+    }
+    hata_ayarla(a->hata, t->satir, "deyim bekleniyordu, '%s' bulundu", token_turu_adi(t->tur));
+    return NULL;
+}
+
+int ayristir(const TokenListesi *tokenler, Dugum **kok, Hata *hata)
+{
+    Ayristirici a;
+    Dugum *ilk = NULL;
+    Dugum *son = NULL;
+
+    a.tokenler = tokenler;
+    a.konum = 0;
+    a.hata = hata;
+
+    while (kontrol(&a, TOKEN_SATIR_SONU)) {
+        ilerle(&a);
+    }
+    while (!kontrol(&a, TOKEN_DOSYA_SONU)) {
+        Dugum *deyim = deyim_ayristir(&a);
+
+        if (deyim == NULL) {
+            dugumu_serbest_birak(ilk);
+            return 0;
+        }
+        listeye_ekle(&ilk, &son, deyim);
+        while (kontrol(&a, TOKEN_SATIR_SONU)) {
+            ilerle(&a);
+        }
+    }
+    *kok = ilk;
+    return 1;
+}

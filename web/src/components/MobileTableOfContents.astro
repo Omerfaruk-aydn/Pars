@@ -1,0 +1,63 @@
+---
+import ParsTocList from './ParsTocList.astro';
+
+const { toc } = Astro.locals.starlightRoute;
+---
+
+{toc && (
+	<nav aria-labelledby="starlight__on-this-page--mobile">
+		<details id="starlight__mobile-toc">
+			<summary id="starlight__on-this-page--mobile" class="sl-flex">
+				<span class="toggle sl-flex">
+					{Astro.locals.t('tableOfContents.onThisPage')}
+					<svg class="caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<path d="m9 18 6-6-6-6" />
+					</svg>
+				</span>
+			</summary>
+			<div class="dropdown"><ParsTocList toc={toc.items} isMobile /></div>
+		</details>
+	</nav>
+)}
+
+<style>
+	nav {
+		position: fixed;
+		z-index: var(--sl-z-index-toc);
+		top: calc(var(--sl-nav-height) - 1px);
+		inset-inline: 0;
+		border-top: 1px solid var(--sl-color-gray-5);
+		background-color: var(--sl-color-bg-nav);
+	}
+	details {
+		padding-inline: var(--sl-nav-pad-x);
+	}
+	summary {
+		align-items: center;
+		gap: 0.5rem;
+		height: var(--sl-mobile-toc-height);
+		color: var(--sl-color-text-accent);
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		cursor: pointer;
+		list-style: none;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	.toggle {
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.caret {
+		transition: transform 150ms ease;
+	}
+	details[open] .caret {
+		transform: rotate(90deg);
+	}
+	.dropdown {
+		max-height: 70vh;
+		overflow-y: auto;
+		padding-block-end: 1rem;
+	}
+</style>

@@ -1,0 +1,155 @@
+# ezan.pars — Namaz vakitleri ve ezan saati uygulaması (PARS dili)
+# Kullanım:
+#   pars ezan.pars                     -> bugünün vakitleri + kalan süre (İstanbul)
+#   pars ezan.pars Ankara              -> başka şehir (API üzerinden)
+#   pars ezan.pars Istanbul --bekle    -> sürekli sayaç, ezan vaktinde uyarı
+#
+# Vakitler aladhan.com API'sinden çekilir; internet yoksa İstanbul için
+# yerleşik yedek tablo kullanılır.
+
+içe_aktar köprü
+içe_aktar köprü
+
+json_mod = köprü.bagla("json")
+saat_modu = köprü.bagla("time")
+istek_mod = köprü.bagla("urllib.request")
+sistem_mod = köprü.bagla("sys")
+url_mod = köprü.bagla("urllib.parse")
+
+# API adı -> Türkçe görünen ad
+ADLAR = [
+    ("Fajr", "İmsak"),
+    ("Sunrise", "Güneş"),
+    ("Dhuhr", "Öğle"),
+    ("Asr", "İkindi"),
+    ("Maghrib", "Akşam"),
+    ("Isha", "Yatsı"),
+]
+
+# İnternet yoksa kullanılan yedek tablo (İstanbul, yaklaşık değerler —
+# coordinate tabanlı hesap yerine sabittir, birkaç dakika sapabilir)
+YEDEK_ISTANBUL = {
+    "İmsak": "05:45",
+    "Güneş": "07:15",
+    "Öğle": "12:50",
+    "İkindi": "15:25",
+    "Akşam": "17:55",
+    "Yatsı": "19:20",
+}
+
+
+fonksiyon saniye_yap(metin):
+    # "05:45 (EET)" gibi API çıktısını saniyeye çevirir
+    temiz = metin.strip().split(" ")[0]
+    parcalar = temiz.split(":")
+    saat = tam_sayı(parcalar[0])
+    dakika = tam_sayı(parcalar[1])
+    döndür saat * 3600 + dakika * 60
+
+
+fonksiyon saat_yaz(toplam_saniye):
+    saat = toplam_saniye // 3600
+    dakika = (toplam_saniye % 3600) // 60
+    saniye = toplam_saniye % 60
+    döndür f"{saat:02d}:{dakika:02d}:{saniye:02d}"
+
+
+fonksiyon vakitleri_getir(sehir, ulke):
+    # aladhan.com API'sinden bugünün vakitlerini çeker; başarısızsa None döner
+    sorgu = url_mod.urlencode({"city": sehir, "country": ulke, "method": 13})
+    adres = "https://api.aladhan.com/v1/timingsByCity?" + sorgu
+    dene:
+        yanit = istek_mod.urlopen(adres, timeout=10)
+        veri = json_mod.loads(yanit.read().decode("utf-8"))
+        tablo = veri["data"]["timings"]
+        sonuc = {}
+        için anahtar, ad içinde ADLAR:
+            sonuc[ad] = tablo[anahtar]
+        döndür sonuc
+    hariç Exception olarak hata:
+        yaz(f"API'ye ulaşılamadı ({hata}) — yedek tablo kullanılıyor.")
+        döndür yok
+
+
+fonksiyon sonraki_vakti_bul(vakitler):
+    # (ad, saniye, yarın_mı) döndürür
+    simdi = saat_modu.localtime()
+    gecerli = simdi.tm_hour * 3600 + simdi.tm_min * 60 + simdi.tm_sec
+    için _, ad içinde ADLAR:
+        v = saniye_yap(vakitler[ad])
+        eğer v >= gecerli:
+            döndür (ad, v - gecerli, yanlış)
+    # günün vakitleri bitti -> yarının İmsak'ı
+    imsak = saniye_yap(vakitler["İmsak"])
+    bir_gun = 24 * 3600
+    döndür ("İmsak", bir_gun - gecerli + imsak, doğru)
+
+
+fonksiyon tabloyu_yaz(vakitler):
+    yaz("─" * 34)
+    yaz(f"  {'Vakit':<10}{'Saat':>10}")
+    yaz("─" * 34)
+    için _, ad içinde ADLAR:
+        yaz(f"  {ad:<10}{vakitler[ad].split(' ')[0]:>10}")
+    yaz("─" * 34)
+
+
+fonksiyon ana():
+    sehir = "Istanbul"
+    ulke = "Turkey"
+    sayac_modu = yanlış
+    argumanlar = sistem_mod.argv[1:]
+    # betik adı ve bayrakları ayıkla: yalnızca .pars ile bitmeyen, -- ile
+    # başlamayan ilk argümanı şehir kabul et
+    için a içinde argumanlar:
+        eğer a.endswith(".pars"):
+            devam
+        eğer a.startswith("--"):
+            devam
+        sehir = a
+        kes
+    eğer "--bekle" içinde argumanlar:
+        sayac_modu = doğru
+
+    vakitler = vakitleri_getir(sehir, ulke)
+    eğer vakitler == yok:
+        eğer sehir == "Istanbul":
+            vakitler = YEDEK_ISTANBUL
+        değilse:
+            yaz("İnternet olmadan yalnızca İstanbul için yedek tablo var.")
+            çıkış(1)
+
+    kaynak = "aladhan.com API"
+    eğer vakitler == YEDEK_ISTANBUL:
+        kaynak = "yerleşik yedek tablo (yaklaşık)"
+    yaz(f"Şehir: {sehir}  ({kaynak})")
+    bugun = saat_modu.strftime("%d.%m.%Y %A", saat_modu.localtime())
+    yaz(f"Tarih: {bugun}")
+    tabloyu_yaz(vakitler)
+
+    ad, kalan, yarin = sonraki_vakti_bul(vakitler)
+    not_yarin = " (yarın)" eğer yarin değilse ""
+    yaz(f"Sonraki vakit: {ad} — {not_yarin}")
+    yaz(f"Kalan süre   : {saat_yaz(kalan)}")
+
+    eğer sayac_modu:
+        yaz("")
+        yaz("Sayaç çalışıyor (Ctrl+C ile çıkın)...")
+        dene:
+            iken doğru:
+                ad, kalan, yarin = sonraki_vakti_bul(vakitler)
+                not_yarin = " (yarın)" eğer yarin değilse ""
+                satir = f"{ad}{not_yarin} -> {saat_yaz(kalan)}"
+                yaz(satir + "        ", bitiş="\r")
+                saat_modu.sleep(1)
+                eğer kalan <= 1:
+                    yaz("")
+                    yaz("🔔 EZAN VAKTİ — " + ad + " 🔔")
+                    yaz("\a\a\a")
+                    saat_modu.sleep(60)
+        hariç KeyboardInterrupt:
+            yaz("")
+            yaz("Çıkıldı.")
+
+
+ana()

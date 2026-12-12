@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Soru ve tartışma
+    url: https://github.com/mrcbrbn5361/Pars/discussions
+    about: "Kısa sorular ve fikirler için Discussions kullanın."
+  - name: Güvenlik açığı
+    url: https://github.com/mrcbrbn5361/Pars/blob/main/SECURITY.md
+    about: "Güvenlik sorunlarını herkese açık issue olarak açmayın."
+  - name: PARS dokümanları
+    url: https://mrcbrbn5361.github.io/Pars/
+    about: "Kurulum, dil referansı ve paket rehberi."

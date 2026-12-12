@@ -11,7 +11,6 @@ PARS Türkçe Hata Yönetimi
 
 import sys
 import traceback
-from typing import Optional
 
 HATA_TURLERI = {
     'SyntaxError':          'Sözdizimi Hatası',
@@ -41,6 +40,13 @@ HATA_TURLERI = {
     'KeyboardInterrupt':    'Kullanıcı Durdurdu',
     'SystemExit':           'Program Sonlandı',
     'Exception':            'Genel Hata',
+    'BrokenPipeError':      'Kırık Boru Hatası',
+    'FileExistsError':      'Dosya Zaten Var',
+    'IsADirectoryError':    'Bu Bir Klasör',
+    'NotADirectoryError':   'Klasör Değil',
+    'UnicodeError':         'Unicode Hatası',
+    'FloatingPointError':   'Kayan Nokta Hatası',
+    'EOFError':             'Girdi Bitti',
 }
 
 HATA_IPUCLARI = {
@@ -54,6 +60,8 @@ HATA_IPUCLARI = {
         'Liste indeksi sınır dışı. uzunluk() ile eleman sayısını kontrol edin.',
     'has no attribute':
         'Bu nesnenin böyle bir özelliği yok. dir() ile özellikleri listeleyin.',
+    'No such file or directory':
+        'Dosya yolu yanlış olabilir. açık() çağrısındaki adı ve çalışma dizinini kontrol edin.',
     'No module named':
         'Modül yüklü değil. Şunu deneyin: pars paket yükle <modül_adı>',
     'takes':
@@ -116,8 +124,8 @@ def hata_goster(exc: Exception, pars_kodu: str,
     if isinstance(exc, SyntaxError):
         satir_no = exc.lineno or 0
         print(
-            _renkli(f'{turkce_tur}', KIRMIZI) +
-            _renkli(f'  (satır {satir_no})', GRI),
+            _renkli(f'{turkce_tur}', KIRMIZI)
+            + _renkli(f'  (satır {satir_no})', GRI),
             file=sys.stderr
         )
         if 0 < satir_no <= len(satirlar):
@@ -134,10 +142,10 @@ def hata_goster(exc: Exception, pars_kodu: str,
 
         if kullanici_kareleri:
             son = kullanici_kareleri[-1]
-            satir_no = son.lineno
+            satir_no = son.lineno or 0
             print(
-                _renkli(f'{turkce_tur}', KIRMIZI) +
-                _renkli(f'  (satır {satir_no})', GRI),
+                _renkli(f'{turkce_tur}', KIRMIZI)
+                + _renkli(f'  (satır {satir_no})', GRI),
                 file=sys.stderr
             )
             if 0 < satir_no <= len(satirlar):

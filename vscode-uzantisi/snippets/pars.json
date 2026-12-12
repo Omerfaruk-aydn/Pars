@@ -1,0 +1,48 @@
+{
+  "Fonksiyon tanımı": {
+    "prefix": "fonksiyon",
+    "body": [
+      "fonksiyon ${1:ad}(${2:parametre}):",
+      "    ${3:pass}",
+      "    döndür ${4:deger}"
+    ],
+    "description": "PARS fonksiyon tanımı"
+  },
+  "Eğer / değilse": {
+    "prefix": "eğer",
+    "body": [
+      "eğer ${1:koşul}:",
+      "    ${2:pass}",
+      "değilse:",
+      "    ${3:pass}"
+    ],
+    "description": "PARS koşul bloğu"
+  },
+  "İçin döngüsü": {
+    "prefix": "için",
+    "body": [
+      "için ${1:öğe} içinde ${2:dizi}:",
+      "    ${3:pass}"
+    ],
+    "description": "PARS için döngüsü"
+  },
+  "Sınıf tanımı": {
+    "prefix": "sınıf",
+    "body": [
+      "sınıf ${1:Ad}:",
+      "    fonksiyon __init__(öz, ${2:parametre}):",
+      "        öz.${3:alan} = ${2:parametre}"
+    ],
+    "description": "PARS sınıf tanımı"
+  },
+  "Dene / hariç": {
+    "prefix": "dene",
+    "body": [
+      "dene:",
+      "    ${1:pass}",
+      "hariç ${2:Exception} olarak ${3:hata}:",
+      "    ${4:pass}"
+    ],
+    "description": "PARS istisna yakalama bloğu"
+  }
+}

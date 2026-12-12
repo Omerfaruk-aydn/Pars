@@ -49,3 +49,10 @@ site/
 # Temporary files
 *.tmp
 *.temp
+
+# VS Code extension packaging
+*.vsix
+
+# Playwright MCP çıktıları
+.playwright-mcp/
+.pars_tur_kaydi.json

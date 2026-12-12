@@ -4,22 +4,24 @@ PARS CLI Komutları
 Komut satırı arayüzü.
 
 Kullanım:
-  pars <dosya.prs>           → .prs dosyası çalıştır
+  pars <dosya.pars>          → .pars dosyası çalıştır
+  pars <dosya.prs>           → Eski .prs dosyası çalıştır (uyumluluk)
+  pars <dosya.kolay>         → Kolay PARS dosyası çalıştır
+  pars <dosya.py>            → Python dosyası çalıştır (parspy gibi)
   pars -g                    → Etkileşimli mod (REPL)
-  pars -cevir <dosya.prs>    → Python karşılığını göster
-  pars -p <dosya.prs>        → Çalıştır + Python kodunu göster
-  pars -kontrol <dosya.prs>  → Sözdizimi kontrolü (çalıştırma)
-  pars -s / --surum          → Versiyon bilgisi
-  pars paket yükle <paket>   → pip install <paket>
-  pars paket kaldır <paket>  → pip uninstall <paket>
-  pars paket listele         → pip list
-  pars paket güncelle <paket> → pip install --upgrade <paket>
-  pars yeni <proje_adı>      → Yeni proje iskeleti oluştur
+  pars -çevir <dosya.pars>   → Python karşılığını göster
+  pars -p <dosya.pars>       → Çalıştır + Python kodunu göster
+  pars -kontrol <dosya.pars> → Sözdizimi kontrolü
+  pars derle <dosya.pars>    → .py dosyasına derle
+  pars köprü <modül>         → Python kütüphanesini PARS'a uyarla
+  pars -s / --sürüm          → Versiyon bilgisi
+  pars paket ...             → Paket yönetimi (parskur / parspip)
+  pars python ...            → Python modu (parspy)
+  pars yeni <proje_adı>      → Yeni proje iskeleti oluştur (--kutuphane ile kütüphane)
+  pars çalıştır <komut>      → Sistem komutu çalıştır
 """
 
 import sys
-import os
-import subprocess
 import argparse
 from pathlib import Path
 
@@ -27,6 +29,10 @@ from pars import __version__
 from pars.cekirdek.ceviri import cevir, cevir_ve_goster, syntax_kontrol
 from pars.cekirdek.yurutucu import calistir
 from pars.cekirdek.repl import repl_baslat
+from pars.cekirdek.kolay import kolay_dosya_calistir
+
+PARS_UZANTILARI = ('.pars', '.prs')
+KOLAY_UZANTILARI = ('.kolay',)
 
 
 def _dosya_oku(dosya_yolu: str) -> str:
@@ -35,38 +41,126 @@ def _dosya_oku(dosya_yolu: str) -> str:
         return f.read()
 
 
-def _yeni_proje_olustur(proje_adi: str) -> None:
+def _paket_adi(ad: str) -> str:
+    """Kullanıcı adını ASCII Python paket adına çevir."""
+    esleme = str.maketrans('çğıİöşüÇĞÖŞÜ', 'cgiiosuCGOSU')
+    temiz = ad.translate(esleme).lower()
+    temiz = ''.join(k if (k.isalnum() and k.isascii()) else '_' for k in temiz)
+    return temiz.strip('_') or 'pars_paketi'
+
+
+def _kutuphane_iskeleti(yol: Path, proje_adi: str) -> None:
+    """Yayınlanabilir bir PARS kütüphanesi oluştur."""
+    paket = _paket_adi(proje_adi)
+    (yol / paket).mkdir(parents=True)
+    (yol / 'testler').mkdir()
+
+    (yol / paket / '__init__.py').write_text(
+        f'"""{proje_adi} PARS paketi."""\n'
+        f'import sys\n'
+        f'from pathlib import Path\n\n'
+        f'sys.path.insert(0, str(Path(__file__).resolve().parent))\n'
+        f'try:\n'
+        f'    from pars.cekirdek.ice_aktarma import kur\n'
+        f'    kur()\n'
+        f'except ImportError:\n'
+        f'    pass\n',
+        encoding='utf-8'
+    )
+    (yol / paket / '__init__.pars').write_text(
+        f'# {proje_adi} - PARS kutuphanesi\n\n'
+        f'fonksiyon selamla(isim: str = "Dünya") -> str:\n'
+        f'    döndür f"Merhaba, {{isim}}!"\n\n'
+        f'__tum__ = ["selamla"]\n',
+        encoding='utf-8'
+    )
+
+    (yol / 'pyproject.toml').write_text(
+        f'[build-system]\n'
+        f'requires = ["setuptools>=77", "wheel"]\n'
+        f'build-backend = "setuptools.build_meta"\n\n'
+        f'[project]\n'
+        f'name = "{paket.replace("_", "-")}"\n'
+        f'version = "0.1.0"\n'
+        f'description = "PARS ile yazılmış bir kütüphane."\n'
+        f'readme = "README.md"\n'
+        f'requires-python = ">=3.10"\n'
+        f'license = "MIT"\n\n'
+        f'[tool.setuptools]\n'
+        f'packages = ["{paket}"]\n\n'
+        f'[tool.setuptools.package-data]\n'
+        f'"{paket}" = ["*.pars"]\n',
+        encoding='utf-8'
+    )
+
+    (yol / 'testler' / f'test_{paket}.pars').write_text(
+        f'# {proje_adi} testleri\n\n'
+        f'den_aktar {paket} içe_aktar selamla\n\n'
+        f'iddia selamla("PARS") == "Merhaba, PARS!"\n'
+        f'yaz("Tüm testler geçti!")\n',
+        encoding='utf-8'
+    )
+
+    (yol / 'README.md').write_text(
+        f'# {proje_adi}\n\n'
+        f'PARS ile yazılmış bir kütüphane.\n\n'
+        f'## Kurulum\n\n'
+        f'```bash\nparskur yükle {paket.replace("_", "-")}\n```\n\n'
+        f'## Kullanım\n\n'
+        f'```pars\n'
+        f'den_aktar {paket} içe_aktar selamla\n'
+        f'yaz(selamla("Dünya"))\n'
+        f'```\n\n'
+        f'## Geliştirme\n\n'
+        f'```bash\npars testler/test_{paket}.pars\n```\n\n'
+        f'## Yayınlama\n\n'
+        f'```bash\nparskur yükle build twine\npython -m build\nparskur yayınla dist/*.whl\n```\n',
+        encoding='utf-8'
+    )
+
+    (yol / '.gitignore').write_text(
+        '__pycache__/\n*.pyc\n.pars_cache/\ndist/\nbuild/\n*.egg-info/\n',
+        encoding='utf-8'
+    )
+
+    print(f'Kütüphane oluşturuldu: {proje_adi}/ (paket: {paket})')
+    print(f'  cd {proje_adi}')
+    print(f'  pars testler/test_{paket}.pars')
+    print('  python -m build')
+
+
+def _yeni_proje_olustur(proje_adi: str, kutuphane: bool = False) -> None:
     """Yeni PARS proje iskeleti oluştur."""
     yol = Path(proje_adi)
     if yol.exists():
         print(f'Hata: "{proje_adi}" dizini zaten var.', file=sys.stderr)
         sys.exit(1)
 
-    # Dizinleri oluştur
+    if kutuphane:
+        _kutuphane_iskeleti(yol, proje_adi)
+        return
+
     yol.mkdir(parents=True)
     (yol / 'testler').mkdir()
 
-    # ana.prs
-    (yol / 'ana.prs').write_text(
+    (yol / 'ana.pars').write_text(
         f'# {proje_adi} — PARS Projesi\n'
         f'# "Pars gibi hızlı. Türkçe gibi güzel."\n\n'
         f'yaz("{proje_adi} projesine hoş geldiniz!")\n\n'
         f'fonksiyon merhaba(isim: str) -> str:\n'
         f'    döndür f"Merhaba, {{isim}}!"\n\n'
-        f'yaz(merhaba("Dünya"))\n',
+        f'yaz(merhaba("Dünya"))\n\n'f'bilgi = sözlük(ad="{proje_adi}", sürüm="1.0.0")\n'f'yaz(bilgi["ad"])\n',
         encoding='utf-8'
     )
 
-    # kutuphane.prs
-    (yol / 'kutuphane.prs').write_text(
+    (yol / 'kutuphane.pars').write_text(
         f'# {proje_adi} — Ortak Fonksiyonlar\n\n'
-        f'fonksiyon bilgi():\n'
+        f'fonksiyon bilgi() -> str:\n'
         f'    döndür "{proje_adi} v1.0.0"\n',
         encoding='utf-8'
     )
 
-    # testler/test_ana.prs
-    (yol / 'testler' / 'test_ana.prs').write_text(
+    (yol / 'testler' / 'test_ana.pars').write_text(
         f'# {proje_adi} Testleri\n\n'
         f'den_aktar kutuphane içe_aktar bilgi\n\n'
         f'iddia bilgi() == "{proje_adi} v1.0.0"\n'
@@ -74,64 +168,99 @@ def _yeni_proje_olustur(proje_adi: str) -> None:
         encoding='utf-8'
     )
 
-    # README.md
     (yol / 'README.md').write_text(
         f'# {proje_adi}\n\n'
         f'PARS ile yazılmış bir proje.\n\n'
         f'## Çalıştırma\n\n'
-        f'```bash\npars ana.prs\n```\n',
+        f'```bash\npars ana.pars\n```\n\n'
+        f'## Bağımlılıklar\n\n'
+        f'```bash\nparskur yükle <paket>\n```\n',
         encoding='utf-8'
     )
 
-    # .gitignore
     (yol / '.gitignore').write_text(
         '__pycache__/\n*.pyc\n.env\n*.egg-info/\ndist/\nbuild/\n',
         encoding='utf-8'
     )
 
-    # gereksinimler.txt
     (yol / 'gereksinimler.txt').write_text(
-        '# PARS projesi bağımlılıkları\n# pars paket yükle <paket_adı>\n',
+        '# PARS projesi bağımlılıkları\n'
+        '# Yüklemek için: parskur içe gereksinimler.txt\n',
         encoding='utf-8'
     )
 
     print(f'Proje oluşturuldu: {proje_adi}/')
     print(f'  cd {proje_adi}')
-    print(f'  pars ana.prs')
+    print('  pars ana.pars')
 
 
-def _paket_komutu(komut: str, paketler: list) -> None:
-    """pip komutlarını çalıştır."""
-    pip_komutlari = {
-        'yükle': 'install',
-        'yukle': 'install',
-        'kaldır': 'uninstall',
-        'kaldir': 'uninstall',
-        'güncelle': 'install --upgrade',
-        'guncelle': 'install --upgrade',
-        'listele': 'list',
-        'ara': 'search',
-    }
-
-    pip_komut = pip_komutlari.get(komut)
-    if not pip_komut:
-        print(f'Bilinmeyen paket komutu: {komut}', file=sys.stderr)
-        sys.exit(1)
-
-    cmd = [sys.executable, '-m', 'pip'] + pip_komut.split()
-    if komut != 'listele':
-        cmd.extend(paketler)
-
-    subprocess.run(cmd)
+def _derle(dosya_yolu: str, hedef: str | None = None) -> None:
+    """PARS dosyasını Python dosyasına derle."""
+    kod = _dosya_oku(dosya_yolu)
+    python_kodu = cevir(kod)
+    if hedef is None:
+        hedef = str(Path(dosya_yolu).with_suffix('.py'))
+    Path(hedef).write_text(python_kodu, encoding='utf-8')
+    print(f'Derlendi: {hedef}')
 
 
-def main() -> None:
+def _yardim_metni() -> str:
+    return f"""
+PARS v{__version__} - Türkçe Programlama Dili
+"Pars gibi hızlı. Türkçe gibi güzel."
+
+Kullanım:
+  pars <dosya.pars>           .pars (ve eski .prs) dosyasını çalıştır
+  pars <dosya.kolay>          Kolay PARS dosyasını çalıştır
+  pars <dosya.py>             Python dosyasını çalıştır
+  pars --giriş                Etkileşimli mod (konsol)
+  pars -çevir <dosya.pars>    Python karşılığını göster
+  pars göster <dosya.pars>    Çalıştır + Python kodunu göster
+  pars -kontrol <dosya.pars>  Sözdizimi kontrolü
+  pars derle <dosya.pars>     Python dosyasına derle
+  pars köprü <modül>          Python kütüphanesini PARS'a uyarla
+  pars köprü dışa <modül>     PARS sarmalayıcı (.pars) dosyası üret
+  pars --sürüm                Sürüm bilgisi
+  pars yeni <proje_adı>       Yeni proje oluştur (--kutuphane: kütüphane)
+  pars çalıştır <komut>       Sistem komutu çalıştır
+
+Ayrı komutlar:
+  parskur yükle <paket>       Paket yükle
+  parskur kaldır <paket>      Paket kaldır
+  parskur listele             Yüklü paketleri listele
+  parskur dışa                Bağımlılıkları dışa aktar
+  parskur indeks              Paket indeksi ayarlarını göster
+  parskur yayınla <dosya>     Paketi PARS deposuna yükle
+  parskopru <modül>           Köprü komutu (ayrı giriş)
+
+Not: Eski/İngilizce takma adlar (parspip, parspy, --version, --help, --repl)
+geri uyumluluk için çalışmaya devam eder.
+
+Daha fazla: https://parsdil.com
+"""
+
+
+def _arguman_ayristirici() -> argparse.ArgumentParser:
+    ay = argparse.ArgumentParser(
+        prog='pars',
+        description='PARS — Türkçe Programlama Dili',
+        add_help=False,
+    )
+    ay.add_argument('komut', nargs='?')
+    ay.add_argument('argumanlar', nargs=argparse.REMAINDER)
+    return ay
+
+
+def _komutlari_calistir(argv=None) -> None:
     """CLI giriş noktası."""
-    if len(sys.argv) < 2:
+    argumanlar = list(sys.argv[1:] if argv is None else argv)
+
+    if not argumanlar:
         repl_baslat()
         return
 
-    komut = sys.argv[1]
+    komut = argumanlar[0]
+    kalan = argumanlar[1:]
 
     # Sürüm
     if komut in ('-s', '--surum', '--sürüm', '--version'):
@@ -139,7 +268,7 @@ def main() -> None:
         return
 
     # Yardım
-    if komut in ('-h', '--help', '--yardım'):
+    if komut in ('-h', '--help', '--yardım', '--yardim', 'yardim', 'yardım'):
         print(_yardim_metni())
         return
 
@@ -148,57 +277,71 @@ def main() -> None:
         repl_baslat()
         return
 
-    # Paket yönetimi
-    if komut in ('paket', 'pip'):
-        if len(sys.argv) < 3:
-            print('Kullanım: pars paket <komut> [paketler]', file=sys.stderr)
-            sys.exit(1)
-        alt_komut = sys.argv[2]
-        paketler = sys.argv[3:]
-        _paket_komutu(alt_komut, paketler)
+    # Paket yönetimi → parskur / parspip
+    if komut in ('paket', 'parskur', 'parspip', 'pip'):
+        from pars.cli.paket import main as paket_main
+        sys.exit(paket_main(kalan))
         return
 
-    # Yeni proje
+    # Python modu → parspy
+    if komut in ('python', 'parspy'):
+        from pars.cli.python_modu import main as python_main
+        sys.exit(python_main(kalan))
+        return
+
+    # Python kütüphanesi köprüsü
+    if komut in ('köprü', 'kopru', 'bridge'):
+        from pars.cli.kopru import main as kopru_main
+        sys.exit(kopru_main(kalan))
+        return
+
+    # Yeni proje / kütüphane
     if komut in ('yeni', 'new'):
-        if len(sys.argv) < 3:
-            print('Kullanım: pars yeni <proje_adı>', file=sys.stderr)
+        kutuphane = '--kutuphane' in kalan or '--kütüphane' in kalan
+        adlar = [a for a in kalan if not a.startswith('--')]
+        if not adlar:
+            print('Kullanım: pars yeni <proje_adı> [--kutuphane]', file=sys.stderr)
             sys.exit(1)
-        _yeni_proje_olustur(sys.argv[2])
+        _yeni_proje_olustur(adlar[0], kutuphane=kutuphane)
         return
 
-    # Çalıştır
+    # Sistem komutu çalıştır (güvenli: kabuk yok)
     if komut in ('calistir', 'çalıştır'):
-        if len(sys.argv) < 3:
+        if not kalan:
             print('Kullanım: pars çalıştır <komut>', file=sys.stderr)
             sys.exit(1)
-        subprocess.run(' '.join(sys.argv[2:]), shell=True)
+        from pars.standart.surec import calistir as surec_calistir
+        sonuc = surec_calistir(kalan)
+        sys.stdout.write(sonuc['cikti'])
+        sys.stderr.write(sonuc['hata'])
+        sys.exit(sonuc['kod'])
         return
 
     # Dosya çevir
-    if komut == '-cevir':
-        if len(sys.argv) < 3:
-            print('Kullanım: pars -cevir <dosya.prs>', file=sys.stderr)
+    if komut in ('-cevir', '-çevir', 'cevir', 'çevir'):
+        if not kalan:
+            print('Kullanım: pars -çevir <dosya.pars>', file=sys.stderr)
             sys.exit(1)
-        kod = _dosya_oku(sys.argv[2])
+        kod = _dosya_oku(kalan[0])
         print(cevir_ve_goster(kod))
         return
 
     # Python kodunu göster + çalıştır
-    if komut == '-p':
-        if len(sys.argv) < 3:
-            print('Kullanım: pars -p <dosya.prs>', file=sys.stderr)
+    if komut in ('-p', '--goster', 'goster', 'göster'):
+        if not kalan:
+            print('Kullanım: pars -p <dosya.pars>', file=sys.stderr)
             sys.exit(1)
-        kod = _dosya_oku(sys.argv[2])
-        calistir(kod, dosya_adi=sys.argv[2], python_goster=True)
+        kod = _dosya_oku(kalan[0])
+        calistir(kod, dosya_adi=kalan[0], python_goster=True)
         return
 
     # Sözdizimi kontrolü
-    if komut == '-kontrol':
-        if len(sys.argv) < 3:
-            print('Kullanım: pars -kontrol <dosya.prs>', file=sys.stderr)
+    if komut in ('-kontrol', 'kontrol'):
+        if not kalan:
+            print('Kullanım: pars -kontrol <dosya.pars>', file=sys.stderr)
             sys.exit(1)
-        kod = _dosya_oku(sys.argv[2])
-        gecerli, hata = syntax_kontrol(kod, sys.argv[2])
+        kod = _dosya_oku(kalan[0])
+        gecerli, hata = syntax_kontrol(kod, kalan[0])
         if gecerli:
             print('Sözdizimi doğru.')
         else:
@@ -206,10 +349,38 @@ def main() -> None:
             sys.exit(1)
         return
 
-    # .prs dosyası çalıştır
-    if komut.endswith('.prs') or Path(komut).exists():
+    # Derle
+    if komut in ('derle', 'compile'):
+        if not kalan:
+            print('Kullanım: pars derle <dosya.pars> [-o çıktı.py]',
+                  file=sys.stderr)
+            sys.exit(1)
+        hedef = None
+        if '-o' in kalan:
+            i = kalan.index('-o')
+            if i + 1 < len(kalan):
+                hedef = kalan[i + 1]
+        _derle(kalan[0], hedef)
+        return
+
+    # .kolay dosyası çalıştır
+    if komut.endswith(KOLAY_UZANTILARI):
+        kod = kolay_dosya_calistir(komut)
+        basarili = calistir(kod, dosya_adi=komut)
+        if not basarili:
+            sys.exit(1)
+        return
+
+    # .py dosyası → parspy gibi çalıştır
+    if komut.endswith('.py') and Path(komut).exists():
+        from pars.cli.python_modu import main as python_main
+        sys.exit(python_main([komut] + list(kalan)))
+        return
+
+    # .pars / .prs (uyumluluk) / diğer mevcut dosyalar
+    if komut.endswith(PARS_UZANTILARI) or Path(komut).exists():
         dosya_yolu = komut
-        if not os.path.exists(dosya_yolu):
+        if not Path(dosya_yolu).exists():
             print(f'Dosya bulunamadı: {dosya_yolu}', file=sys.stderr)
             sys.exit(1)
         kod = _dosya_oku(dosya_yolu)
@@ -223,25 +394,28 @@ def main() -> None:
     sys.exit(1)
 
 
-def _yardim_metni() -> str:
-    """Yardım metnini döndür."""
-    return f"""
-PARS v{__version__} — Türkçe Programlama Dili
-"Pars gibi hızlı. Türkçe gibi güzel."
+def _ortami_hazirla() -> None:
+    """UTF-8 çıktı ve .pars içe aktarma kancasını hazırla."""
+    for akis in (sys.stdout, sys.stderr):
+        yeniden_yapilandir = getattr(akis, 'reconfigure', None)
+        if yeniden_yapilandir is None:
+            continue
+        try:
+            yeniden_yapilandir(encoding='utf-8', errors='replace')
+        except (AttributeError, ValueError):
+            pass
+    try:
+        import os
+        from pars.cekirdek.ice_aktarma import kur, yol_ekle
+        kur()
+        yol_ekle(os.getcwd())
+    except Exception:
+        pass
 
-Kullanım:
-  pars <dosya.prs>            .prs dosyası çalıştır
-  pars -g                     Etkileşimli mod (REPL)
-  pars -cevir <dosya.prs>     Python karşılığını göster
-  pars -p <dosya.prs>         Çalıştır + Python kodunu göster
-  pars -kontrol <dosya.prs>   Sözdizimi kontrolü
-  pars -s                     Versiyon bilgisi
-  pars paket yükle <paket>    pip install
-  pars paket kaldır <paket>   pip uninstall
-  pars paket listele          pip list
-  pars yeni <proje_adı>       Yeni proje oluştur
-  pars çalıştır <komut>       Shell komutu çalıştır
-"""
+
+def main(argv=None) -> None:
+    _ortami_hazirla()
+    return _komutlari_calistir(argv)
 
 
 if __name__ == '__main__':

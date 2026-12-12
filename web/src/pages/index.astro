@@ -1,0 +1,337 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const taban = import.meta.env.BASE_URL.replace(/\/$/, '');
+const y = (yol = '') => `${taban}/${yol}`;
+const yil = new Date().getFullYear();
+
+const menu = [
+  ['Başlangıç', y('baslangic/')],
+  ['Belgeler', y('belgeler/')],
+  ['Paketler', y('paketler/')],
+  ['Özellikler', y('ozellikler/')],
+  ['Komutlar', y('komutlar/')],
+  ['Katkı Sağla', y('katki-sagla/')],
+  ['GitHub', 'https://github.com/mrcbrbn5361/Pars'],
+];
+
+const bilgiler = [
+  ['Hızlı Başlangıç', 'İlk programını yaz ve çalıştır.', 'Başla →', y('baslangic/ilk-program/')],
+  ['Kurulum (pip)', 'Tek komutla kur.', 'pip install pars-turkce-dil', y('nasil-yapilir/kurulum/')],
+  ['Belgeler', 'Dil referansı ve standart kütüphane.', 'İncele →', y('basvuru/')],
+  ['Paketler', 'Paketleri bul veya kendini yayımla.', 'Göz at →', y('paketler/')],
+];
+
+const kartlar = [
+  ['Türkçe sözdizimi', 'Anahtar kelimeler, hata mesajları ve dokümantasyon Türkçe.', 'eğer · için · fonksiyon'],
+  ['Python ekosistemi', 'Tüm Python kütüphaneleri PARS içinden kullanılabilir.', 'içe_aktar requests'],
+  ['Paket yöneticisi', 'Paket yükle; PARS Paket İndeksi ile kütüphaneni yayımla.', 'parskur'],
+  ['Standart kütüphane', '28 modüllü Türkçe standart kütüphane, 31 örnek program.', 'matematik · dosya'],
+];
+
+const yapilir = [
+  ['Web', 'Flask ve benzeri çerçevelerle API ve web uygulamaları.'],
+  ['Veri', 'Veri işleme, istatistik, dosya ve veritabanı otomasyonu.'],
+  ['Eğitim', 'Türkçe sözdizimi ile programlamaya giriş.'],
+  ['Otomasyon', 'Sistem komutları, süreç yönetimi ve günlük işler.'],
+];
+
+const surumler = [
+  ['2026-12-10', 'v1.0.3', 'Python 3.15 tembel içe aktarma, %81 kapsam ve Diátaxis site yapısı.'],
+		['2026-12-07', 'v1.0.2', 'Türkçe komut yüzeyi, UTF-8 düzeltmesi ve CI temizliği.'],
+  ['2026-12-07', 'v1.0.1', 'İlk kararlı sürüm.'],
+  ['2026-12-07', 'v1.0.0', 'Türkçe programlama dilinin ilk sürümü.'],
+];
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'PARS',
+		description: 'PARS — Türkçe Programlama Dili. Pars gibi hızlı, Türkçe gibi güzel.',
+		template: 'splash',
+	}}
+>
+	<div class="pars-ana">
+		<nav class="pars-nav" aria-label="Ana menü">
+			<div class="pars-konteyner pars-nav__ic">
+				{menu.map(([ad, bag]) => (
+					<a href={bag}>{ad}</a>
+				))}
+			</div>
+		</nav>
+
+		<section class="pars-hero">
+			<div class="pars-konteyner pars-hero__ic">
+				<div>
+					<h1>Pars gibi hızlı. Türkçe gibi güzel.</h1>
+					<p>
+						PARS, Python altyapısını kullanan, tamamen Türkçe sözdizimli bir
+						programlama dilidir.
+					</p>
+					<div class="pars-hero__butonlar">
+						<a class="pars-btn pars-btn--amber" href={y('baslangic/')}>Başla</a>
+						<a class="pars-btn pars-btn--cizgi" href="https://github.com/mrcbrbn5361/Pars">
+							GitHub
+						</a>
+					</div>
+					<div class="pars-hero__meta">
+						<span>PyPI · v1.0.3</span>
+						<span class="pars-kurulum-serit">
+							<span class="k-yorum">$</span> pip install pars-turkce-dil
+						</span>
+					</div>
+				</div>
+
+				<div class="pars-kod-panel" aria-label="PARS kod örneği">
+					<div class="pars-kod-panel__ust">
+						<span class="pars-noktalar"><span></span><span></span><span></span></span>
+						<span>merhaba.pars</span>
+					</div>
+					<pre><code><span class="k-fonksiyon">yaz</span>(<span class="k-metin">"Merhaba, Dünya!"</span>)
+
+<span class="k-yorum"># Türkçe anahtar kelimeler</span>
+<span class="k-anahtar">için</span> i <span class="k-anahtar">içinde</span> aralık(<span class="k-sayi">3</span>):
+    <span class="k-fonksiyon">yaz</span>(<span class="k-metin">f"Merhaba &#123;i&#125;"</span>)</code></pre>
+				</div>
+			</div>
+		</section>
+
+		<section id="hızlı-başlangıç" class="pars-kesit" style="padding-block: 0">
+			<div class="pars-konteyner">
+				<div class="pars-bilgi-grid">
+					{bilgiler.map(([baslik, aciklama, baglanti, hedef]) => (
+						<div>
+							<h3>{baslik}</h3>
+							<p>{aciklama}</p>
+							<a href={hedef}>{baglanti}</a>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section id="neden-pars" class="pars-kesit">
+			<div class="pars-konteyner">
+				<div class="pars-baslik-satir">
+					<h2>Neden PARS?</h2>
+					<a href={y('baslangic/genel-bakis/')}>Tümünü gör →</a>
+				</div>
+
+				<div class="pars-ozellik-satiri">
+					<div class="pars-ozellik-metin">
+						<span class="pars-etiket">Dil</span>
+						<h3>Türkçe sözdizimi, Python gücü</h3>
+						<p>
+							Anahtar kelimeler ve hata mesajları Türkçe; arka planda Python
+							çalıştığı için tüm Python kütüphaneleri PARS içinden
+							kullanılabilir.
+						</p>
+						<a href={y('baslangic/genel-bakis/')}>Daha fazla →</a>
+					</div>
+					<div class="pars-kod-panel">
+						<div class="pars-kod-panel__ust">
+							<span class="pars-noktalar"><span></span><span></span><span></span></span>
+							<span>fonksiyon.pars</span>
+						</div>
+						<pre><code><span class="k-anahtar">fonksiyon</span> selamla(isim):
+    <span class="k-anahtar">döndür</span> <span class="k-metin">f"Merhaba, &#123;isim&#125;!"</span>
+
+<span class="k-fonksiyon">yaz</span>(selamla(<span class="k-metin">"PARS"</span>))</code></pre>
+					</div>
+				</div>
+
+				<div class="pars-ozellik-satiri pars-ozellik-satiri--ters">
+					<div class="pars-ozellik-metin">
+						<span class="pars-etiket">Paketler</span>
+						<h3>Kendi kütüphaneni yayımla</h3>
+						<p>
+							<code>parskur</code> paketleri yönetir; PARS Paket İndeksi ile
+							topluluk kendi kütüphanelerini yayımlayıp kurabilir.
+						</p>
+						<a href={y('paketler/')}>Paketlere göz at →</a>
+					</div>
+					<div class="pars-kod-panel">
+						<div class="pars-kod-panel__ust">
+							<span class="pars-noktalar"><span></span><span></span><span></span></span>
+							<span>Terminal window</span>
+						</div>
+						<pre><code><span class="k-yorum">$</span> parskur yükle requests
+<span class="k-yorum">$</span> python -m build
+<span class="k-yorum">$</span> parskur yayınla dist/<span class="k-sayi">*.whl</span></code></pre>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="ozellikler" class="pars-kesit pars-kesit--yuzey">
+			<div class="pars-konteyner">
+				<div class="pars-baslik-satir">
+					<h2>Özellikler</h2>
+					<a href={y('basvuru/')}>Tümünü gör →</a>
+				</div>
+				<div class="pars-kart-grid">
+					{kartlar.map(([baslik, aciklama, etiket]) => (
+						<article class="pars-kart">
+							<h3>{baslik}</h3>
+							<p>{aciklama}</p>
+							<code>{etiket}</code>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section class="pars-kesit">
+			<div class="pars-konteyner">
+				<div class="pars-baslik-satir">
+					<h2>PARS ile neler yapılır?</h2>
+				</div>
+				<div class="pars-liste-iki">
+					{yapilir.map(([baslik, aciklama]) => (
+						<div>
+							<strong>{baslik}</strong>
+							<span>{aciklama}</span>
+						</div>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section id="komutlar" class="pars-kesit pars-kesit--yuzey">
+			<div class="pars-konteyner">
+				<div class="pars-baslik-satir">
+					<h2>Komutlar</h2>
+					<a href={y('nasil-yapilir/komut-satiri/')}>Komut satırı →</a>
+				</div>
+				<div class="pars-terminal">
+					<div><span class="c-komut">pars dosya.pars</span> <span class="c-yorum"># çalıştır</span></div>
+					<div><span class="c-komut">pars</span> <span class="c-bayrak">-g</span> <span class="c-yorum"># etkileşimli mod (REPL)</span></div>
+					<div><span class="c-komut">pars</span> <span class="c-bayrak">-cevir</span> dosya.pars <span class="c-yorum"># Python karşılığını göster</span></div>
+					<div><span class="c-komut">pars</span> <span class="c-bayrak">-kontrol</span> dosya.pars <span class="c-yorum"># sözdizimi kontrolü</span></div>
+					<div><span class="c-komut">pars derle</span> dosya.pars <span class="c-yorum"># Python'a derle</span></div>
+					<div><span class="c-komut">parskur yükle</span> requests <span class="c-yorum"># paket yükle (pip yerine)</span></div>
+					<div><span class="c-komut">parspy</span> dosya.py <span class="c-yorum"># Python çalıştır (python yerine)</span></div>
+				</div>
+			</div>
+		</section>
+
+		<section class="pars-kesit">
+			<div class="pars-konteyner pars-haber-grid">
+				<div>
+					<div class="pars-baslik-satir">
+						<h2>Sürüm notları</h2>
+						<a href="https://github.com/mrcbrbn5361/Pars/releases">Tümü →</a>
+					</div>
+					<ul class="pars-haber-listesi">
+						{surumler.map(([tarih, etiket, not]) => (
+							<li>
+								<time>{tarih}</time>
+								<a href={`https://github.com/mrcbrbn5361/Pars/releases/tag/${etiket}`}>
+									{etiket} — {not}
+								</a>
+							</li>
+						))}
+					</ul>
+				</div>
+				<div>
+					<div class="pars-baslik-satir">
+						<h2>Değişiklik günlüğü</h2>
+						<a href={y('aciklamalar/topluluk/')}>Tümü →</a>
+					</div>
+					<ul class="pars-haber-listesi">
+						<li>
+							<time>1.0.3</time>
+							<a href={y('aciklamalar/topluluk/')}>Python 3.15 desteği, %81 kapsam ve Diátaxis yapısı</a>
+						</li>
+						<li>
+							<time>1.0.2</time>
+							<a href={y('nasil-yapilir/komut-satiri/')}>Türkçe komut yüzeyi ve UTF-8 düzeltmesi</a>
+						</li>
+						<li>
+							<time>0.1.0</time>
+							<a href={y('paketler/pars-ornek-merhaba/')}>Örnek paket ve Paket İndeksi MVP</a>
+						</li>
+						<li>
+							<time>v1</time>
+							<a href={y('basvuru/')}>Dil referansı ve standart kütüphane</a>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section id="katkı-sağla" class="pars-cta">
+			<div class="pars-konteyner pars-cta__ic">
+				<div>
+					<div class="pars-cta__on">&gt;&gt;&gt;</div>
+					<h2>PARS açık kaynak</h2>
+					<p>Hata bildir, doküman yaz, paket yayımla. MIT lisansıyla geliştiriliyor.</p>
+				</div>
+				<div class="pars-hero__butonlar" style="margin: 0">
+					<a class="pars-btn pars-btn--amber" href="https://github.com/mrcbrbn5361/Pars">
+						GitHub'da katkı sağla
+					</a>
+					<a class="pars-btn pars-btn--cizgi" href={y('baslangic/')}>Belgeleri oku</a>
+				</div>
+			</div>
+		</section>
+
+		<footer class="pars-footer">
+			<div class="pars-konteyner">
+				<div class="pars-footer__kolonlar">
+					<div>
+						<h3>Dil</h3>
+						<ul>
+							<li><a href={y('baslangic/')}>Başlangıç</a></li>
+							<li><a href={y('basvuru/')}>Belgeler</a></li>
+							<li><a href={y('baslangic/genel-bakis/')}>Özellikler</a></li>
+							<li><a href={y('nasil-yapilir/komut-satiri/')}>Komutlar</a></li>
+						</ul>
+					</div>
+					<div>
+						<h3>Paketler</h3>
+						<ul>
+							<li><a href={y('paketler/')}>Paket indeksi</a></li>
+							<li><a href={y('paketler/')}>parskur</a></li>
+							<li><a href={y('paketler/pars-ornek-merhaba/')}>Yayımlama</a></li>
+						</ul>
+					</div>
+					<div>
+						<h3>Topluluk</h3>
+						<ul>
+							<li><a href="https://github.com/mrcbrbn5361/Pars">GitHub</a></li>
+							<li><a href={y('aciklamalar/topluluk/')}>Katkı</a></li>
+							<li><a href="https://github.com/mrcbrbn5361/Pars/issues">Hata bildir</a></li>
+						</ul>
+					</div>
+					<div>
+						<h3>Kaynaklar</h3>
+						<ul>
+							<li><a href="https://pypi.org/project/pars-turkce-dil/">PyPI</a></li>
+							<li><a href="https://github.com/mrcbrbn5361/Pars/releases">Sürüm notları</a></li>
+							<li><a href={y('aciklamalar/hakkinda/')}>Lisans (MIT)</a></li>
+						</ul>
+					</div>
+					<div>
+						<h3>İletişim</h3>
+						<ul>
+							<li><a href="mailto:miracbirben@gmail.com">miracbirben@gmail.com</a></li>
+							<li><a href="https://github.com/mrcbrbn5361">@mrcbrbn5361</a></li>
+						</ul>
+					</div>
+				</div>
+				<div class="pars-footer__alt">
+					<span>© {yil} PARS · Açık kaynak · MIT</span>
+					<a href="#_top">Yukarı dön ▲</a>
+				</div>
+			</div>
+		</footer>
+	</div>
+</StarlightPage>
+
+<style>
+	/* Bu sayfada Starlight'ın varsayılan footer'ını gizle (kendi footer'ımız var). */
+	:global(body:has(.pars-footer) .sl-flex.kudos) {
+		display: none;
+	}
+</style>

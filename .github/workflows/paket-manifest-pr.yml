@@ -1,0 +1,115 @@
+name: Paket Manifest PR
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  manifest:
+    # Yalnızca bakımcı "onaylandi" etiketi eklediğinde ve başvuru ise.
+    if: >-
+      github.event.label.name == 'onaylandi' &&
+      contains(github.event.issue.labels.*.name, 'paket-basvurusu')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Yetki ve başvuru doğrulama
+        id: kontrol
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const izin = await github.rest.repos.getCollaboratorPermissionLevel({
+              owner: context.repo.owner, repo: context.repo.repo, username: context.actor });
+            if (!['admin', 'write'].includes(izin.data.permission)) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: '⛔ Bu etiketi yalnızca bakımcılar ekleyebilir.' });
+              core.setFailed('Etiketi ekleyen kullanıcının yazma yetkisi yok.');
+              return;
+            }
+
+            const govde = context.payload.issue.body || '';
+            const alan = (etiket) => {
+              const d = new RegExp('### ' + etiket + '\\s*\\n+([\\s\\S]*?)(?=\\n### |$)');
+              const e = govde.match(d);
+              return e ? e[1].trim() : '';
+            };
+
+            const ad = alan('Paket adı');
+            const surum = alan('Sürüm');
+            const aciklama = alan('Kısa açıklama');
+            const lisans = alan('Lisans');
+            const kaynak = alan('Kaynak kod adresi');
+            const dosyalar = alan('Paket dosyası adresi \\(.whl veya .tar.gz\\)')
+              .split(/\s+/).filter((d) => d.startsWith('https://'));
+            const sha = alan('SHA-256 özeti');
+
+            if (!ad || !surum || dosyalar.length === 0 || !/^[a-f0-9]{64}$/.test(sha)) {
+              core.setFailed('Başvuru alanları eksik veya geçersiz.');
+              return;
+            }
+
+            core.setOutput('ad', ad);
+            core.setOutput('surum', surum);
+            core.setOutput('aciklama', aciklama.replace(/"/g, ''));
+            core.setOutput('lisans', lisans);
+            core.setOutput('kaynak', kaynak);
+            core.setOutput('dosyalar', dosyalar.join(' '));
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Manifesti güncelle
+        working-directory: web
+        run: |
+          ARG=""
+          for d in ${{ steps.kontrol.outputs.dosyalar }}; do
+            ARG="$ARG --dosya $d"
+          done
+          node scripts/paket-ekle.mjs \
+            --ad "${{ steps.kontrol.outputs.ad }}" \
+            --surum "${{ steps.kontrol.outputs.surum }}" \
+            --aciklama "${{ steps.kontrol.outputs.aciklama }}" \
+            --lisans "${{ steps.kontrol.outputs.lisans }}" \
+            --kaynak "${{ steps.kontrol.outputs.kaynak }}" \
+            $ARG
+
+      - name: Pull request aç
+        id: pr
+        uses: peter-evans/create-pull-request@v8
+        with:
+          commit-message: "paket: ${{ steps.kontrol.outputs.ad }} ${{ steps.kontrol.outputs.surum }}"
+          branch: paket/${{ steps.kontrol.outputs.ad }}-${{ steps.kontrol.outputs.surum }}
+          delete-branch: true
+          title: "Paket: ${{ steps.kontrol.outputs.ad }} ${{ steps.kontrol.outputs.surum }}"
+          body: |
+            #${{ github.event.issue.number }} numaralı başvuruyu manifeste ekler.
+
+            - Paket: `${{ steps.kontrol.outputs.ad }}`
+            - Sürüm: `${{ steps.kontrol.outputs.surum }}`
+            - Lisans: ${{ steps.kontrol.outputs.lisans }}
+            - Kaynak: ${{ steps.kontrol.outputs.kaynak }}
+
+            /simple indeksi bu PR birleştikten sonra site derlemesinde otomatik üretilir.
+          labels: paket-basvurusu
+
+      - name: Issue'ya PR bağlantısı yaz
+        if: steps.pr.outputs.pull-request-url != ''
+        uses: actions/github-script@v9
+        env:
+          PR_URL: ${{ steps.pr.outputs.pull-request-url }}
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: '✅ Manifest PR açıldı: ' + process.env.PR_URL });

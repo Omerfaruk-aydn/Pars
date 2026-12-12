@@ -7,7 +7,7 @@ import sys
 import platform
 import subprocess
 import getpass
-from typing import List, Optional
+from typing import Optional
 
 __all__ = [
     'ortam_degiskeni', 'ortam_degiskeni_ata', 'calisma_dizini',
@@ -18,7 +18,7 @@ __all__ = [
 ]
 
 
-def ortam_degiskeni(isim: str, varsayilan: str = None) -> Optional[str]:
+def ortam_degiskeni(isim: str, varsayilan: Optional[str] = None) -> Optional[str]:
     """Ortam değişkenini oku."""
     return os.environ.get(isim, varsayilan)
 

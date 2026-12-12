@@ -2,6 +2,7 @@
 Standart kütüphane — liste modülü testleri
 """
 
+from collections import OrderedDict
 import pytest
 from pars.standart.liste import (
     duzlestir, tekil, grupla, dondur_liste,
@@ -11,6 +12,10 @@ from pars.standart.liste import (
     sozluk_filtrele, sozluk_birlestir, tersle,
     yigin_olustur, yigina_ekle, yigindan_al,
     kuyruk_olustur, kuyruga_ekle, kuyruktan_al,
+    zip_ile_birlestir, azalt, sozluk_harita, varsayilan_sozluk, sirali_sozluk,
+    ilk, son, orta, pencere, parcala, sikistir, zip_uzun,
+    karistir, ornek, indeks, sayim, kesisim,
+    sozluk_anahtar_degistir, sozluk_derin_birlestir, liste_esitle,
 )
 
 
@@ -108,3 +113,108 @@ class TestYiginKuyruk:
         kuyruk = kuyruk_olustur()
         with pytest.raises(IndexError):
             kuyruktan_al(kuyruk)
+
+
+class TestListeGenisletilmis:
+
+    def test_dondur_liste_bos(self):
+        assert dondur_liste([], 3) == []
+
+    def test_zip_ile_birlestir(self):
+        assert zip_ile_birlestir([1, 2], [3, 4]) == [(1, 3), (2, 4)]
+        assert zip_ile_birlestir([1, 2, 3], [4]) == [(1, 4)]
+
+    def test_azalt(self):
+        assert azalt(lambda a, b: a + b, [1, 2, 3]) == 6
+        assert azalt(lambda a, b: a + b, [1, 2, 3], 10) == 16
+
+    def test_ortak_elemanlar_bos(self):
+        assert ortak_elemanlar() == []
+
+    def test_fark_bos(self):
+        assert fark() == []
+
+    def test_sozluk_harita(self):
+        assert sozluk_harita({"a": 1, "b": 2}, lambda v: v * 10) == {"a": 10, "b": 20}
+
+    def test_varsayilan_sozluk(self):
+        d = varsayilan_sozluk(list)
+        d["x"].append(1)
+        assert d["x"] == [1]
+        assert d["yeni"] == []
+
+    def test_sirali_sozluk(self):
+        d = sirali_sozluk()
+        assert isinstance(d, OrderedDict)
+        assert d == {}
+
+
+class TestListeKisaYollar:
+
+    def test_ilk(self):
+        assert ilk([1, 2, 3]) == 1
+        assert ilk([1, 2, 3], 2) == [1, 2]
+
+    def test_son(self):
+        assert son([1, 2, 3]) == 3
+        assert son([1, 2, 3], 2) == [2, 3]
+
+    def test_orta(self):
+        assert orta([]) is None
+        assert orta([1, 2, 3]) == 2
+        assert orta([1, 2, 3, 4]) == [2, 3]
+
+    def test_pencere(self):
+        assert pencere([1, 2, 3, 4], 2) == [[1, 2], [2, 3], [3, 4]]
+        assert pencere([1, 2], 0) == []
+        assert pencere([1, 2], 3) == []
+
+    def test_parcala(self):
+        assert parcala([1, 2, 3, 4, 5], 2) == [[1, 2, 3], [4, 5]]
+        assert parcala([1, 2, 3], 5) == [[1], [2], [3], [], []]
+        assert parcala([1], 0) == []
+
+    def test_sikistir(self):
+        assert sikistir([1, 2], [3, 4]) == [(1, 3), (2, 4)]
+
+    def test_zip_uzun(self):
+        assert zip_uzun([1, 2], [3], dolgu=0) == [(1, 3), (2, 0)]
+
+    def test_karistir_permutasyon(self):
+        kaynak = [1, 2, 3, 4, 5]
+        sonuc = karistir(kaynak)
+        assert sorted(sonuc) == kaynak
+        assert kaynak == [1, 2, 3, 4, 5]
+
+    def test_ornek(self):
+        sonuc = ornek([1, 2, 3, 4], 2)
+        assert len(sonuc) == 2
+        assert all(x in [1, 2, 3, 4] for x in sonuc)
+
+    def test_indeks(self):
+        assert indeks([10, 20, 30], 20) == 1
+        assert indeks([10, 20], 99) == -1
+
+    def test_sayim(self):
+        assert sayim([1, 1, 2, 1], 1) == 3
+
+    def test_kesisim(self):
+        assert kesisim([1, 2, 3], [2, 3, 4]) == [2, 3]
+        assert kesisim([1, 1, 2], [1]) == [1]
+        assert kesisim() == []
+
+
+class TestSozlukGenisletilmis:
+
+    def test_sozluk_anahtar_degistir(self):
+        assert sozluk_anahtar_degistir({"a": 1, "b": 2}, {"a": "x"}) == {"x": 1, "b": 2}
+
+    def test_sozluk_derin_birlestir(self):
+        a = {"k": {"x": 1}, "s": 1}
+        b = {"k": {"y": 2}, "s": 2}
+        assert sozluk_derin_birlestir(a, b) == {"k": {"x": 1, "y": 2}, "s": 2}
+        assert a == {"k": {"x": 1}, "s": 1}
+
+    def test_liste_esitle(self):
+        assert liste_esitle([1, 2, 3], 2) == [1, 2]
+        assert liste_esitle([1], 3, dolgu=0) == [1, 0, 0]

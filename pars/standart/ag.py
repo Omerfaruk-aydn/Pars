@@ -5,7 +5,7 @@ PARS Ağ Modülü — urllib Türkçe sarmalayıcısı
 import urllib.request
 import urllib.parse
 import json
-from typing import Any, Dict, Optional
+from typing import Any, Optional
 
 __all__ = [
     'get', 'post', 'put', 'sil_istek',
@@ -13,7 +13,7 @@ __all__ = [
 ]
 
 
-def get(url: str, basliklar: dict = None,
+def get(url: str, basliklar: Optional[dict] = None,
         zaman_asimi: int = 30) -> dict:
     """
     HTTP GET isteği gönder.
@@ -41,7 +41,7 @@ def get(url: str, basliklar: dict = None,
 
 
 def post(url: str, veri: Any = None, json_veri: Any = None,
-         basliklar: dict = None) -> dict:
+         basliklar: Optional[dict] = None) -> dict:
     """
     HTTP POST isteği gönder.
 
@@ -137,7 +137,7 @@ def url_kodla(parametreler: dict) -> str:
     return urllib.parse.urlencode(parametreler)
 
 
-def json_al(url: str, basliklar: dict = None) -> Any:
+def json_al(url: str, basliklar: Optional[dict] = None) -> Any:
     """URL'den JSON verisi al."""
     yanit = get(url, basliklar)
     return json.loads(yanit['govde'])

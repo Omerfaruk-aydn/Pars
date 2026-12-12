@@ -4,16 +4,19 @@
 
 PARS, Python altyapısını kullanan, tamamen Türkçe sözdizimli bir programlama dilidir.
 
+> Proje kökeni: Bu çalışma [Omerfaruk-aydn/Pars](https://github.com/Omerfaruk-aydn/Pars)
+> deposundaki orijinal projeden devralınmış ve geliştirilmeye devam etmektedir.
+
 ## Kurulum
 
 ```bash
-pip install pars-dil
+pip install pars-turkce-dil
 ```
 
 ## İlk Program
 
 ```pars
-# merhaba.prs
+# merhaba.pars
 yaz("Merhaba, Dünya!")
 
 isim = girdial("Adın ne? ")
@@ -21,7 +24,7 @@ yaz(f"Hoş geldin, {isim}!")
 ```
 
 ```bash
-pars merhaba.prs
+pars merhaba.pars
 ```
 
 ## Sözdizimi
@@ -44,14 +47,14 @@ pars merhaba.prs
 ## CLI Komutları
 
 ```bash
-pars dosya.prs          # Çalıştır
-pars -g                  # Etkileşimli mod (REPL)
-pars -cevir dosya.prs   # Python karşılığını göster
-pars -p dosya.prs       # Çalıştır + Python kodunu göster
-pars -kontrol dosya.prs # Sözdizimi kontrolü
-pars -s                  # Versiyon bilgisi
-pars paket yükle <paket> # pip install
-pars yeni <proje_adı>   # Yeni proje oluştur
+pars dosya.pars          # Çalıştır
+pars --giris             # Etkileşimli mod
+pars -cevir dosya.pars   # Python karşılığını göster
+pars goster dosya.pars   # Çalıştır + Python kodunu göster
+pars -kontrol dosya.pars # Sözdizimi kontrolü
+pars --surum             # Sürüm bilgisi
+parskur yükle <paket>    # Paket yükle
+pars yeni <proje_adı>    # Yeni proje oluştur
 ```
 
 ## Python Kütüphaneleri
@@ -85,10 +88,10 @@ yaz(np.mean(a))
 ## Örnekler
 
 ```bash
-pars ornekler/01_merhaba_dunya.prs
-pars ornekler/06_siniflar_ve_oop.prs
-pars ornekler/15_async_await.prs
-pars ornekler/20_tam_proje_ornegi.prs
+pars ornekler/01_merhaba_dunya.pars
+pars ornekler/06_siniflar_ve_oop.pars
+pars ornekler/15_async_await.pars
+pars ornekler/20_tam_proje_ornegi.pars
 ```
 
 ## Geliştirme

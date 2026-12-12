@@ -1,0 +1,11 @@
+---
+interface Props {
+	komut: string;
+	etiket?: string;
+}
+const { komut, etiket = '$' } = Astro.props;
+---
+
+<div class="pars-kurulum" role="group" aria-label="Kurulum komutu">
+	<code><span class="pars-kurulum__etiket">{etiket}</span> {komut}</code>
+</div>

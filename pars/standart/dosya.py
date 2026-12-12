@@ -8,7 +8,7 @@ import csv
 import shutil
 import tempfile
 from pathlib import Path
-from typing import List, Optional, Any
+from typing import Any, Optional
 
 __all__ = [
     'oku', 'yaz', 'ekle', 'satirlari_oku', 'satirlari_yaz',
@@ -162,7 +162,7 @@ def csv_oku(yol: str, kodlama: str = 'utf-8',
 
 
 def csv_yaz(yol: str, veriler: list, kodlama: str = 'utf-8',
-            baslik: list = None) -> None:
+            baslik: Optional[list] = None) -> None:
     """CSV dosyasına yaz."""
     with open(yol, 'w', encoding=kodlama, newline='') as f:
         if baslik:
@@ -170,5 +170,5 @@ def csv_yaz(yol: str, veriler: list, kodlama: str = 'utf-8',
             yazici.writeheader()
             yazici.writerows(veriler)
         else:
-            yazici = csv.writer(f)
-            yazici.writerows(veriler)
+            satir_yazici = csv.writer(f)
+            satir_yazici.writerows(veriler)

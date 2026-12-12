@@ -3,7 +3,7 @@ PARS Veritabanı Modülü — sqlite3 Türkçe sarmalayıcısı
 """
 
 import sqlite3
-from typing import Any, List, Optional, Tuple
+from typing import Optional
 
 __all__ = ['Veritabani']
 
@@ -42,6 +42,12 @@ class Veritabani:
             self._baglanti.close()
             self._baglanti = None
 
+    def _bag(self) -> sqlite3.Connection:
+        """Etkin bağlantıyı döndür; bağlantı kapalıysa anlaşılır hata ver."""
+        if self._baglanti is None:
+            raise RuntimeError('Veritabanı bağlantısı kapalı')
+        return self._baglanti
+
     def tablo_olustur(self, isim: str, sutunlar: dict) -> None:
         """
         Tablo oluştur.
@@ -54,8 +60,8 @@ class Veritabani:
             f'{ad} {tip}' for ad, tip in sutunlar.items()
         )
         sql = f'CREATE TABLE IF NOT EXISTS {isim} ({sutun_listesi})'
-        self._baglanti.execute(sql)
-        self._baglanti.commit()
+        self._bag().execute(sql)
+        self._bag().commit()
 
     def ekle(self, tablo: str, veri: dict) -> int:
         """
@@ -71,11 +77,12 @@ class Veritabani:
         anahtarlar = ', '.join(veri.keys())
         yer_tutucular = ', '.join(['?'] * len(veri))
         sql = f'INSERT INTO {tablo} ({anahtarlar}) VALUES ({yer_tutucular})'
-        cursor = self._baglanti.execute(sql, list(veri.values()))
-        self._baglanti.commit()
-        return cursor.lastrowid
+        cursor = self._bag().execute(sql, list(veri.values()))
+        self._bag().commit()
+        son_id = cursor.lastrowid
+        return son_id if son_id is not None else 0
 
-    def bul(self, tablo: str, kosul: str = None,
+    def bul(self, tablo: str, kosul: Optional[str] = None,
             parametreler: tuple = ()) -> list:
         """
         Tabloda kayıt ara.
@@ -91,7 +98,7 @@ class Veritabani:
         sql = f'SELECT * FROM {tablo}'
         if kosul:
             sql += f' WHERE {kosul}'
-        cursor = self._baglanti.execute(sql, parametreler)
+        cursor = self._bag().execute(sql, parametreler)
         return [dict(row) for row in cursor.fetchall()]
 
     def guncelle(self, tablo: str, veri: dict, kosul: str,
@@ -108,8 +115,8 @@ class Veritabani:
         atamalar = ', '.join(f'{k} = ?' for k in veri.keys())
         sql = f'UPDATE {tablo} SET {atamalar} WHERE {kosul}'
         tum_parametreler = list(veri.values()) + list(parametreler)
-        self._baglanti.execute(sql, tum_parametreler)
-        self._baglanti.commit()
+        self._bag().execute(sql, tum_parametreler)
+        self._bag().commit()
 
     def sil(self, tablo: str, kosul: str,
             parametreler: tuple = ()) -> None:
@@ -122,8 +129,8 @@ class Veritabani:
             parametreler: Koşul parametreleri
         """
         sql = f'DELETE FROM {tablo} WHERE {kosul}'
-        self._baglanti.execute(sql, parametreler)
-        self._baglanti.commit()
+        self._bag().execute(sql, parametreler)
+        self._bag().commit()
 
     def sorgu(self, sql: str, parametreler: tuple = ()) -> list:
         """
@@ -136,32 +143,32 @@ class Veritabani:
         Returns:
             list: Sonuç satırları
         """
-        cursor = self._baglanti.execute(sql, parametreler)
+        cursor = self._bag().execute(sql, parametreler)
         return [dict(row) for row in cursor.fetchall()]
 
     def islem_baslat(self) -> None:
         """İşlem başlat (BEGIN TRANSACTION)."""
-        self._baglanti.execute('BEGIN TRANSACTION')
+        self._bag().execute('BEGIN TRANSACTION')
 
     def islem_kaydet(self) -> None:
         """İşlemi kaydet (COMMIT)."""
-        self._baglanti.commit()
+        self._bag().commit()
 
     def islem_geri_al(self) -> None:
         """İşlemi geri al (ROLLBACK)."""
-        self._baglanti.rollback()
+        self._bag().rollback()
 
     def tablo_listele(self) -> list:
         """Tabloları listele."""
-        cursor = self._baglanti.execute(
+        cursor = self._bag().execute(
             "SELECT name FROM sqlite_master WHERE type='table'"
         )
         return [row[0] for row in cursor.fetchall()]
 
     def tablo_sil(self, isim: str) -> None:
         """Tabloyu sil."""
-        self._baglanti.execute(f'DROP TABLE IF EXISTS {isim}')
-        self._baglanti.commit()
+        self._bag().execute(f'DROP TABLE IF EXISTS {isim}')
+        self._bag().commit()
 
     def __enter__(self):
         return self

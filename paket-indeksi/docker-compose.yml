@@ -1,0 +1,10 @@
+services:
+  pars-paket-indeksi:
+    image: pypiserver/pypiserver:latest
+    container_name: pars-paket-indeksi
+    command: run -P . -a . /data/packages
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./paketler:/data/packages
+    restart: unless-stopped

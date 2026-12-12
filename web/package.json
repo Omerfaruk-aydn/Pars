@@ -1,0 +1,23 @@
+{
+  "name": "web",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build && node scripts/bolum-yollar.mjs && node scripts/simple-indeks.mjs",
+    "preview": "astro preview",
+    "kontrol": "node scripts/baglanti-kontrol.mjs",
+    "paket-ekle": "node scripts/paket-ekle.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-serif": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "astro": "^7.3.6",
+    "sharp": "^0.35.3"
+  }
+}
