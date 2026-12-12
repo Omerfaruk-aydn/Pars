@@ -282,3 +282,21 @@ def test_paket_ara_indekste(monkeypatch, capsys):
     cikti = capsys.readouterr().out
     assert 'requests' in cikti
     assert 'numpy' not in cikti
+
+
+def test_pars_main_ve_parskur_bayraklari():
+    import importlib
+    import pars.__main__  # noqa: F401
+    from pars.cli import paket
+
+    ay = paket._arguman_ayristirici()
+    with pytest.raises(SystemExit):
+        ay.parse_args(['--yardım'])
+    with pytest.raises(SystemExit):
+        ay.parse_args(['--sürüm'])
+
+
+def test_file_not_found_ipucu():
+    from pars.cekirdek.hatalar import HATA_IPUCLARI
+    assert 'No such file or directory' in HATA_IPUCLARI
+    assert 'çalışma dizinini' in HATA_IPUCLARI['No such file or directory']

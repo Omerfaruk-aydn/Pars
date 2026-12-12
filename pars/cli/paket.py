@@ -268,8 +268,10 @@ def _arguman_ayristirici() -> argparse.ArgumentParser:
         prog=PROGRAM,
         description='PARS Paket Yöneticisi — pip yerine parskur',
     )
-    ay.add_argument('--surum', '--version', action='version',
+    ay.add_argument('--surum', '--sürüm', '--version', action='version',
                     version=f'{PROGRAM} (PARS {__version__})')
+    ay.add_argument('--yardım', '--yardim', action='help', help='Yardımı göster')
+
     alt = ay.add_subparsers(dest='komut')
 
     p = alt.add_parser('yükle', aliases=['yukle', 'kur'])

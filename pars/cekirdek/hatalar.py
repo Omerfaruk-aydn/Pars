@@ -60,6 +60,8 @@ HATA_IPUCLARI = {
         'Liste indeksi sınır dışı. uzunluk() ile eleman sayısını kontrol edin.',
     'has no attribute':
         'Bu nesnenin böyle bir özelliği yok. dir() ile özellikleri listeleyin.',
+    'No such file or directory':
+        'Dosya yolu yanlış olabilir. açık() çağrısındaki adı ve çalışma dizinini kontrol edin.',
     'No module named':
         'Modül yüklü değil. Şunu deneyin: pars paket yükle <modül_adı>',
     'takes':
