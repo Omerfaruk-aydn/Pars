@@ -2,10 +2,7 @@
 Hata yönetimi testleri
 """
 
-import pytest
-import sys
-from io import StringIO
-from pars.cekirdek.hatalar import hata_goster, HATA_TURLERI, HATA_IPUCLARI
+from pars.cekirdek.hatalar import HATA_TURLERI, HATA_IPUCLARI
 from pars.cekirdek.yurutucu import calistir
 
 

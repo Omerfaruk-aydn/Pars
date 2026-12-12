@@ -3,7 +3,6 @@ v1.0.1 genişletilmiş standart kütüphane testleri.
 """
 
 import os
-import tempfile
 
 import pytest
 

@@ -18,11 +18,11 @@ Komut = Union[str, Sequence[str]]
 def _komut_listesi(komut: Komut,
                    kabuk: bool = False) -> Union[str, List[str]]:
     """Metin komutu güvenli biçimde argüman listesine çevir."""
-    if isinstance(komut, str) and not kabuk:
+    if isinstance(komut, str):
+        if kabuk:
+            return komut
         return shlex.split(komut, posix=(sys.platform != 'win32'))
-    if isinstance(komut, tuple):
-        return list(komut)
-    return komut
+    return list(komut)
 
 
 def calistir(komut: Komut,
@@ -57,8 +57,8 @@ def calistir(komut: Komut,
 def cikti_al(komut: Komut, kabuk: bool = False,
              zaman_asimi: Optional[float] = None) -> str:
     """Komutun standart çıktısını döndür."""
-    return calistir(komut, kabuk=kabuk,
-                    zaman_asimi=zaman_asimi)['cikti']
+    sonuc = calistir(komut, kabuk=kabuk, zaman_asimi=zaman_asimi)
+    return str(sonuc['cikti'])
 
 
 def kontrol_et(komut: Komut, kabuk: bool = False,

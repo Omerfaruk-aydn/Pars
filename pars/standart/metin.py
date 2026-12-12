@@ -3,6 +3,7 @@ PARS Metin Modülü — str işlemleri Türkçe sarmalayıcısı
 """
 
 import re
+from typing import Optional
 
 __all__ = [
     'buyuk_harf', 'kucuk_harf', 'bas_buyuk', 'her_bas_buyuk',
@@ -56,7 +57,7 @@ def bosluk_temizle(s: str, taraf: str = 'her') -> str:
     return s.strip()
 
 
-def bol(s: str, ayraç: str = None, kez: int = -1) -> list:
+def bol(s: str, ayraç: Optional[str] = None, kez: int = -1) -> list:
     """Metni ayıraç ile böl."""
     return s.split(ayraç, kez)
 

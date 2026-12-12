@@ -2,7 +2,6 @@
 Standart kütüphane — metin modülü testleri
 """
 
-import pytest
 from pars.standart.metin import (
     buyuk_harf, kucuk_harf, bas_buyuk, her_bas_buyuk,
     bosluk_temizle, bol, satirlara_bol, birlestir,

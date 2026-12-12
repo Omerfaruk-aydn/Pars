@@ -5,7 +5,7 @@ Türkçe anahtar kelimelerin Python karşılıkları.
 Hem Türkçe karakterli hem ASCII versiyonlar desteklenir.
 """
 
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 import asyncio
 
 # ── ANAHTAR KELİME EŞLEMESİ ─────────────────────────────────────────────
@@ -176,7 +176,7 @@ def _utf8_acik(dosya, kip: str = 'r', *argumanlar, **secenekler):
     return open(dosya, kip, *argumanlar, **secenekler)
 
 
-def _modul_al(ad: str, takma: str = None) -> Any:
+def _modul_al(ad: str, takma: Optional[str] = None) -> Any:
     """Herhangi bir Python modülünü Türkçe kod içinden içe aktar."""
     import importlib
     modul = importlib.import_module(ad)

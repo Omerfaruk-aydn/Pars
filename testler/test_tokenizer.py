@@ -2,7 +2,6 @@
 Tokenizer birim testleri
 """
 
-import pytest
 from pars.cekirdek.tokenizer import tokenize
 
 

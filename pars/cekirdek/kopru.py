@@ -251,7 +251,7 @@ def _birlestir(parcalar: Iterable[str]) -> str:
     return '_'.join(parcalar)
 
 
-def _ayir(ad: str):
+def _ayir(ad: str) -> tuple[str, str, str]:
     """Baştaki/sondaki alt çizgileri gövdeden ayır."""
     onek = ''
     while ad.startswith('_'):
@@ -490,9 +490,14 @@ class Kopru:
     def __setstate__(self, durum):
         object.__setattr__(self, '_hedef', durum)
 
-    @property
-    def __class__(self):
+    def _sinif_al(self):
         return object.__getattribute__(self, '_hedef').__class__
+
+    def _sinif_ata(self, deger):
+        raise AttributeError('Kopru.__class__ salt okunurdur')
+
+    # isinstance() desteği için hedefin sınıfını bildir (salt okunur).
+    __class__ = property(_sinif_al, _sinif_ata)
 
     @property
     def __dict__(self):

@@ -2,9 +2,8 @@
 REPL testleri
 """
 
-import pytest
 from pars import __version__
-from pars.cekirdek.repl import repl_baslat, PARS_SURUM, BANNER, YARDIM
+from pars.cekirdek.repl import PARS_SURUM, BANNER, YARDIM
 
 
 class TestREPL:

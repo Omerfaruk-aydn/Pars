@@ -56,7 +56,7 @@ def gunlukcu_al(isim: Optional[str] = None) -> logging.Logger:
 def _seviye(seviye: Any) -> int:
     if isinstance(seviye, str):
         return _SEVIYELER.get(seviye.lower(), logging.INFO)
-    return seviye
+    return int(seviye)
 
 
 def bilgi(mesaj: str, *args: Any, gunlukcu: Optional[str] = None) -> None:

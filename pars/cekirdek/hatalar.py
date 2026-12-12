@@ -142,7 +142,7 @@ def hata_goster(exc: Exception, pars_kodu: str,
 
         if kullanici_kareleri:
             son = kullanici_kareleri[-1]
-            satir_no = son.lineno
+            satir_no = son.lineno or 0
             print(
                 _renkli(f'{turkce_tur}', KIRMIZI)
                 + _renkli(f'  (satır {satir_no})', GRI),

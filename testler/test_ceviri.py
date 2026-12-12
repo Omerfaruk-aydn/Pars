@@ -3,7 +3,6 @@
 Her test izole ve bağımsız olmalı.
 """
 
-import pytest
 from pars.cekirdek.ceviri import cevir, syntax_kontrol
 
 

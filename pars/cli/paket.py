@@ -323,8 +323,11 @@ def _arguman_ayristirici() -> argparse.ArgumentParser:
 def _cikti_kodlamasi_ayarla() -> None:
     """Windows konsolunda Türkçe/sembol çıktısı için UTF-8'e geç."""
     for akis in (sys.stdout, sys.stderr):
+        yeniden_yapilandir = getattr(akis, 'reconfigure', None)
+        if yeniden_yapilandir is None:
+            continue
         try:
-            akis.reconfigure(encoding='utf-8', errors='replace')
+            yeniden_yapilandir(encoding='utf-8', errors='replace')
         except (AttributeError, ValueError):
             pass
 

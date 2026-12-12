@@ -51,7 +51,7 @@ def _ara(modul_adi: str, terim: str) -> int:
     return 0
 
 
-def _disa(modul_adi: str, hedef: str = None, takma: str = None) -> int:
+def _disa(modul_adi: str, hedef: str | None = None, takma: str | None = None) -> int:
     try:
         yol = _kopru.disa_aktar(modul_adi, hedef, takma)
     except Exception as hata:

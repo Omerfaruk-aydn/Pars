@@ -25,6 +25,8 @@ def dongu(yinelenebilir: Iterable[Any]):
 
 def tekrar(eleman: Any, n: Optional[int] = None):
     """Elemanı n kez (n yoksa sonsuz) tekrarla."""
+    if n is None:
+        return itertools.repeat(eleman)
     return itertools.repeat(eleman, n)
 
 

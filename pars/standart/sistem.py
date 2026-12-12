@@ -18,7 +18,7 @@ __all__ = [
 ]
 
 
-def ortam_degiskeni(isim: str, varsayilan: str = None) -> Optional[str]:
+def ortam_degiskeni(isim: str, varsayilan: Optional[str] = None) -> Optional[str]:
     """Ortam değişkenini oku."""
     return os.environ.get(isim, varsayilan)
 

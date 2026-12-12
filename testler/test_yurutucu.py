@@ -3,8 +3,6 @@ Yürütücü entegrasyon testleri
 """
 
 import pytest
-from unittest.mock import patch
-from io import StringIO
 from pars.cekirdek.yurutucu import calistir
 
 

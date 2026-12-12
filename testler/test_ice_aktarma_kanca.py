@@ -1,4 +1,6 @@
-import sys, importlib
+import sys
+import importlib
+
 
 def test_pars_kanca_ve_kardes_modul(tmp_path):
     paket = tmp_path / 'deneme_paket_x'

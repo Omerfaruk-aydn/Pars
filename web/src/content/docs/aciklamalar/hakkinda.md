@@ -16,7 +16,7 @@ Python ekosisteminin tamamına erişir.
 - **1.0.2** (2026) — Türkçe komut yüzeyi, paketleme ve CI düzeltmeleri
 - **1.0.1** — ilk kararlı sürüm
 
-Sürüm notları: [`dokuman/DEGISIKLIK_GUNLUGU.md`](https://github.com/mrcbrbn5361/Pars/blob/main/dokuman/DEGISIKLIK_GUNLUGU.md)
+Sürüm notları: [`CHANGELOG.md`](https://github.com/mrcbrbn5361/Pars/blob/main/CHANGELOG.md)
 
 ## Geliştirici
 

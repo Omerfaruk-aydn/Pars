@@ -285,7 +285,6 @@ def test_paket_ara_indekste(monkeypatch, capsys):
 
 
 def test_pars_main_ve_parskur_bayraklari():
-    import importlib
     import pars.__main__  # noqa: F401
     from pars.cli import paket
 

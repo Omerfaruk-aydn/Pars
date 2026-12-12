@@ -2,8 +2,7 @@
 Standart kütüphane — zaman modülü testleri
 """
 
-import pytest
-from datetime import datetime, date, timedelta
+from datetime import datetime, date
 from pars.standart.zaman import (
     TURKCE_GUNLER, TURKCE_AYLAR,
     simdi, bugun, zaman_damgasi,

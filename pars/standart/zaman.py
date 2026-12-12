@@ -3,7 +3,7 @@ PARS Zaman Modülü — datetime Türkçe sarmalayıcısı
 """
 
 from datetime import datetime, date, time as _saat_tipi, timedelta
-from typing import Union
+from typing import Optional, Union
 import time as _time
 
 __all__ = [
@@ -110,6 +110,11 @@ def saat_olustur(saat: int, dakika: int = 0,
 def fark(baslangic: Union[datetime, date],
          bitis: Union[datetime, date]) -> timedelta:
     """İki tarih arasındaki fark."""
+    if isinstance(baslangic, datetime) or isinstance(bitis, datetime):
+        if not (isinstance(baslangic, datetime)
+                and isinstance(bitis, datetime)):
+            raise TypeError('fark(): datetime ve date karıştırılamaz')
+        return bitis - baslangic
     return bitis - baslangic
 
 
@@ -222,6 +227,6 @@ def kalan_sure(tarih_nesne: Union[datetime, date]) -> str:
     return f'{gunler // 365} yıl kaldı'
 
 
-def ctime(saniye: float = None) -> str:
+def ctime(saniye: Optional[float] = None) -> str:
     """Yerel saati okunabilir metne çevir."""
     return _time.ctime(_time.time() if saniye is None else saniye)

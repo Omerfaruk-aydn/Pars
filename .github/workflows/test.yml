@@ -37,18 +37,17 @@ jobs:
         pip install -e ".[dev]"
 
     - name: Linting - flake8
-      run: flake8 pars/ --max-line-length=100 --extend-ignore=E501,W503,E241
+      run: flake8 pars/ testler/ --max-line-length=100 --extend-ignore=E501,W503,E241
 
     - name: Tip kontrolü - mypy
       run: mypy pars/ --ignore-missing-imports
-      continue-on-error: true
 
     - name: Testleri çalıştır
       run: pytest testler/ -v
 
     - name: Kapsam eşiği
       if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
-      run: pytest testler/ --cov=pars --cov-report=xml --cov-fail-under=80
+      run: pytest testler/ --cov=pars --cov-report=xml --cov-fail-under=81
 
     - name: Kapsam raporu yükle
       if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'

@@ -37,6 +37,12 @@
         "scopeName": "source.pars",
         "path": "./syntaxes/pars.tmLanguage.json"
       }
+    ],
+    "snippets": [
+      {
+        "language": "pars",
+        "path": "./snippets/pars.json"
+      }
     ]
   }
 }

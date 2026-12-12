@@ -4,7 +4,7 @@ PARS Matematik Modülü — math kütüphanesi Türkçe sarmalayıcısı
 
 import math
 import statistics
-from typing import Union, Sequence
+from typing import Optional, Union, Sequence
 
 Sayi = Union[int, float]
 
@@ -117,7 +117,7 @@ def hipotenus(*sayilar: Sayi) -> float:
 
 # ── LOGARİTMA / ÜS ───────────────────────────────────────────────────────
 
-def logaritma(x: Sayi, taban: Sayi = None) -> float:
+def logaritma(x: Sayi, taban: Optional[Sayi] = None) -> float:
     """Logaritma. Taban belirtilmezse doğal logaritma."""
     if taban is None:
         return math.log(x)
@@ -151,7 +151,7 @@ def kombinasyon(n: int, k: int) -> int:
     return math.comb(n, k)
 
 
-def permutasyon(n: int, k: int = None) -> int:
+def permutasyon(n: int, k: Optional[int] = None) -> int:
     """Permütasyon P(n, k)."""
     return math.perm(n, k)
 

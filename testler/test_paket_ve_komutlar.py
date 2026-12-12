@@ -1,6 +1,5 @@
 """parskur (cli/paket) ve pars CLI (cli/komutlar) kapsam testleri."""
 
-import sys
 
 import pytest
 
@@ -184,7 +183,6 @@ class TestKomutlar:
         komutlar.main(['paket', 'listele'])
         assert ('kopru', ['json']) in cagrilar
         assert ('paket', ['listele']) in cagrilar
-
 
     def test_main_surum_ve_yardim(self, capsys):
         assert komutlar.main(['--surum']) is None

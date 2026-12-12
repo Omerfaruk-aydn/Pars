@@ -17,12 +17,14 @@ __all__ = [
 
 def ortalama(sayilar: Sequence[Sayi]) -> float:
     """Aritmetik ortalama."""
-    return statistics.mean(sayilar)
+    sonuc: float = statistics.mean(sayilar)
+    return sonuc
 
 
 def medyan(sayilar: Sequence[Sayi]) -> float:
     """Medyan (ortanca)."""
-    return statistics.median(sayilar)
+    sonuc: float = statistics.median(sayilar)
+    return sonuc
 
 
 def mod(sayilar: Sequence[Sayi]) -> Any:
@@ -37,7 +39,8 @@ def cok_mod(sayilar: Sequence[Sayi]) -> List[Any]:
 
 def harmonik_ortalama(sayilar: Sequence[Sayi]) -> float:
     """Harmonik ortalama."""
-    return statistics.harmonic_mean(sayilar)
+    sonuc: float = statistics.harmonic_mean(sayilar)
+    return sonuc
 
 
 def geometrik_ortalama(sayilar: Sequence[Sayi]) -> float:
@@ -47,17 +50,20 @@ def geometrik_ortalama(sayilar: Sequence[Sayi]) -> float:
 
 def varyans(sayilar: Sequence[Sayi]) -> float:
     """Örneklem varyansı."""
-    return statistics.variance(sayilar)
+    sonuc: float = statistics.variance(sayilar)
+    return sonuc
 
 
 def standart_sapma(sayilar: Sequence[Sayi]) -> float:
     """Örneklem standart sapması."""
-    return statistics.stdev(sayilar)
+    sonuc: float = statistics.stdev(sayilar)
+    return sonuc
 
 
 def sapma(sayilar: Sequence[Sayi]) -> float:
     """Kütle (popülasyon) standart sapması."""
-    return statistics.pstdev(sayilar)
+    sonuc: float = statistics.pstdev(sayilar)
+    return sonuc
 
 
 def yakinlik(sayilar: Sequence[Sayi], n: int = 4) -> List[float]:
@@ -83,12 +89,13 @@ def dogrusal_regresyon(x: Sequence[Sayi],
 
 def aralik(sayilar: Sequence[Sayi]) -> float:
     """En büyük - en küçük."""
-    return max(sayilar) - min(sayilar)
+    sonuc: float = max(sayilar) - min(sayilar)
+    return sonuc
 
 
 def siklik(sayilar: Sequence[Sayi]) -> dict:
     """Değer → tekrar sayısı sözlüğü."""
-    sonuc = {}
+    sonuc: dict = {}
     for s in sayilar:
         sonuc[s] = sonuc.get(s, 0) + 1
     return sonuc

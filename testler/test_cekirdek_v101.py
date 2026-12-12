@@ -11,7 +11,7 @@ Kapsanan hatalar:
 
 import pytest
 
-from pars.cekirdek.ceviri import cevir, syntax_kontrol
+from pars.cekirdek.ceviri import cevir
 from pars.cekirdek.tokenizer import tokenize
 from pars.cekirdek.yurutucu import calistir
 

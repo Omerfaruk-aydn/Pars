@@ -10,7 +10,7 @@ from concurrent.futures import (
     as_completed,
     wait,
 )
-from typing import Any, Callable, Iterable, List, Optional
+from typing import Any, Callable, Iterable, List, Literal, Optional
 
 __all__ = [
     'Iplik', 'Kilit', 'Olay', 'Kosul', 'Semafor', 'Kuyruk',
@@ -70,7 +70,7 @@ class Havuz:
     def __enter__(self) -> 'Havuz':
         return self
 
-    def __exit__(self, *args: Any) -> bool:
+    def __exit__(self, *args: Any) -> Literal[False]:
         self.kapat()
         return False
 
@@ -90,7 +90,7 @@ class SurecHavuzu:
     def __enter__(self) -> 'SurecHavuzu':
         return self
 
-    def __exit__(self, *args: Any) -> bool:
+    def __exit__(self, *args: Any) -> Literal[False]:
         self.kapat()
         return False
 

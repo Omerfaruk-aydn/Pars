@@ -58,7 +58,13 @@ class TurkceNesneVekili:
         nesne = object.__getattribute__(self, '_nesne')
         if not hasattr(nesne, hedef):
             hedef = ad
-        deger = getattr(nesne, hedef)
+        try:
+            deger = getattr(nesne, hedef)
+        except AttributeError:
+            raise AttributeError(
+                f"'{ad}' bulunamadı: {type(nesne).__name__} nesnesinde "
+                f"'{ad}' ya da '{gercek_ad(ad)}' niteliği yok"
+            ) from None
         if callable(deger):
             def cagri(*args, **kwargs):
                 return _sar(deger(*args, **kwargs))
@@ -103,4 +109,10 @@ def modul_al(ad: str):
         return importlib.import_module('pars.standart.' + ad)
     except ImportError:
         pass
-    return TurkceModulVekili(importlib.import_module(ad))
+    try:
+        return TurkceModulVekili(importlib.import_module(ad))
+    except ImportError as hata:
+        raise ModuleNotFoundError(
+            f"'{ad}' modülü bulunamadı; kurulu olduğundan emin olun",
+            name=ad,
+        ) from hata

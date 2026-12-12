@@ -40,7 +40,7 @@ def karsilastirici(fonksiyon: Callable) -> Callable:
     return functools.cmp_to_key(fonksiyon)
 
 
-def tek_yonlu_ozellik(fonksiyon: Callable) -> Callable:
+def tek_yonlu_ozellik(fonksiyon: Callable) -> functools.cached_property:
     """Önbellekli özellik (cached_property)."""
     return functools.cached_property(fonksiyon)
 

@@ -6,7 +6,7 @@ import gzip
 import tarfile
 import zipfile
 import zlib
-from typing import List
+from typing import List, Literal
 
 __all__ = [
     'gzip_sikistir', 'gzip_ac', 'zlib_sikistir', 'zlib_ac',
@@ -57,8 +57,15 @@ def zip_oku(arsiv: str, uye: str) -> bytes:
         return zf.read(uye)
 
 
+YazmaModu = Literal[
+    'w', 'w:', 'w:gz', 'w:bz2', 'w:xz',
+    'x', 'x:', 'x:gz', 'x:bz2', 'x:xz',
+    'a', 'a:',
+]
+
+
 def tar_olustur(hedef: str, dosyalar: List[str],
-                mod: str = 'w:gz') -> str:
+                mod: YazmaModu = 'w:gz') -> str:
     with tarfile.open(hedef, mod) as tf:
         for dosya in dosyalar:
             tf.add(dosya)

@@ -3,7 +3,7 @@ PARS Veri Sınıfları Modülü — dataclasses kütüphanesi Türkçe sarmalay�
 """
 
 import dataclasses
-from typing import Any, Callable
+from typing import Any, Optional
 
 alan = dataclasses.field
 alan_varsayilan = dataclasses.field
@@ -17,7 +17,7 @@ __all__ = [
 ]
 
 
-def veri_sinifi(_sinif: Callable = None, **secenekler: Any):
+def veri_sinifi(_sinif: Optional[type] = None, **secenekler: Any):
     """
     Sınıfı veri sınıfına çevir (dataclass dekoratörü).
 
@@ -32,19 +32,19 @@ def veri_sinifi(_sinif: Callable = None, **secenekler: Any):
     return dataclasses.dataclass(_sinif, **secenekler)
 
 
-def degismez(_sinif: Callable = None, **secenekler: Any):
+def degismez(_sinif: Optional[type] = None, **secenekler: Any):
     """Değiştirilemez veri sınıfı (frozen=True)."""
     secenekler.setdefault('frozen', True)
     return veri_sinifi(_sinif, **secenekler)
 
 
-def sirali(_sinif: Callable = None, **secenekler: Any):
+def sirali(_sinif: Optional[type] = None, **secenekler: Any):
     """Sıralanabilir veri sınıfı (order=True)."""
     secenekler.setdefault('order', True)
     return veri_sinifi(_sinif, **secenekler)
 
 
-def yuvalanmis(_sinif: Callable = None):
+def yuvalanmis(_sinif: Optional[type] = None):
     """Yuvalanmış sözlük/sözlük desteği (slots yok, basit sarmalayıcı)."""
     return veri_sinifi(_sinif)
 

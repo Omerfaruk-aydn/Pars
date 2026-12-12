@@ -194,7 +194,7 @@ def _yeni_proje_olustur(proje_adi: str, kutuphane: bool = False) -> None:
     print('  pars ana.pars')
 
 
-def _derle(dosya_yolu: str, hedef: str = None) -> None:
+def _derle(dosya_yolu: str, hedef: str | None = None) -> None:
     """PARS dosyasını Python dosyasına derle."""
     kod = _dosya_oku(dosya_yolu)
     python_kodu = cevir(kod)
@@ -251,7 +251,7 @@ def _arguman_ayristirici() -> argparse.ArgumentParser:
     return ay
 
 
-def main(argv=None) -> None:
+def _komutlari_calistir(argv=None) -> None:
     """CLI giriş noktası."""
     argumanlar = list(sys.argv[1:] if argv is None else argv)
 
@@ -397,8 +397,11 @@ def main(argv=None) -> None:
 def _ortami_hazirla() -> None:
     """UTF-8 çıktı ve .pars içe aktarma kancasını hazırla."""
     for akis in (sys.stdout, sys.stderr):
+        yeniden_yapilandir = getattr(akis, 'reconfigure', None)
+        if yeniden_yapilandir is None:
+            continue
         try:
-            akis.reconfigure(encoding='utf-8', errors='replace')
+            yeniden_yapilandir(encoding='utf-8', errors='replace')
         except (AttributeError, ValueError):
             pass
     try:
@@ -410,14 +413,10 @@ def _ortami_hazirla() -> None:
         pass
 
 
-_eski_main = main
-
-
-def main(*args, **kwargs):
+def main(argv=None) -> None:
     _ortami_hazirla()
-    return _eski_main(*args, **kwargs)
+    return _komutlari_calistir(argv)
 
 
 if __name__ == '__main__':
-    _ortami_hazirla()
     main()

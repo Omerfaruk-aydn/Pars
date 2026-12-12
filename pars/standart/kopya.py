@@ -31,4 +31,4 @@ def geri_yukle(hedef: dict, yedek: dict) -> dict:
 
 
 def esit_mi(a: Any, b: Any) -> bool:
-    return a == b
+    return bool(a == b)
