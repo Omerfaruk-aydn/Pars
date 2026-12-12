@@ -55,3 +55,4 @@ site/
 
 # Playwright MCP çıktıları
 .playwright-mcp/
+.pars_tur_kaydi.json
