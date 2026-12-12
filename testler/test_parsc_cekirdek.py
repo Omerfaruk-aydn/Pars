@@ -1,0 +1,254 @@
+"""parsc C11 derleyici çekirdeği için uçtan uca testler.
+
+Testler parsc C kaynaklarını derler, küçük bir PARS programını C koduna
+çevirir, üretilen C kodunu derler ve çalıştırıp çıktıyı doğrular.
+C derleyicisi bulunamazsa testler atlanır (pytest.skip).
+"""
+
+from __future__ import annotations
+
+import functools
+import shlex
+import shutil
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Optional
+
+import pytest
+
+PROJE_KOKU = Path(__file__).resolve().parents[1]
+PARSC_DIZINI = PROJE_KOKU / "parsc"
+DERLEYICI_ADLARI = ("cc", "gcc", "clang", "zig", "cl")
+ZAMAN_ASIMI = 120
+# WSL soğuk başlangıçta yavaş açılabilir; keşif bu yüzden cömert zaman aşımı kullanır.
+KESIF_ZAMAN_ASIMI = 120
+
+
+@dataclass(frozen=True)
+class DerleyiciOrtami:
+    """C derleyicisinin adını ve WSL üzerinden mi çalıştığını taşır."""
+
+    ad: str
+    wsl_dagitimi: Optional[str] = None
+
+    @property
+    def wsl_mi(self) -> bool:
+        return self.wsl_dagitimi is not None
+
+    @property
+    def windows_mu(self) -> bool:
+        return not self.wsl_mi and sys.platform == "win32"
+
+
+@dataclass(frozen=True)
+class ParscOrtami:
+    """Hazır derlenmiş parsc ve üzerinde çalıştığı ortam."""
+
+    ortam: DerleyiciOrtami
+    calisma_dizini: Path
+    parsc: Path
+
+
+def _wsl_ciktisini_coz(ham: bytes) -> str:
+    """`wsl -l -q` çıktısını çözer; çıktı UTF-16 olabilir ve NUL içerebilir."""
+    if ham.startswith(b"\xff\xfe") or ham.startswith(b"\xfe\xff"):
+        return ham.decode("utf-16", errors="replace")
+    if b"\x00" in ham:
+        return ham.decode("utf-16-le", errors="replace")
+    return ham.decode("utf-8", errors="replace")
+
+
+@functools.lru_cache(maxsize=1)
+def wsl_dagitimlari() -> tuple[str, ...]:
+    """Kurulu WSL dağıtımlarını listeler (sonuç önbelleğe alınır)."""
+    if shutil.which("wsl") is None:
+        return ()
+    try:
+        sonuc = subprocess.run(
+            ["wsl", "-l", "-q"],
+            capture_output=True,
+            timeout=KESIF_ZAMAN_ASIMI,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ()
+    if sonuc.returncode != 0:
+        return ()
+    metin = _wsl_ciktisini_coz(sonuc.stdout)
+    adlar = []
+    for satir in metin.splitlines():
+        ad = satir.replace("\x00", "").strip().strip("\ufeff")
+        if ad:
+            adlar.append(ad)
+    return tuple(adlar)
+
+
+def _wsl_gcc_var_mi(dagitim: str) -> bool:
+    """Bir WSL dağıtımında gcc olup olmadığını kısa zaman aşımıyla kontrol eder."""
+    try:
+        sonuc = subprocess.run(
+            ["wsl", "-d", dagitim, "--", "bash", "-c", "command -v gcc"],
+            capture_output=True,
+            timeout=KESIF_ZAMAN_ASIMI,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return sonuc.returncode == 0
+
+
+@functools.lru_cache(maxsize=1)
+def derleyici_bul() -> Optional[DerleyiciOrtami]:
+    """Yerel C derleyicisini, yoksa gcc bulunan bir WSL dağıtımını döndürür."""
+    for ad in DERLEYICI_ADLARI:
+        if shutil.which(ad) is not None:
+            return DerleyiciOrtami(ad=ad)
+    for dagitim in wsl_dagitimlari():
+        if _wsl_gcc_var_mi(dagitim):
+            return DerleyiciOrtami(ad="gcc", wsl_dagitimi=dagitim)
+    return None
+
+
+def ortam_yolu(ortam: DerleyiciOrtami, yol: Path) -> str:
+    """Windows yolunu gerektiğinde WSL'in /mnt/<sürücü>/... biçimine çevirir."""
+    if not ortam.wsl_mi:
+        return str(yol)
+    posix = yol.resolve().as_posix()
+    if len(posix) >= 2 and posix[1] == ":":
+        return "/mnt/" + posix[0].lower() + posix[2:]
+    return posix
+
+
+def komut_calistir(
+    ortam: DerleyiciOrtami,
+    komut: list[str],
+    calisma_dizini: Path,
+    zaman_asimi: int = ZAMAN_ASIMI,
+) -> subprocess.CompletedProcess[str]:
+    """Komutu yerelde ya da WSL içinde, zaman aşımıyla çalıştırır."""
+    if ortam.wsl_mi:
+        betik = "cd {dizin} && {komut}".format(
+            dizin=shlex.quote(ortam_yolu(ortam, calisma_dizini)),
+            komut=" ".join(shlex.quote(parca) for parca in komut),
+        )
+        tam_komut = ["wsl", "-d", ortam.wsl_dagitimi or "", "--", "bash", "-c", betik]
+        return subprocess.run(
+            tam_komut,
+            capture_output=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=zaman_asimi,
+        )
+    return subprocess.run(
+        komut,
+        cwd=str(calisma_dizini),
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=zaman_asimi,
+    )
+
+
+def hata_mesaji(sonuc: subprocess.CompletedProcess[str]) -> str:
+    """Başarısız bir komutun çıktısını test mesajına ekler."""
+    return (
+        "komut: {komut}\n"
+        "çıkış kodu: {kod}\n"
+        "stdout:\n{stdout}\n"
+        "stderr:\n{stderr}"
+    ).format(
+        komut=sonuc.args,
+        kod=sonuc.returncode,
+        stdout=sonuc.stdout,
+        stderr=sonuc.stderr,
+    )
+
+
+def c_derle_komutu(ortam: DerleyiciOrtami, kaynaklar: list[str], cikti: str) -> list[str]:
+    """Derleyiciye göre C derleme komutunu üretir."""
+    if ortam.ad == "zig":
+        return ["zig", "cc", "-std=c11", "-O2", "-o", cikti, *kaynaklar]
+    if ortam.ad == "cl":
+        return ["cl", "/nologo", "/std:c11", "/Fe:{}".format(cikti), *kaynaklar]
+    return [ortam.ad, "-std=c11", "-O2", "-o", cikti, *kaynaklar]
+
+
+@pytest.fixture(scope="module")
+def parsc_ortami(tmp_path_factory: pytest.TempPathFactory) -> ParscOrtami:
+    """parsc'yi geçici dizinde derler; C derleyicisi yoksa testi atlar."""
+    ortam = derleyici_bul()
+    if ortam is None:
+        pytest.skip("C derleyicisi bulunamadı (yerel cc/gcc/clang/zig/cl yok, WSL'de gcc yok)")
+    calisma_dizini = tmp_path_factory.mktemp("parsc")
+    kaynaklar = sorted(PARSC_DIZINI.glob("*.c"))
+    assert kaynaklar, "parsc C kaynakları bulunamadı: {}".format(PARSC_DIZINI)
+    parsc = calisma_dizini / ("parsc.exe" if ortam.windows_mu else "parsc")
+    komut = c_derle_komutu(
+        ortam,
+        [ortam_yolu(ortam, kaynak) for kaynak in kaynaklar],
+        ortam_yolu(ortam, parsc),
+    )
+    sonuc = komut_calistir(ortam, komut, calisma_dizini)
+    assert sonuc.returncode == 0, "parsc derlenemedi:\n" + hata_mesaji(sonuc)
+    return ParscOrtami(ortam=ortam, calisma_dizini=calisma_dizini, parsc=parsc)
+
+
+def _pars_programini_calistir(parsc_ortami: ParscOrtami, kod: str) -> str:
+    """PARS kodunu derleyip çalıştırır ve standart çıktısını döndürür."""
+    ortam = parsc_ortami.ortam
+    calisma_dizini = parsc_ortami.calisma_dizini
+    pars_dosyasi = calisma_dizini / "program.pars"
+    c_dosyasi = calisma_dizini / "uretilen.c"
+    calistirilabilir = calisma_dizini / ("program.exe" if ortam.windows_mu else "program")
+    pars_dosyasi.write_text(kod, encoding="utf-8")
+
+    sonuc = komut_calistir(
+        ortam,
+        [
+            ortam_yolu(ortam, parsc_ortami.parsc),
+            ortam_yolu(ortam, pars_dosyasi),
+            "-o",
+            ortam_yolu(ortam, c_dosyasi),
+        ],
+        calisma_dizini,
+    )
+    assert sonuc.returncode == 0, "parsc PARS kodunu C'ye çeviremedi:\n" + hata_mesaji(sonuc)
+    assert c_dosyasi.exists(), "parsc C kodu üretmedi: {}".format(c_dosyasi)
+
+    sonuc = komut_calistir(
+        ortam,
+        c_derle_komutu(
+            ortam,
+            [ortam_yolu(ortam, c_dosyasi)],
+            ortam_yolu(ortam, calistirilabilir),
+        ),
+        calisma_dizini,
+    )
+    assert sonuc.returncode == 0, "üretilen C kodu derlenemedi:\n" + hata_mesaji(sonuc)
+
+    sonuc = komut_calistir(ortam, [ortam_yolu(ortam, calistirilabilir)], calisma_dizini)
+    assert sonuc.returncode == 0, "üretilen program çalıştırılamadı:\n" + hata_mesaji(sonuc)
+    return sonuc.stdout.strip()
+
+
+def test_parsc_aritmetik_ucdan_uca(parsc_ortami: ParscOrtami) -> None:
+    """x = 15, y = 27, yaz(x + y) programı 42 yazmalı."""
+    cikti = _pars_programini_calistir(parsc_ortami, "x = 15\ny = 27\nyaz(x + y)\n")
+    assert cikti == "42", "beklenen '42', alınan '{}'".format(cikti)
+
+
+def test_parsc_dongu_ve_kosul(parsc_ortami: ParscOrtami) -> None:
+    """iken/eğer/değilse içeren program doğru dalı çalıştırmalı."""
+    kod = (
+        "sayac = 0\n"
+        "toplam = 0\n"
+        "iken sayac < 3:\n"
+        "    toplam = toplam + sayac\n"
+        "    sayac = sayac + 1\n"
+        "eğer toplam == 3:\n"
+        '    yaz("tamam")\n'
+        "değilse:\n"
+        '    yaz("hata")\n'
+    )
+    cikti = _pars_programini_calistir(parsc_ortami, kod)
+    assert cikti == "tamam", "beklenen 'tamam', alınan '{}'".format(cikti)

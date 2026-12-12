@@ -4,6 +4,12 @@ Bu dosya [Keep a Changelog](https://keepachangelog.com/tr/1.1.0/) biçimini ve
 [Semantic Versioning](https://semver.org/lang/tr/) ilkelerini izler.
 Sürüm politikası: [`dokuman/SURUM_POLITIKASI.md`](dokuman/SURUM_POLITIKASI.md)
 
+## [1.0.4] - Geliştiriliyor
+
+### Eklenen
+- `parsc/`: Saf C11 bağımsız derleyici çekirdeği iskeleti (lexer, parser, codegen).
+- 718+ test, %83+ kapsam.
+
 ## [1.0.3] - 2026-12-10
 
 ### Düzeltilen
