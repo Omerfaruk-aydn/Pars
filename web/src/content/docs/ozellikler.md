@@ -63,3 +63,12 @@ den_aktar benim_paketim içe_aktar fonksiyonum
 ## 28 standart modül
 
 `matematik`, `metin`, `liste`, `dosya`, `zaman`, `ag`, `veritabani` ve daha fazlası.
+
+## AST tabanlı `.ekle()` köprüsü
+
+Türkçe metot adları tür farkındalıklı çalışır: yerleşik listelerde `[1, 2].ekle(3)` → `append`; kullanıcı sınıfında kendi `ekle` metodu varsa o çağrılır (`sınıf Kutu: fonksiyon ekle(...)`) — çakışma olmaz.
+
+## Türkçe hata ipuçları
+
+`SyntaxError`, `NameError`, `TypeError`, `AttributeError`, `FileNotFoundError` ve `ZeroDivisionError` için Türkçe açıklama ve ipucu satırları gösterilir.
+

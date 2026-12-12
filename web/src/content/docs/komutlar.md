@@ -38,3 +38,17 @@ parskopru json
 parskopru requests durum
 parskopru json -o json_kopru.pars
 ```
+
+## Alternatif giriş
+
+```bash
+python -m pars dosya.pars   # modül olarak çalıştır
+python -m pars --sürüm
+```
+
+## parskur Türkçe bayrakları
+
+```bash
+parskur --yardım           # yardım
+parskur --sürüm            # sürüm bilgisi
+```
