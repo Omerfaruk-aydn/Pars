@@ -22,6 +22,8 @@ KELIME_ESLEME = {
     'shorten': 'kisalt', 'quote': 'alintila', 'unquote': 'alintiyi_coz',
     'urlencode': 'url_kodla', 'urlparse': 'url_ayristir',
     'b64encode': 'b64_kodla', 'b64decode': 'b64_coz',
+    'search': 'ara', 'match': 'esle', 'now': 'simdi', 'today': 'bugun',
+    'sleep': 'bekle', 'run': 'calistir',
 }
 
 _TERS = {v: k for k, v in KELIME_ESLEME.items()}
